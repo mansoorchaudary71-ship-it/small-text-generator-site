@@ -1188,6 +1188,84 @@ STRIKE_FAQS = [
   "Yes. It is free, with no sign-up, watermark or installation required. Conversion runs entirely in your browser, and your typed text is never uploaded."),
 ]
 
+SUPER_INTRO = [
+ "Need raised letters or numbers for an exponent, unit, footnote marker or short bio tag? This Superscript Generator converts ordinary typing into Unicode characters that sit above the normal writing line. It also includes Small caps as a more readable comparison when you want miniature text without the raised effect.",
+ "Both styles update instantly as you type. Copy your preferred result with its Copy button or click the result itself, then paste it into notes, messages, captions or profile fields. The tool is free, requires no sign-up or installation, and works entirely in your browser. Nothing you type is uploaded.",
+]
+
+SUPER_CONTENT = """
+<div class="reveal"><h2>What is superscript used for?</h2>
+<p>Superscript places characters above the normal text line. It is useful when you need a raised character in a plain-text space that does not offer a formatting toolbar.</p>
+<ul>
+<li><strong>Exponents:</strong> show powers and simple mathematical expressions in notes or messages.</li>
+<li><strong>Units:</strong> write raised numbers in scientific or measurement notes where a formatted editor is unavailable.</li>
+<li><strong>Footnote-style markers:</strong> add a small raised reference marker after a sentence.</li>
+<li><strong>Ordinal endings:</strong> make the letters in an ordinal such as 1st appear raised.</li>
+<li><strong>Profile tags:</strong> add a short decorative raised detail after a name in a bio or display name.</li>
+</ul>
+<p>For example, the input &ldquo;x2 + y2 = z2&rdquo; becomes:</p>
+<p class="example-line">Example: ˣ² ⁺ ʸ² ⁼ ᶻ²</p>
+<p>The generator also handles ordinal endings. For the input &ldquo;1st&rdquo;, the result is:</p>
+<p class="example-line">Example: ¹ˢᵗ</p>
+<p>These characters are real Unicode modifier letters and superscript characters, not a font or formatting applied to ordinary letters. You can copy and paste them into many apps and text fields, although display depends on the characters supported by the receiving device and font.</p></div>
+
+<div class="reveal"><h2>Superscript vs small caps: which should you choose?</h2>
+<p>This page offers two styles with different purposes.</p>
+<p><strong>Superscript</strong> creates the raised, floating appearance. It covers the full alphabet in uppercase and lowercase, all digits from 0 to 9, and raised plus, minus, equals and parentheses. Choose it when the vertical position matters, such as for exponents, footnote-style markers and ordinal endings.</p>
+<p class="example-line">Example: ᴴᵉˡˡᵒ ʷᵒʳˡᵈ</p>
+<p><strong>Small caps</strong> uses smaller letters that sit on the normal writing line. It does not raise characters, but the baseline position makes it easier to read as a miniature label. It is a useful alternative for a short bio tag or display name when readability matters more than the raised effect.</p>
+<p class="example-line">Example: ʜᴇʟʟᴏ ᴡᴏʀʟᴅ</p>
+<p>The important difference is numbers. Superscript raises digits and the supported mathematical symbols, while small caps leaves digits at their normal size. If you are writing a formula, choose Superscript; if you want a compact text label, compare Small caps.</p></div>
+
+<div class="reveal"><h2>Writing formulas and units in plain text</h2>
+<p>A superscript generator can help make simple formulas easier to recognise when you are writing in a message, note or field without mathematical formatting.</p>
+<p>The tool raises digits and the supported symbols +, −, =, ( and ), which is enough for many short, linear expressions. However, most other punctuation remains on the normal baseline, so a formula containing unsupported symbols may look mixed.</p>
+<p>Keep formulas straightforward. Long or nested exponents can become ambiguous when written in a single line of plain text, so for detailed mathematical work use an editor with proper equation formatting rather than relying on Unicode characters alone.</p>
+<p>The same principle applies to units. Superscript can provide a raised appearance for a short numerical part of a note, but make sure the meaning remains clear to someone reading it on a different device. Accented letters are handled too; for example, café converts sensibly while keeping its accent.</p></div>
+
+<div class="reveal"><h2>Raised tags in bios, names and display text</h2>
+<p>Superscript can add a small decorative detail to a profile without changing the rest of the name. It can work for a short tag after a display name, a brief bio detail or a compact label in a caption.</p>
+<p>Keep the raised text brief. A whole raised sentence is tiring to read, especially on a phone, and if your goal is a miniature label rather than a mathematical effect, Small caps may be easier to follow.</p>
+<p>Test usernames before relying on them. Some platforms accept raised Unicode letters in display names but do not allow them in the underlying account handle, and even when a platform accepts the characters, people may find a handle difficult to type or search for. Keep important or searchable names in ordinary text.</p>
+<p>Most apps support many Unicode characters, but not every font contains every character. If a raised letter appears as an empty box, try Small caps or reword the text to avoid the unsupported character.</p></div>
+
+<div class="reveal"><h2>Superscript limits, accessibility and search</h2>
+<p>Although the generator covers the full alphabet and digits, some characters have special Unicode behaviour. Raised uppercase Q and lowercase q both use the same modifier letter small q character, 𐞥. It is a newer Unicode character, so older fonts may not display it and may show an empty box instead.</p>
+<p>Most punctuation stays on the normal baseline, except the supported raised plus, minus, equals and parentheses. This can make a longer formula look uneven, so keep expressions short and check how they appear after pasting.</p>
+<p>Screen readers may read raised characters oddly or skip them, and search engines treat superscript characters as different from ordinary A–Z letters and digits. Keep essential information, searchable names and important numbers in plain text, and use superscript as a visual aid, not as the only way to communicate a measurement, instruction or important value.</p>
+<p>For other text effects, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../tiny-text-generator/">Tiny Text Generator</a>, <a href="../gothic-text-generator/">Gothic Text Generator</a>, <a href="../italic-text-generator/">Italic Text Generator</a>, <a href="../strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="../subscript-generator/">Subscript Generator</a>, <a href="../cursive-text-generator/">Cursive Text Generator</a>, <a href="../upside-down-text-generator/">Upside Down Text Generator</a> and <a href="../glitch-text-generator/">Glitch Text Generator</a>.</p></div>
+"""
+
+SUPER_STEPS = [
+ "Type or paste your text. Enter a formula, unit, footnote marker, tag or short phrase in the input area; the maximum input length is 2,000 characters.",
+ "Compare both styles. Superscript and Small caps update live as you type. Use the filter tabs to view one style at a time, or select All styles to see both together.",
+ "Copy your preferred result. Press the Copy button beside a result, or click the result itself to copy it.",
+ "Paste and check the appearance. Try the text in your intended app or field at phone size. If raised letters show empty boxes, try Small caps or adjust the wording.",
+]
+
+SUPER_NOTE = ("The tool also includes a Remove styling button to turn converted text "
+              "back into plain text, a Clear button and a character count showing "
+              "remaining counts for an Instagram bio (150), TikTok bio (80) and X post "
+              "(280). Recent copies keeps the last 10 copied results in your browser. "
+              "Your typed text stays available for the current browser tab session as "
+              "you move between this site's tool pages. It is never uploaded.")
+
+SUPER_FAQS = [
+ ("Can I write exponents with this generator?",
+  "Yes. Superscript raises digits and supported mathematical symbols, making it useful for simple powers and linear formulas in plain-text notes or messages. Keep longer or nested expressions in a proper equation editor to avoid ambiguity."),
+ ("Does superscript include the full alphabet and numbers?",
+  "Yes. The tool covers uppercase and lowercase letters and all digits from 0 to 9. It also raises plus, minus, equals and parentheses. The raised Q and q share one newer Unicode character that some older fonts may not display."),
+ ("What is the difference between superscript and small caps?",
+  "Superscript characters sit above the normal line and include raised numbers. Small caps sit on the baseline at a smaller height, making them easier to read as miniature labels, but their digits remain full size."),
+ ("Why does the raised q sometimes show as a box?",
+  "Both raised Q and q use the modifier letter small q character 𐞥. Because it is a newer Unicode character, some older fonts do not support it. Try Small caps or change the wording if it does not display."),
+ ("Will search engines find superscript text?",
+  "Search engines treat superscript characters as different from ordinary letters and digits. Keep important keywords, searchable names and essential numbers in plain text so they remain easier to recognise and search."),
+ ("Is the generator free?",
+  "Yes. It is free to use, with no sign-up, watermark or installation required. Conversion happens entirely in your browser, and your typed text is never uploaded."),
+]
+
+
 def home_page():
     specimen_rows = "".join(
         f'<div><span class="idx">{i:02d}</span>{esc(convert("Small text, big style", s))}'
@@ -1211,7 +1289,7 @@ def home_page():
             f'<span class="sample">{esc(convert(t["example"], style))}</span></span>'
             f'<span class="body"><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p>'
             f'<span class="ptags">{tags}</span>'
-            f'<span class="more">Learn More</span></span></a>')
+            f'<span class="more">Open Tool</span></span></a>')
     body = f"""
 <main>
 <div class="hero"><div class="wrap"><div class="grid">
@@ -1321,6 +1399,10 @@ def tool_page(t):
         sections = [STRIKE_CONTENT]
         step_items, faqs, intro_paras = STRIKE_STEPS, STRIKE_FAQS, STRIKE_INTRO
         note = f"<p>{esc(STRIKE_NOTE)}</p>"
+    elif slug == "superscript-generator":
+        sections = [SUPER_CONTENT]
+        step_items, faqs, intro_paras = SUPER_STEPS, SUPER_FAQS, SUPER_INTRO
+        note = f"<p>{esc(SUPER_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
