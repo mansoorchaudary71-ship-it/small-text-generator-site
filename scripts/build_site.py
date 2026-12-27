@@ -279,7 +279,7 @@ border-bottom:1px solid var(--line)}
 background:#cdeaa9;border:1px solid transparent;border-radius:14px;padding:18px 28px 18px 20px;text-decoration:none;
 color:var(--ink);transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s}
 /* Video rhythm: one parrot-green card, then one cream card, alternating. */
-.numrow:nth-child(even){background:#fbf0cd;border-color:#e3d29b;box-shadow:0 6px 20px rgba(120,96,20,.08)}
+.numrow:nth-child(even){background:#fefdf2;border-color:#e3d29b;box-shadow:0 6px 20px rgba(120,96,20,.08)}
 .numrow:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,59,63,.18)}
 .numrow .no{align-self:start;padding-top:2px;font-family:Oswald,sans-serif;font-size:1.7rem;line-height:1;
 font-weight:600;letter-spacing:.04em;color:var(--teal);transition:transform .4s ease}
@@ -679,7 +679,7 @@ def shell(prefix, title, desc, body, schema, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227c">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227d">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
