@@ -59,19 +59,21 @@ background:var(--teal);color:#fff;padding:13px 20px;border-bottom:2px solid #0d2
 font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
 .specimen .board-head b{color:var(--lime);font-weight:700}
 .specimen .big{font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:600;
-font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;padding:26px 24px 6px;word-break:break-word}
+font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;padding:20px 24px 4px;word-break:break-word}
 .specimen .big small{display:block;font-family:Inter,sans-serif;text-transform:none;
 font-size:.92rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.55}
 .specimen .rows{margin:16px 24px 0;border-top:2px solid #0d2b12}
-.specimen .rows div{display:flex;flex-wrap:wrap;min-width:0;align-items:baseline;gap:14px;padding:12px 2px;
+.specimen .rows div{display:flex;flex-wrap:wrap;min-width:0;align-items:baseline;gap:14px;padding:10px 2px;
 border-bottom:1px solid var(--line);font-size:1.22rem;word-break:break-word;
 transition:background .25s,padding-left .25s}
 .specimen .rows div:hover{background:var(--mint);padding-left:10px}
 .specimen .rows .idx{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:#6db33f;font-weight:700}
 .specimen .rows .lbl{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;letter-spacing:.12em;
 text-transform:uppercase;color:var(--muted)}
-.specimen .board-foot{display:flex;gap:8px;flex-wrap:wrap;padding:18px 24px 22px}
+.specimen .board-foot{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px 18px}
 .specimen .board-foot .ptag{background:transparent}
+.specimen .hero-photos{margin:16px 24px 2px;max-width:none;gap:10px}
+.specimen .hero-photos .photo{height:104px}
 .eyebrow{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;
 padding:5px 16px;font-size:.78rem;font-weight:700;letter-spacing:.14em;
 text-transform:uppercase;margin-bottom:18px}
@@ -327,7 +329,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
  .specimen{box-shadow:9px 9px 0 var(--lime)}
  .hero-photos{margin-top:30px;gap:9px}.hero-photos .photo{height:92px}
  .specimen .big{padding:22px 18px 4px}.specimen .rows{margin:14px 18px 0}
- .specimen .board-foot{padding:16px 18px 18px}
+ .specimen .board-foot{padding:14px 18px 16px}
+ .specimen .hero-photos{margin:14px 18px 0;gap:8px}.specimen .hero-photos .photo{height:82px}
 }
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important}
