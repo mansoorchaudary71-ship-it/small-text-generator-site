@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#003b3f"/>
+<g transform="translate(920 90) scale(3.4)"><path d="M8 10h20M8 10v20M56 54H36M56 54V34" stroke="#a3d977" stroke-width="5" fill="none" stroke-linecap="round"/><text x="32" y="46" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#fefdf2" text-anchor="middle">a</text></g>
 <text x="80" y="270" font-family="Arial,sans-serif" font-size="96" font-weight="700" fill="#ffffff">SMALL TEXT</text>
 <text x="80" y="380" font-family="Arial,sans-serif" font-size="96" font-weight="700" fill="#a3d977">GENERATOR</text>
 <text x="80" y="470" font-family="Arial,sans-serif" font-size="40" fill="#d9ead6">Small, tiny, gothic and cursive copy-paste text</text>

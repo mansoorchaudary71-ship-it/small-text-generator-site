@@ -181,9 +181,18 @@ a{color:var(--teal2)}
 header{background:var(--teal);position:sticky;top:0;z-index:110;
 box-shadow:0 2px 18px rgba(0,59,63,.25)}
 .nav{display:flex;align-items:center;gap:22px;padding:14px 22px;max-width:1180px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;flex:none;
-font-family:Oswald,sans-serif;text-transform:uppercase;font-size:1.05rem;letter-spacing:.04em}
-.brand img{width:42px;height:42px}
+.brand{display:flex;align-items:center;gap:12px;color:#fefdf2;text-decoration:none;flex:none;
+font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1}
+.brand img{width:44px;height:44px;flex:none}
+.brand-text{display:flex;flex-direction:column;gap:4px}
+.brand-word{font-size:1.42rem;line-height:1;white-space:nowrap}
+.brand-word b{font-weight:800}
+.brand-word .lt{font-weight:300}
+.brand-word .dot{color:var(--lime);font-weight:800}
+.brand-tag{font-size:.56rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#9fc7a8;white-space:nowrap}
+.footer-brand{margin-bottom:20px}
+.footer-brand img{width:52px;height:52px}
+.footer-brand .brand-word{font-size:1.65rem}
 .header-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
 .header-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
 min-height:40px;padding:8px 17px;border:1.5px solid rgba(255,255,255,.34);border-radius:999px;
@@ -554,8 +563,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:860px){
  header{position:relative;z-index:110}
  .nav{flex-wrap:wrap;gap:10px;padding:12px 16px}
- .brand{gap:8px;font-size:.96rem}
- .brand img{width:37px;height:37px}
+ .brand{gap:9px}
+ .brand img{width:38px;height:38px}
+ .brand-word{font-size:1.2rem}
+ .brand-tag{font-size:.5rem;letter-spacing:.28em}
  .header-actions{gap:7px}
  .header-btn{min-height:38px;padding:7px 12px;font-size:.88rem}
  .search-open .search-label{display:none}
@@ -1286,7 +1297,7 @@ def header(prefix, current=""):
     return f"""<header data-site-header data-root="{root}"
 data-search-index="{prefix}assets/search-index.json?v=20261227j">
 <div class="nav">
-<a class="brand" href="{prefix}./"><img src="{prefix}assets/logo.svg" alt="{SITE} logo" width="42" height="42">Small Text</a>
+<a class="brand" href="{prefix}./" aria-label="{SITE} home"><img src="{prefix}assets/logo.svg?v=20261227k" alt="{SITE} logo" width="44" height="44"><span class="brand-text"><span class="brand-word"><b>small</b><span class="lt">text</span><span class="dot">.</span></span><span class="brand-tag">Text Generator</span></span></a>
 <nav class="header-actions" aria-label="Main">
 <a class="header-btn" href="{prefix}./"{home_current}>Home</a>
 <div class="tools-menu" data-tools-menu>
@@ -1340,7 +1351,7 @@ def footer(prefix):
     company_links = "".join(
         f'<li><a href="{prefix}{href}">{label}</a></li>' for label, href in company)
     return f"""<footer><div class="wrap"><div class="cols">
-<div><h3>Small Text Generator</h3>
+<div><a class="brand footer-brand" href="{prefix}./" aria-label="{SITE} home"><img src="{prefix}assets/logo.svg?v=20261227k" alt="{SITE} logo" width="44" height="44"><span class="brand-text"><span class="brand-word"><b>small</b><span class="lt">text</span><span class="dot">.</span></span><span class="brand-tag">Text Generator</span></span></a>
 <p>Free copy-and-paste text styles: small, tiny, gothic, cursive and more.
 Every conversion runs in your browser.</p>
 {contact_btns()}</div>
@@ -1376,13 +1387,14 @@ def shell(prefix, title, desc, body, schema, current=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{prefix}assets/og-image.svg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/favicon.svg?v=20261227k" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{prefix}assets/favicon.svg?v=20261227k">
 <link rel="manifest" href="{prefix}manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227j">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227k">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -2569,14 +2581,20 @@ def company_page(slug):
               "publisher": {"@type": "Person", "name": OWNER}}
     return shell("../", f"{title} — {SITE}", desc, body, schema, slug + "/")
 
-LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<circle cx="32" cy="32" r="29" fill="none" stroke="#a3d977" stroke-width="4"/>
-<text x="15" y="43" font-family="Georgia,serif" font-size="32" fill="#ffffff">A</text>
-<text x="37" y="48" font-family="Georgia,serif" font-size="20" fill="#a3d977">a</text>
+LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Small Text Generator logo">
+<path d="M8 10h20M8 10v20M56 54H36M56 54V34" stroke="#a3d977" stroke-width="5" fill="none" stroke-linecap="round"/>
+<text x="32" y="46" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="800" fill="#fefdf2" text-anchor="middle">a</text>
+</svg>
+"""
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Small Text Generator logo">
+<rect width="64" height="64" rx="14" fill="#fefdf2"/>
+<path d="M8 10h20M8 10v20M56 54H36M56 54V34" stroke="#7fbf4d" stroke-width="5" fill="none" stroke-linecap="round"/>
+<text x="32" y="46" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="800" fill="#003b3f" text-anchor="middle">a</text>
 </svg>
 """
 OG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#003b3f"/>
+<g transform="translate(920 90) scale(3.4)"><path d="M8 10h20M8 10v20M56 54H36M56 54V34" stroke="#a3d977" stroke-width="5" fill="none" stroke-linecap="round"/><text x="32" y="46" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#fefdf2" text-anchor="middle">a</text></g>
 <text x="80" y="270" font-family="Arial,sans-serif" font-size="96" font-weight="700" fill="#ffffff">SMALL TEXT</text>
 <text x="80" y="380" font-family="Arial,sans-serif" font-size="96" font-weight="700" fill="#a3d977">GENERATOR</text>
 <text x="80" y="470" font-family="Arial,sans-serif" font-size="40" fill="#d9ead6">Small, tiny, gothic and cursive copy-paste text</text>
@@ -2653,7 +2671,7 @@ def build():
     write("assets/tool.js", TOOL_JS)
     write("assets/header.js", HEADER_JS)
     write("assets/logo.svg", LOGO)
-    write("assets/favicon.svg", LOGO)
+    write("assets/favicon.svg", FAVICON)
     write("assets/og-image.svg", OG)
     write("index.html", home_page())
     urls = ["/"]
@@ -2683,7 +2701,7 @@ def build():
         "name": SITE, "short_name": "Small Text", "start_url": ".",
         "display": "standalone", "background_color": "#003b3f",
         "theme_color": "#003b3f",
-        "icons": [{"src": "assets/logo.svg", "sizes": "any",
+        "icons": [{"src": "assets/favicon.svg", "sizes": "any",
                    "type": "image/svg+xml"}]}, indent=2) + "\n")
     write("ads.txt", "# Add the real AdSense publisher line here at launch.\n")
     print(f"Built {len(urls)} pages + 404")
