@@ -1265,6 +1265,84 @@ SUPER_FAQS = [
   "Yes. It is free to use, with no sign-up, watermark or installation required. Conversion happens entirely in your browser, and your typed text is never uploaded."),
 ]
 
+SUB_INTRO = [
+ "Need a subscript generator for a chemical formula, a maths variable or a small lowered tag? Enter your text and the tool converts available letters, numbers and symbols into real Unicode subscript characters. You can copy and paste the result into plain-text notes, messages, bios and other places without a formatting toolbar.",
+ "This page offers exactly two styles: Subscript and Superscript. Both update instantly as you type, with no convert button. Choose a result, copy it and paste it where you need it. The generator is free, requires no sign-up, adds no watermark and runs entirely in your browser. Your text is never uploaded.",
+]
+
+SUB_CONTENT = """
+<div class="reveal"><h2>What is subscript text used for?</h2>
+<p>Subscript places a character below the normal writing line. It is commonly used in chemical formulas, mathematical notation and other text where a smaller, lowered character carries meaning.</p>
+<p>A chemical formula is one of the clearest uses. In a plain-text note or message, subscript numbers can make a formula easier to recognise without relying on a rich-text editor. For example, enter &ldquo;H2O&rdquo; and the Subscript result is:</p>
+<p class="example-line">Example: ₕ₂ₒ</p>
+<p>Subscript is also useful for mathematical variables with numbered indexes. Enter &ldquo;x1 + x2&rdquo; and the tool produces:</p>
+<p class="example-line">Example: ₓ₁ ₊ ₓ₂</p>
+<p>The lowered numbers help distinguish indexed variables from ordinary text. The tool also works for short decorative uses, such as a miniature lowered tag in a bio or display name; keep these phrases brief so they remain readable.</p>
+<p>Subscript has a practical advantage over manually formatting text: the output consists of Unicode characters. You can copy and paste those characters into places that do not provide a subscript formatting button.</p></div>
+
+<div class="reveal"><h2>Why some letters stay at normal size</h2>
+<p>Unicode does not provide a complete subscript alphabet. There are true lowered forms for all digits from 0 to 9, along with plus, minus, equals and parentheses. However, only some lowercase letters have subscript equivalents.</p>
+<p>The available lowercase letters are <strong>a, e, h, i, j, k, l, m, n, o, p, r, s, t, u, v and x</strong>. There are no true subscript forms for <strong>b, c, d, f, g, q, w, y and z</strong>, so those missing letters remain at normal lowercase size. Capital letters are lowered to their available small forms, but the incomplete alphabet still affects how words look.</p>
+<p>For example, entering &ldquo;Hello world&rdquo; produces this Subscript result:</p>
+<p class="example-line">Example: ₕₑₗₗₒ wₒᵣₗd</p>
+<p>The letters w and d remain full size because Unicode has no subscript forms for them. This is a character-set limitation, not a problem with the generator.</p>
+<p>If a word contains several unavailable letters, the result can look uneven. You can shorten the phrase, reword it to use available characters, or switch to the Superscript style when a raised appearance is acceptable. Superscript is not a true replacement for lowered notation, especially in chemical formulas.</p></div>
+
+<div class="reveal"><h2>Subscript vs superscript: which style should you choose?</h2>
+<p>Both styles make characters smaller, but they place them in different positions.</p>
+<ul>
+<li><strong>Subscript:</strong> characters sit below the normal writing line. Use this for chemical formulas, indexed variables and lowered markers.</li>
+<li><strong>Superscript:</strong> characters sit above the normal writing line. Use this for raised markers and decorative text when the subscript alphabet does not contain the letters you need.</li>
+</ul>
+<p>The difference matters when the position carries meaning. A chemical formula needs the lowered appearance, so replacing its subscripts with superscripts would change the notation. For a short decorative tag, however, a raised style may be an acceptable visual alternative.</p>
+<p>Superscript is also a more uniform fallback for words. It covers the full alphabet in uppercase and lowercase, as well as all digits. For the input &ldquo;Hello world&rdquo;, its result is:</p>
+<p class="example-line">Example: ᴴᵉˡˡᵒ ʷᵒʳˡᵈ</p>
+<p>Compare that with the Subscript result: w and d stay at normal size in the lowered version, while the superscript version can represent the whole word consistently. The tool displays both styles together under the All styles tab, so you can compare them before copying. Use Subscript when the lowered position is important; choose Superscript when you need a more complete alphabet for a decorative tag.</p></div>
+
+<div class="reveal"><h2>Writing clear formulas in plain text</h2>
+<p>Unicode subscript characters are useful for short, linear formulas in notes and messages. They help distinguish numbers and available letters from the surrounding text without requiring a formatting toolbar.</p>
+<p>Keep formulas simple. Long or nested formulas can become ambiguous when written in plain text because the characters do not provide the full structure of a mathematical or chemical typesetting system. A short formula is usually easier to understand than a complicated expression squeezed into one line.</p>
+<p>Some punctuation also remains on the normal writing line. Most punctuation marks do not have subscript forms; the supported lowered symbols include plus, minus, equals and parentheses. Do not expect every operator or punctuation mark to move below the line.</p>
+<p>Accented letters are handled where the base letter can convert. For example, café converts sensibly while keeping its accent, although c and f remain full size because they have no subscript forms.</p>
+<p>For technical work where exact notation and clarity matter, use a proper equation editor or chemistry editor when one is available. The generator is most useful for short formulas and simple text that needs to be copied into a plain-text field.</p></div>
+
+<div class="reveal"><h2>Limits, accessibility and search considerations</h2>
+<p>Subscript characters depend on the fonts and Unicode support of the app or device displaying them. Most apps can show many of these characters, but some phones or platforms may display empty boxes when a required character is missing from their fonts. If that happens, try Superscript for a decorative tag or reword the text to avoid the unsupported character.</p>
+<p>Screen readers may read lowered Unicode characters in unexpected ways or skip them. For accessibility, keep essential information understandable in ordinary text rather than relying on the lowered appearance alone.</p>
+<p>Search engines also treat Unicode subscript characters as different from ordinary A–Z letters and digits. A name or keyword written entirely in subscript may not be found in the same way as its plain-text version, so keep searchable names, important numbers and essential information in standard text.</p>
+<p>If you want to use lowered characters in a username, test the platform first. Some services accept them in display names but do not allow them in the underlying account handle.</p>
+<p>If you need a different appearance, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../tiny-text-generator/">Tiny Text Generator</a>, <a href="../gothic-text-generator/">Gothic Text Generator</a>, <a href="../italic-text-generator/">Italic Text Generator</a>, <a href="../strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="../superscript-generator/">Superscript Generator</a>, <a href="../cursive-text-generator/">Cursive Text Generator</a>, <a href="../upside-down-text-generator/">Upside Down Text Generator</a> and <a href="../glitch-text-generator/">Glitch Text Generator</a>.</p></div>
+"""
+
+SUB_STEPS = [
+ "Type or paste your text. Enter a chemical formula, indexed variable, short tag or phrase in the input area; the maximum input length is 2,000 characters.",
+ "Compare the styles. Both Subscript and Superscript update live as you type. Use the filter tabs to view one style at a time, or select All styles to see both together.",
+ "Copy your result. Press the Copy button beside the style you want, or click the result itself to copy it.",
+ "Paste and check it. Paste the text into your note, message, bio or other destination and check how it looks at phone size. If lowered letters appear as boxes or make a word look uneven, try Superscript or reword the phrase.",
+]
+
+SUB_NOTE = ("You can use Remove styling to turn the converted text back into plain "
+            "text, or Clear to empty the input. The character count shows how many "
+            "characters remain for Instagram bios (150), TikTok bios (80) and X posts "
+            "(280). Recent copies keeps the last 10 copies in your browser only. Your "
+            "typed text is also kept for the current browser tab session, so it "
+            "follows you between this site's tool pages; it is never uploaded.")
+
+SUB_FAQS = [
+ ("Can I write chemical formulas with this generator?",
+  "Yes. It converts available letters and numbers into Unicode subscript characters for copying into plain-text notes and messages. For example, H2O becomes ₕ₂ₒ. Keep formulas short and check the result, especially if the notation is complex."),
+ ("Why do some letters stay full size?",
+  "Unicode does not contain a true subscript character for every letter. When a letter has no lowered equivalent, the generator keeps it at normal lowercase size rather than substituting an unrelated character."),
+ ("Which letters have no subscript form?",
+  "The lowercase letters without true subscript forms are b, c, d, f, g, q, w, y and z. Other supported letters can be lowered, along with all digits from 0 to 9 and the supported mathematical symbols."),
+ ("What is the difference between subscript and superscript?",
+  "Subscript characters sit below the writing line and are useful for formulas and indexed variables. Superscript characters sit above the line. Superscript covers the full alphabet in upper and lower case, making it a more uniform fallback for decorative text."),
+ ("Will search engines find subscript text?",
+  "Search engines treat Unicode subscript characters differently from ordinary letters and digits. Keep important keywords, searchable names and essential information in plain text so they remain easy to recognise and search."),
+ ("Is the generator free?",
+  "Yes. It is free to use, with no sign-up, watermark or installation required. Conversion runs entirely in your browser, and your text is never uploaded."),
+]
+
 
 def home_page():
     specimen_rows = "".join(
@@ -1403,6 +1481,10 @@ def tool_page(t):
         sections = [SUPER_CONTENT]
         step_items, faqs, intro_paras = SUPER_STEPS, SUPER_FAQS, SUPER_INTRO
         note = f"<p>{esc(SUPER_NOTE)}</p>"
+    elif slug == "subscript-generator":
+        sections = [SUB_CONTENT]
+        step_items, faqs, intro_paras = SUB_STEPS, SUB_FAQS, SUB_INTRO
+        note = f"<p>{esc(SUB_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
