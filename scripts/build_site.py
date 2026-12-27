@@ -8,6 +8,7 @@ so page text and tool output always agree.
 import html
 import json
 import os
+import pathlib
 import shutil
 import unicodedata
 import sys
@@ -272,31 +273,34 @@ border-bottom:1px solid var(--line)}
 .history h3{font-size:.95rem;margin:0 0 8px}
 .history ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .history li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:9px 14px;word-break:break-word}
-.rows-list{display:grid;gap:20px;margin-top:34px}
-.numrow{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center;
-background:#cdeaa9;border-radius:20px;padding:22px 30px 22px 22px;text-decoration:none;
-color:var(--ink);transition:transform .3s,box-shadow .3s}
-.numrow:nth-child(even){background:#fff;border:1px solid var(--line)}
-.numrow:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.numrow .photo{position:relative;background:var(--teal);color:#fff;border-radius:16px;
-min-height:168px;display:grid;place-items:center;padding:26px 20px;overflow:hidden}
-.numrow:nth-child(even) .photo{background:var(--lime);color:#0d2b12}
-.numrow .photo::after{content:"";position:absolute;inset:auto -30% -55% auto;width:190px;height:190px;
-border-radius:50%;background:rgba(163,217,119,.35);transition:transform .5s ease}
-.numrow:nth-child(even) .photo::after{background:rgba(0,59,63,.16)}
-.numrow:hover .photo::after{transform:scale(1.45)}
-.numrow .photo .sample{position:relative;z-index:1;font-size:1.55rem;text-align:center;
-word-break:break-word;line-height:1.5;transition:transform .35s ease}
-.numrow:hover .photo .sample{transform:scale(1.06)}
-.numrow .no{position:absolute;top:12px;left:16px;z-index:1;font-family:Oswald,sans-serif;
-font-size:1.05rem;font-weight:600;letter-spacing:.08em}
-.numrow h3{margin:0 0 6px;font-size:1.35rem}
-.numrow p{margin:0;color:#33463c;max-width:56ch}
-.numrow .more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--teal);
-color:#fff;border-radius:999px;padding:8px 20px;font-weight:600;font-size:.92rem;transition:background .25s}
+.rows-list{display:grid;gap:18px;margin-top:34px}
+.numrow{display:grid;grid-template-columns:42px 330px 1fr;gap:22px;align-items:center;
+background:#cdeaa9;border-radius:14px;padding:20px 28px 20px 20px;text-decoration:none;
+color:var(--ink);transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s}
+.numrow:nth-child(even){background:#d9f1ba}
+.numrow:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,59,63,.18)}
+.numrow .no{align-self:start;padding-top:6px;font-family:Oswald,sans-serif;font-size:1.15rem;
+font-weight:600;letter-spacing:.04em;color:var(--teal);transition:transform .4s ease}
+.numrow:hover .no{transform:translateY(4px)}
+.numrow .photo{position:relative;border-radius:12px;min-height:176px;overflow:hidden;background:var(--teal)}
+.numrow .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+transform:scale(1.12);transition:transform 1s cubic-bezier(.22,.8,.3,1)}
+.numrow.in .photo img{transform:scale(1)}
+.numrow:hover .photo img{transform:scale(1.07)}
+.numrow .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,59,63,.55))}
+.numrow .photo .sample{position:absolute;left:14px;bottom:12px;z-index:1;color:#fff;
+background:rgba(0,59,63,.72);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35);
+border-radius:999px;padding:5px 14px;font-size:1rem;max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.numrow h3{margin:0 0 7px;font-size:1.45rem;color:var(--teal);letter-spacing:.015em}
+.numrow p{margin:0;color:#263b31;font-size:.94rem;line-height:1.55;max-width:58ch}
+.numrow .ptag{border-color:#5f8f4e;background:transparent;color:#23402f;padding:2px 11px;font-size:.7rem}
+.numrow .more{display:inline-flex;align-items:center;gap:8px;margin-top:15px;background:var(--teal);
+color:#fff;border-radius:999px;padding:8px 20px;font-weight:600;font-size:.9rem;transition:background .25s,transform .25s}
+.numrow:hover .more{background:#0d2b12;transform:translateY(-2px)}
 .numrow .more .arr{transition:transform .25s}
-.numrow:hover .more{background:#0d2b12}
 .numrow:hover .more .arr{transform:translateX(4px)}
+.numrow.reveal{transform:translateY(34px) scale(.985)}
+.numrow.reveal.in{transform:none}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
 .stat{border-top:3px solid var(--lime);padding-top:14px}
 .stat b{font-family:Oswald,sans-serif;font-size:2.1rem;display:block;color:var(--teal)}
@@ -375,7 +379,7 @@ transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
  section{padding:52px 0}
  .cards{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(2,1fr)}
- .numrow{grid-template-columns:1fr;padding:18px}
+ .numrow{grid-template-columns:34px 1fr;padding:16px}.numrow .photo{grid-column:2}.numrow .body{grid-column:2}
  .numrow .photo{min-height:130px}
  .trust-cards{grid-template-columns:1fr}
  .style-row{flex-wrap:wrap}
@@ -736,13 +740,19 @@ def home_page():
         tags = "".join(f'<span class="ptag">{esc(STYLES[x][0])}</span>'
                        for x in TOOL_STYLES[t["slug"]][:3])
         side = "from-left" if i % 2 else "from-right"
+        photos=["phone","typewriter","specimen","laptop","press","neon","phone","specimen","typewriter","neon"]
+        alts=["Typing a message on a smartphone","Close-up of a typewriter key","Historic type specimen page","Typing on a vintage typewriter","Metal printing press letters","Neon letter sign"]
+        pi=(i-1)%len(photos); ph=photos[pi]
+        import base64 as _b64
+        img=_b64.b64encode((pathlib.Path(ROOT)/"assets"/"cards"/f"{ph}.webp").read_bytes()).decode()
         numbered.append(
             f'<a class="numrow reveal {side}" style="--d:{(i % 3) * 0.08:.2f}s" href="{t["slug"]}/">'
-            f'<span class="photo"><span class="no">{i:02d}</span>'
+            f'<span class="no">{i:02d}</span>'
+            f'<span class="photo"><img src="data:image/webp;base64,{img}" alt="{alts[pi%len(alts)]}" loading="lazy" width="560" height="340">'
             f'<span class="sample">{esc(convert(t["example"], style))}</span></span>'
-            f'<span><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p>'
+            f'<span class="body"><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p>'
             f'<span class="ptags">{tags}</span>'
-            f'<span class="more">Open tool <span class="arr">&rarr;</span></span></span></a>')
+            f'<span class="more">Learn More</span></span></a>')
     body = f"""
 <main>
 <div class="hero"><div class="wrap"><div class="grid">
@@ -972,7 +982,7 @@ COMPANY = {
      "Strikethrough and glitch effects use Combining Diacritical Marks, attached per character. Upside down text uses turned letters from IPA Extensions and related blocks, with the string reversed to complete the rotation."]),
    ("Reference material",
     ["Character assignments follow the Unicode Standard and its code charts, published by the Unicode Consortium at unicode.org. Platform behaviour notes come from the public help pages of the services named and from direct testing of pasted text.",
-     "No third-party text, fonts or images are copied into the tools. The specimen panels on this site are live text rendered by the same engine you use in the tool boxes."]),
+     "Homepage tool-card photographs come from Wikimedia Commons under their stated free licences (CC BY 2.0, CC BY-SA 2.0/4.0 and public domain), resized and converted to WebP. The specimen panels are live text rendered by the same engine you use in the tool boxes."]),
  ]),
 }
 
