@@ -221,19 +221,21 @@ background:var(--teal);color:#fff;padding:13px 20px;border-bottom:2px solid #0d2
 font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
 .specimen .board-head b{color:var(--lime);font-weight:700}
 .specimen .big{font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:600;
-font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;padding:26px 24px 6px;word-break:break-word}
+font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;padding:20px 24px 4px;word-break:break-word}
 .specimen .big small{display:block;font-family:Inter,sans-serif;text-transform:none;
 font-size:.92rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.55}
 .specimen .rows{margin:16px 24px 0;border-top:2px solid #0d2b12}
-.specimen .rows div{display:flex;flex-wrap:wrap;min-width:0;align-items:baseline;gap:14px;padding:12px 2px;
+.specimen .rows div{display:flex;flex-wrap:wrap;min-width:0;align-items:baseline;gap:14px;padding:10px 2px;
 border-bottom:1px solid var(--line);font-size:1.22rem;word-break:break-word;
 transition:background .25s,padding-left .25s}
 .specimen .rows div:hover{background:var(--mint);padding-left:10px}
 .specimen .rows .idx{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:#6db33f;font-weight:700}
 .specimen .rows .lbl{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;letter-spacing:.12em;
 text-transform:uppercase;color:var(--muted)}
-.specimen .board-foot{display:flex;gap:8px;flex-wrap:wrap;padding:18px 24px 22px}
+.specimen .board-foot{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px 18px}
 .specimen .board-foot .ptag{background:transparent}
+.specimen .hero-photos{margin:16px 24px 2px;max-width:none;gap:10px}
+.specimen .hero-photos .photo{height:104px}
 .eyebrow{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;
 padding:5px 16px;font-size:.78rem;font-weight:700;letter-spacing:.14em;
 text-transform:uppercase;margin-bottom:18px}
@@ -384,6 +386,90 @@ section:hover .eyebrow{transform:translateY(-2px)}
 background:var(--teal);color:#fff;padding:12px 26px;border-radius:999px;font-weight:600;
 transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
 .toast.show{transform:translate(-50%,0)}
+
+/* ===== Motion pass 2026-12-27 (video study) =====
+   Start: hero pieces rise in sequence, photos clip-reveal, specimen
+   slides in with its rows staggering. Scroll: headings shift colour,
+   numbered cards slide from alternating sides while their photo
+   un-clips and the sample pill pops, stats count up. Transform and
+   opacity only; everything below is inert under reduced motion. */
+@keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes slideRight{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+@keyframes clipIn{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}
+@keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+header{animation:navIn .6s cubic-bezier(.16,1,.3,1) both;transition:box-shadow .3s}
+header.scrolled{box-shadow:0 10px 30px rgba(0,59,63,.38)}
+.hero h1{animation:riseIn .85s cubic-bezier(.16,1,.3,1) .05s both}
+.hero .lead{animation:riseIn .85s cubic-bezier(.16,1,.3,1) .2s both}
+.hero .cta{animation:riseIn .85s cubic-bezier(.16,1,.3,1) .34s both}
+.hero-photos .photo{animation:clipIn .95s cubic-bezier(.16,1,.3,1) both}
+.hero-photos .photo:nth-child(1){animation-delay:.48s}
+.hero-photos .photo:nth-child(2){animation-delay:.6s}
+.hero-photos .photo:nth-child(3){animation-delay:.72s}
+.hero-photos .photo img{transform:scale(1.18)}
+.hero-photos .photo:hover img{transform:scale(1.24)}
+.hero-photos .photo .sample{animation:popIn .55s cubic-bezier(.16,1,.3,1) both}
+.hero-photos .photo:nth-child(1) .sample{animation-delay:.95s}
+.hero-photos .photo:nth-child(2) .sample{animation-delay:1.07s}
+.hero-photos .photo:nth-child(3) .sample{animation-delay:1.19s}
+.specimen{animation:slideRight .95s cubic-bezier(.16,1,.3,1) .28s both}
+.specimen .rows div{animation:riseIn .7s cubic-bezier(.16,1,.3,1) both}
+.specimen .rows div:nth-child(1){animation-delay:.62s}
+.specimen .rows div:nth-child(2){animation-delay:.74s}
+.specimen .rows div:nth-child(3){animation-delay:.86s}
+.specimen .rows div:nth-child(4){animation-delay:.98s}
+.specimen .board-foot .ptag{animation:popIn .5s cubic-bezier(.16,1,.3,1) both}
+.specimen .board-foot .ptag:nth-child(1){animation-delay:1.1s}
+.specimen .board-foot .ptag:nth-child(2){animation-delay:1.2s}
+.specimen .board-foot .ptag:nth-child(3){animation-delay:1.3s}
+main>section:first-of-type .toolcard,main .crumbs+section .toolcard{animation:riseIn .8s cubic-bezier(.16,1,.3,1) .12s both}
+/* Reveal: hidden state only when JS is present, so no-JS still reads. */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(34px) scale(.99);
+transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.js .reveal.from-left{transform:translateX(-44px)}
+.js .reveal.from-right{transform:translateX(44px)}
+.js .reveal.in{opacity:1;transform:none}
+.js h2.reveal:not(.in) .lime{color:#9db98a;transform:translateY(8px)}
+h2 .lime{transition:color .7s ease .15s,transform .7s cubic-bezier(.16,1,.3,1) .15s}
+.js .eyebrow.reveal{transform:translateY(16px) scale(.94)}
+/* Numbered cards: photo un-clips, pill pops, tags stagger on entry. */
+.js .numrow.reveal{opacity:1}
+.numrow .photo{clip-path:inset(0 0 0 0 round 8px);
+transition:clip-path .95s cubic-bezier(.16,1,.3,1) .12s}
+.js .numrow.reveal:not(.in) .photo{clip-path:inset(0 100% 0 0 round 8px)}
+.numrow .photo img{transform:scale(1.16);transition:transform 1.1s cubic-bezier(.16,1,.3,1) .12s}
+.numrow.in .photo img{transform:scale(1)}
+.numrow:hover .photo img{transform:scale(1.07);transition-delay:0s}
+.numrow .photo .sample{transition:opacity .5s ease .5s,transform .55s cubic-bezier(.16,1,.3,1) .5s}
+.js .numrow.reveal:not(.in) .photo .sample{opacity:0;transform:translateY(14px) scale(.92)}
+.numrow .no{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.js .numrow.reveal:not(.in) .no{transform:translateY(16px)}
+.numrow.in .ptag{transition-delay:calc(var(--d,0s) + .35s)}
+.numrow:hover .ptag{transition-delay:0s}
+/* Stats, trust dots, wide panel */
+.stat{position:relative;border-top:0;padding-top:17px}
+.stat::before{content:"";position:absolute;top:0;left:0;height:3px;width:100%;
+background:var(--lime);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.js .stat.reveal:not(.in)::before{transform:scaleX(0)}
+.trust-card .dot{transition:transform .55s cubic-bezier(.16,1,.3,1) .25s}
+.js .trust-card.reveal:not(.in) .dot{transform:scale(0) rotate(-40deg)}
+.wide-panel .big{transition:opacity .8s ease .2s,transform .8s cubic-bezier(.16,1,.3,1) .2s}
+.js .wide-panel.reveal:not(.in) .big{opacity:0;transform:translateY(22px) scale(.97)}
+/* Tool micro-motion: tab switches cascade rows, presses compress. */
+.style-row.row-in{animation:rowIn .45s cubic-bezier(.16,1,.3,1) both}
+.btn:active{transform:translateY(0) scale(.96)}
+.copy:active{transform:scale(.94)}
+.toast{transition:transform .45s cubic-bezier(.16,1.4,.3,1)}
+/* FAQ: answer fades in, plus rotates into a cross. */
+.faq summary::after{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+.faq details[open] p{animation:rowIn .4s cubic-bezier(.16,1,.3,1) both}
+.steps li{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.steps li:hover{transform:translateX(6px);box-shadow:0 12px 28px rgba(0,59,63,.12)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lime2);outline-offset:3px}
 @media(max-width:860px){
  header{position:static}
  .nav{flex-wrap:wrap;gap:14px}
@@ -405,7 +491,8 @@ transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
  .specimen{box-shadow:9px 9px 0 var(--lime)}
  .hero-photos{margin-top:30px;gap:9px}.hero-photos .photo{height:92px}
  .specimen .big{padding:22px 18px 4px}.specimen .rows{margin:14px 18px 0}
- .specimen .board-foot{padding:16px 18px 18px}
+ .specimen .board-foot{padding:14px 18px 16px}
+ .specimen .hero-photos{margin:14px 18px 0;gap:8px}.specimen .hero-photos .photo{height:82px}
 }
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important}
@@ -523,9 +610,16 @@ document.querySelectorAll("[data-tool]").forEach(function (root) {
         t.setAttribute("aria-selected", t === tab ? "true" : "false");
       });
       var want = tab.getAttribute("data-filter");
+      var shown = 0;
       rows.forEach(function (row) {
-        row.style.display =
-          want === "all" || row.getAttribute("data-style") === want ? "" : "none";
+        var show = want === "all" || row.getAttribute("data-style") === want;
+        row.style.display = show ? "" : "none";
+        if (show) {
+          row.classList.remove("row-in");
+          void row.offsetWidth;
+          row.style.animationDelay = (shown++ * 0.07) + "s";
+          row.classList.add("row-in");
+        }
       });
     });
   });
@@ -591,13 +685,32 @@ var io = "IntersectionObserver" in window ? new IntersectionObserver(function (e
       io.unobserve(e.target);
     }
   });
-}, { threshold: 0, rootMargin: '0px 0px -4% 0px' }) : null;
+}, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }) : null;
 document.querySelectorAll("[data-countup]").forEach(function (el) {
   el.classList.add("reveal");
+});
+document.querySelectorAll(
+  ".eyebrow,.steps li,.faq details,.stat,.example"
+).forEach(function (el) {
+  if (el.classList.contains("reveal")) return;
+  var sibs = el.parentElement ? Array.prototype.indexOf.call(
+    el.parentElement.children, el) : 0;
+  el.style.setProperty("--d", Math.min(sibs, 5) * 0.09 + "s");
+  if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+    el.classList.add("reveal");
+  }
 });
 document.querySelectorAll(".reveal").forEach(function (el) {
   if (io) io.observe(el); else el.classList.add("in");
 });
+var headerEl = document.querySelector("header");
+if (headerEl) {
+  var onScroll = function () {
+    headerEl.classList.toggle("scrolled", window.scrollY > 24);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
 var consent = document.querySelector("[data-consent]");
 if (consent) {
   if (!localStorage.getItem("smalltext-cookie-consent")) consent.hidden = false;
@@ -663,7 +776,7 @@ box-shadow:var(--shadow);z-index:98">
 store one small preference when you dismiss this notice, and fonts load from Google.</p>
 <button class="btn small" type="button">Got it</button></div>
 <script src="{prefix}assets/text.js" defer></script>
-<script src="{prefix}assets/tool.js" defer></script>"""
+<script src="{prefix}assets/tool.js?v=20261227g" defer></script>"""
 
 def shell(prefix, title, desc, body, schema, current=""):
     canon = f"{BASE}/{current}" if BASE else ("./" if not current else f"../{current}")
@@ -685,7 +798,8 @@ def shell(prefix, title, desc, body, schema, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227f">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227g">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -1467,12 +1581,12 @@ and six more copy-and-paste styles. Free, instant, and nothing you type
 leaves your browser.</p>
 <div class="cta"><a class="btn" href="#tool">Make small text <span class="arr">&rarr;</span></a>
 <a class="btn ghost" href="#tools">See all 10 tools</a></div>
-<div class="hero-photos">{hero_photos}</div>
 </div>
 <div class="specimen" aria-label="Small text style examples">
 <div class="board-head"><span>Specimen <b>No. 01</b></span><span>Unicode letters</span></div>
 <div class="big">{esc(convert('Hello world', 'smallCaps'))}
 <small>One line of typing, set four ways. Every row is real text you can copy.</small></div>
+<div class="hero-photos">{hero_photos}</div>
 <div class="rows">{specimen_rows}</div>
 <div class="board-foot"><span class="ptag">Free</span><span class="ptag">Copy &amp; paste</span><span class="ptag">No sign-up</span></div>
 </div>

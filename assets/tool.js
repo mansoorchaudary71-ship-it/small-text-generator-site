@@ -63,9 +63,16 @@ document.querySelectorAll("[data-tool]").forEach(function (root) {
         t.setAttribute("aria-selected", t === tab ? "true" : "false");
       });
       var want = tab.getAttribute("data-filter");
+      var shown = 0;
       rows.forEach(function (row) {
-        row.style.display =
-          want === "all" || row.getAttribute("data-style") === want ? "" : "none";
+        var show = want === "all" || row.getAttribute("data-style") === want;
+        row.style.display = show ? "" : "none";
+        if (show) {
+          row.classList.remove("row-in");
+          void row.offsetWidth;
+          row.style.animationDelay = (shown++ * 0.07) + "s";
+          row.classList.add("row-in");
+        }
       });
     });
   });
@@ -131,13 +138,32 @@ var io = "IntersectionObserver" in window ? new IntersectionObserver(function (e
       io.unobserve(e.target);
     }
   });
-}, { threshold: 0, rootMargin: '0px 0px -4% 0px' }) : null;
+}, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }) : null;
 document.querySelectorAll("[data-countup]").forEach(function (el) {
   el.classList.add("reveal");
+});
+document.querySelectorAll(
+  ".eyebrow,.steps li,.faq details,.stat,.example"
+).forEach(function (el) {
+  if (el.classList.contains("reveal")) return;
+  var sibs = el.parentElement ? Array.prototype.indexOf.call(
+    el.parentElement.children, el) : 0;
+  el.style.setProperty("--d", Math.min(sibs, 5) * 0.09 + "s");
+  if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+    el.classList.add("reveal");
+  }
 });
 document.querySelectorAll(".reveal").forEach(function (el) {
   if (io) io.observe(el); else el.classList.add("in");
 });
+var headerEl = document.querySelector("header");
+if (headerEl) {
+  var onScroll = function () {
+    headerEl.classList.toggle("scrolled", window.scrollY > 24);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
 var consent = document.querySelector("[data-consent]");
 if (consent) {
   if (!localStorage.getItem("smalltext-cookie-consent")) consent.hidden = false;
