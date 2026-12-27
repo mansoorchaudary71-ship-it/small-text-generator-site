@@ -205,8 +205,8 @@ text-decoration:none;cursor:pointer;font-size:1rem;transition:background .2s,tra
 .hero h1 .lime{color:var(--lime)}
 .hero .lead{color:#d9ead6;font-size:1.13rem;max-width:54ch}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.hero-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px;max-width:560px}
-.hero-photos .photo{position:relative;border:0;border-radius:8px;height:118px;overflow:hidden;background:transparent;box-shadow:none;outline:0}
+.hero-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%}
+.hero-photos .photo{position:relative;display:block;border:0;border-radius:8px;aspect-ratio:1/1;height:auto;overflow:hidden;background:transparent;box-shadow:none;outline:0}
 .hero-photos .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1s cubic-bezier(.22,.8,.3,1)}
 .hero-photos .photo:hover img{transform:scale(1.14)}
 .hero-photos .photo .sample{position:absolute;left:10px;bottom:10px;z-index:1;color:#fff;background:rgba(0,59,63,.78);border:0;box-shadow:none;border-radius:999px;padding:4px 12px;font-size:.92rem;max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -234,8 +234,6 @@ transition:background .25s,padding-left .25s}
 text-transform:uppercase;color:var(--muted)}
 .specimen .board-foot{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px 18px}
 .specimen .board-foot .ptag{background:transparent}
-.specimen .hero-photos{margin:16px 24px 2px;max-width:none;gap:10px}
-.specimen .hero-photos .photo{height:104px}
 .eyebrow{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;
 padding:5px 16px;font-size:.78rem;font-weight:700;letter-spacing:.14em;
 text-transform:uppercase;margin-bottom:18px}
@@ -408,6 +406,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,59,63,.38)}
 .hero-photos .photo:nth-child(1){animation-delay:.48s}
 .hero-photos .photo:nth-child(2){animation-delay:.6s}
 .hero-photos .photo:nth-child(3){animation-delay:.72s}
+.hero-photos .photo:nth-child(4){animation-delay:.84s}
 .hero-photos .photo img{transform:scale(1.18)}
 .hero-photos .photo:hover img{transform:scale(1.24)}
 .hero-photos .photo .sample{animation:popIn .55s cubic-bezier(.16,1,.3,1) both}
@@ -489,10 +488,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
  .style-row .meta{min-width:0;width:100%}
  footer .cols{grid-template-columns:1fr}
  .specimen{box-shadow:9px 9px 0 var(--lime)}
- .hero-photos{margin-top:30px;gap:9px}.hero-photos .photo{height:92px}
+ .hero-photos{gap:10px}
  .specimen .big{padding:22px 18px 4px}.specimen .rows{margin:14px 18px 0}
  .specimen .board-foot{padding:14px 18px 16px}
- .specimen .hero-photos{margin:14px 18px 0;gap:8px}.specimen .hero-photos .photo{height:82px}
 }
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important}
@@ -799,7 +797,7 @@ def shell(prefix, title, desc, body, schema, current=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227h">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227i">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -1689,20 +1687,16 @@ GLITCH_FAQS = [
 
 
 def home_page():
-    specimen_rows = "".join(
-        f'<div><span class="idx">{i:02d}</span>{esc(convert("Small text, big style", s))}'
-        f'<span class="lbl">{esc(STYLES[s][0])}</span></div>'
-        for i, s in enumerate(["smallCaps", "superscript", "gothic", "script"], 1))
     import base64 as _hb64
-    _hero=[("typewriter","Close-up of typewriter letter keys","smallCaps","Type"),
-           ("specimen","Historic type specimen page","gothic","Type"),
-           ("press","Metal printing press letters","script","Type")]
+    _hero=[("typewriter","Close-up of typewriter letter keys"),
+           ("specimen","Historic type specimen page"),
+           ("press","Metal printing press letters"),
+           ("calligraphy","Handwritten calligraphy on coloured paper")]
     hero_photos="".join(
         f'<span class="photo"><img src="data:image/webp;base64,'
         f'{_hb64.b64encode((pathlib.Path(ROOT)/"assets"/"cards"/f"{n}.webp").read_bytes()).decode()}" '
-        f'alt="{a}" width="560" height="340">'
-        f'<span class="sample">{esc(convert(w,st))}</span></span>'
-        for n,a,st,w in _hero)
+        f'alt="{a}" width="560" height="560"></span>'
+        for n,a in _hero)
     numbered = []
     for i, t in enumerate(TOOLS, 1):
         style = TOOL_STYLES[t["slug"]][0]
@@ -1733,14 +1727,7 @@ leaves your browser.</p>
 <div class="cta"><a class="btn" href="#tool">Make small text <span class="arr">&rarr;</span></a>
 <a class="btn ghost" href="#tools">See all 10 tools</a></div>
 </div>
-<div class="specimen" aria-label="Small text style examples">
-<div class="board-head"><span>Specimen <b>No. 01</b></span><span>Unicode letters</span></div>
-<div class="big">{esc(convert('Hello world', 'smallCaps'))}
-<small>One line of typing, set four ways. Every row is real text you can copy.</small></div>
 <div class="hero-photos">{hero_photos}</div>
-<div class="rows">{specimen_rows}</div>
-<div class="board-foot"><span class="ptag">Free</span><span class="ptag">Copy &amp; paste</span><span class="ptag">No sign-up</span></div>
-</div>
 </div></div></div>
 
 <section id="tool"><div class="wrap">
@@ -1972,7 +1959,7 @@ COMPANY = {
      "Strikethrough and glitch effects use Combining Diacritical Marks, attached per character. Upside down text uses turned letters from IPA Extensions and related blocks, with the string reversed to complete the rotation."]),
    ("Reference material",
     ["Character assignments follow the Unicode Standard and its code charts, published by the Unicode Consortium at unicode.org. Platform behaviour notes come from the public help pages of the services named and from direct testing of pasted text.",
-     "Homepage tool-card photographs come from Wikimedia Commons under their stated free licences (CC BY 2.0, CC BY-SA 2.0/4.0 and public domain), resized and converted to WebP. The specimen panels are live text rendered by the same engine you use in the tool boxes."]),
+     "Homepage tool-card photographs come from Wikimedia Commons under their stated free licences (CC BY 2.0, CC BY-SA 2.0/4.0 and public domain), resized and converted to WebP."]),
  ]),
 }
 
