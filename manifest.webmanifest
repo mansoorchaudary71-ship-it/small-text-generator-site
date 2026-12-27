@@ -1,0 +1,15 @@
+{
+  "name": "Small Text Generator",
+  "short_name": "Small Text",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#003b3f",
+  "theme_color": "#003b3f",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

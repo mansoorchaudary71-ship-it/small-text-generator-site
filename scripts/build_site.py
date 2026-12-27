@@ -1,0 +1,952 @@
+#!/usr/bin/env python3
+"""Build the Small Text Generator site (Ready-for-Domain).
+
+Single source of truth: character maps below generate both the live
+JavaScript engine (assets/text.js) and the worked examples in the copy,
+so page text and tool output always agree.
+"""
+import html
+import json
+import os
+import shutil
+import unicodedata
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tools_data import TOOLS
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = ""  # set to the final domain at launch, e.g. https://example.com
+DATE = "2026-12-27"
+SITE = "Small Text Generator"
+OWNER = "Muhammad Mansoor Haidar"
+PHONE = "+92 305 5728945"
+WA = "https://wa.me/923055728945"
+TEL = "tel:+923055728945"
+MAIL = "mailto:mansoorchaudary71@gmail.com"
+
+AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+az = "abcdefghijklmnopqrstuvwxyz"
+DIG = "0123456789"
+
+def m(upper, lower, digits=None):
+    d = {}
+    for a, b in zip(AZ, upper):
+        d[a] = b
+    for a, b in zip(az, lower):
+        d[a] = b
+    if digits:
+        for a, b in zip(DIG, digits):
+            d[a] = b
+    return d
+
+SMALL_CAPS = m("ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ",
+               "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ")
+SUPER = m("ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾ𐞥ᴿˢᵀᵁⱽᵂˣʸᶻ",
+          "ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖ𐞥ʳˢᵗᵘᵛʷˣʸᶻ",
+          "⁰¹²³⁴⁵⁶⁷⁸⁹")
+SUPER.update({"+": "⁺", "-": "⁻", "=": "⁼", "(": "⁽", ")": "⁾"})
+SUB = {"a": "ₐ", "e": "ₑ", "h": "ₕ", "i": "ᵢ", "j": "ⱼ", "k": "ₖ",
+       "l": "ₗ", "m": "ₘ", "n": "ₙ", "o": "ₒ", "p": "ₚ", "r": "ᵣ",
+       "s": "ₛ", "t": "ₜ", "u": "ᵤ", "v": "ᵥ", "x": "ₓ"}
+for a, b in zip(DIG, "₀₁₂₃₄₅₆₇₈₉"):
+    SUB[a] = b
+SUB.update({"+": "₊", "-": "₋", "=": "₌", "(": "₍", ")": "₎"})
+for a in AZ:
+    SUB[a] = SUB.get(a.lower(), a.lower())
+
+GOTHIC = m("𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ",
+           "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷")
+GOTHIC_B = m("𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅",
+             "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟")
+ITALIC = m("𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍",
+           "𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧")
+ITALIC_B = m("𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁",
+             "𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛")
+ITALIC_SANS = m("𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡",
+                "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻")
+SCRIPT = m("𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵",
+           "𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏")
+SCRIPT_B = m("𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩",
+             "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃")
+FLIP = dict(zip(az, "ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz"))
+FLIP.update(dict(zip(AZ, "∀ᙠƆᗡƎℲ⅁HIᒋꓘ⅃WNOԀΌᴚS⊥∩ΛMX⅄Z")))
+FLIP.update(dict(zip(DIG, "0ƖᄅƐㄣϛ9ㄥ86")))
+for _k, _v in list(FLIP.items()):
+    if _v not in FLIP and len(_v) == 1:
+        FLIP[_v] = _k
+FLIP.update({"?": "¿", "!": "¡", ".": "˙", ",": "'", "'": ",", '"': "„",
+             "(": ")", ")": "(", "[": "]", "]": "[", "&": "⅋", "_": "‾"})
+
+BOLD = m("𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭",
+         "𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇",
+         "𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵")
+CIRCLED = m("ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ",
+            "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ")
+CIRCLED.update(dict(zip(DIG, "⓪①②③④⑤⑥⑦⑧⑨")))
+
+MAPS = {
+    "smallCaps": SMALL_CAPS, "superscript": SUPER, "subscript": SUB,
+    "gothic": GOTHIC, "gothicBold": GOTHIC_B, "italic": ITALIC,
+    "italicBold": ITALIC_B, "italicSans": ITALIC_SANS,
+    "script": SCRIPT, "scriptBold": SCRIPT_B, "flip": FLIP,
+    "bold": BOLD, "circled": CIRCLED,
+}
+
+# style key -> (label, kind) kind: map | strike | glitch
+STYLES = {
+    "smallCaps": ("Small caps", "map"),
+    "superscript": ("Superscript", "map"),
+    "subscript": ("Subscript", "map"),
+    "gothic": ("Gothic fraktur", "map"),
+    "gothicBold": ("Bold gothic", "map"),
+    "italic": ("Italic", "map"),
+    "italicBold": ("Bold italic", "map"),
+    "italicSans": ("Sans italic", "map"),
+    "script": ("Cursive script", "map"),
+    "scriptBold": ("Bold cursive", "map"),
+    "flip": ("Upside down", "flip"),
+    "strike": ("Strikethrough", "strike:\u0336"),
+    "strikeDouble": ("Double strike", "strike:\u0336\u0336"),
+    "strikeSlash": ("Slash strike", "strike:\u0338"),
+    "glitchLight": ("Light glitch", "glitch:2"),
+    "glitchMedium": ("Medium glitch", "glitch:5"),
+    "glitchHeavy": ("Heavy glitch", "glitch:10"),
+    "bold": ("Bold", "map"),
+    "circled": ("Circled", "map"),
+    "underline": ("Underline", "strike:\u0332"),
+}
+
+TOOL_STYLES = {
+    "small-text-generator": ["smallCaps", "superscript", "subscript", "bold", "circled", "underline"],
+    "tiny-text-generator": ["superscript", "subscript", "smallCaps"],
+    "gothic-text-generator": ["gothic", "gothicBold"],
+    "italic-text-generator": ["italic", "italicBold", "italicSans"],
+    "strikethrough-text-generator": ["strike", "strikeDouble", "strikeSlash"],
+    "superscript-generator": ["superscript", "smallCaps"],
+    "subscript-generator": ["subscript", "superscript"],
+    "cursive-text-generator": ["script", "scriptBold"],
+    "upside-down-text-generator": ["flip"],
+    "glitch-text-generator": ["glitchLight", "glitchMedium", "glitchHeavy"],
+}
+
+GLITCH_MARKS = [chr(c) for c in range(0x0300, 0x0370)]
+
+def convert(text, style):
+    label, kind = STYLES[style]
+    if kind == "map":
+        mp = MAPS[style]
+        out = []
+        for ch in unicodedata.normalize("NFD", text):
+            out.append(mp.get(ch, ch))
+        return "".join(out)
+    if kind == "flip":
+        return "".join(FLIP.get(ch, ch) for ch in reversed(text))
+    if kind.startswith("strike:"):
+        mark = kind.split(":", 1)[1]
+        return "".join(ch + mark if ch != " " else " " for ch in text)
+    if kind.startswith("glitch:"):
+        n = int(kind.split(":")[1])
+        out = []
+        for i, ch in enumerate(text):
+            out.append(ch)
+            if ch != " ":
+                for j in range(n):
+                    out.append(GLITCH_MARKS[(i * 7 + j * 13) % len(GLITCH_MARKS)])
+        return "".join(out)
+    raise ValueError(style)
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+CSS = """
+:root{--teal:#003b3f;--teal2:#06474c;--lime:#a3d977;--lime2:#8fce5a;--cream:#fefdf2;
+--mint:#e3f2cf;--ink:#17201c;--muted:#4c5a53;--line:#dde5d2;--white:#fff;
+--shadow:0 18px 44px rgba(0,59,63,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",Inter,sans-serif;text-transform:uppercase;
+line-height:1.08;letter-spacing:.01em;margin:0 0 .5em;font-weight:600}
+h1{font-size:clamp(2.4rem,6vw,4.2rem)}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-top:1.6em}
+h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:72ch}
+a{color:var(--teal2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{background:var(--teal);position:sticky;top:0;z-index:50;
+box-shadow:0 2px 18px rgba(0,59,63,.25)}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 22px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;
+font-family:Oswald,sans-serif;text-transform:uppercase;font-size:1.05rem;letter-spacing:.04em}
+.brand img{width:42px;height:42px}
+.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{color:#e8f3e4;text-decoration:none;font-size:.92rem;position:relative;padding:4px 0}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+background:var(--lime);transition:width .25s ease}
+.nav nav a:hover::after,.nav nav a[aria-current]::after{width:100%}
+.nav nav a[aria-current]{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:#0d2b12;
+border:2px solid var(--lime);border-radius:999px;padding:12px 26px;font-weight:600;
+text-decoration:none;cursor:pointer;font-size:1rem;transition:background .2s,transform .2s}
+.btn .arr{transition:transform .2s}
+.btn:hover{background:var(--lime2);transform:translateY(-1px)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn.small{padding:8px 20px;font-size:.92rem}
+.hero{background:var(--teal);color:#fff;padding:74px 0 84px}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero h1{color:#fff}
+.hero h1 .lime{color:var(--lime)}
+.hero .lead{color:#d9ead6;font-size:1.13rem;max-width:54ch}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.specimen{background:var(--cream);color:var(--ink);border-radius:190px 190px 22px 22px;
+padding:52px 40px 40px;box-shadow:var(--shadow);text-align:center}
+.specimen .big{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.5;word-break:break-word}
+.specimen .rows{margin-top:22px;border-top:1px solid var(--line)}
+.specimen .rows div{padding:11px 4px;border-bottom:1px solid var(--line);
+font-size:1.18rem;word-break:break-word}
+.eyebrow{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;
+padding:5px 16px;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+text-transform:uppercase;margin-bottom:18px}
+section{padding:76px 0}
+section.alt{background:#fff}
+.two-tone .lime{color:#6db33f}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.toolcard{background:#fff;border:1px solid var(--line);border-radius:22px;
+padding:30px;box-shadow:var(--shadow)}
+.toolcard label{font-weight:700;display:block;margin-bottom:9px}
+textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:14px;
+padding:15px 17px;font:inherit;font-size:1.12rem;background:var(--cream);resize:vertical}
+textarea:focus{outline:3px solid var(--lime);border-color:var(--teal2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.tab{border:2px solid var(--line);background:var(--cream);border-radius:999px;
+padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;transition:all .2s}
+.tab:hover{border-color:var(--lime2)}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.style-row{display:flex;align-items:center;gap:16px;padding:17px 4px;
+border-bottom:1px solid var(--line)}
+.style-row .meta{min-width:150px}
+.style-row .meta b{display:block;font-size:.95rem}
+.style-row .meta span{color:var(--muted);font-size:.83rem}
+.style-row .out{flex:1;font-size:1.32rem;word-break:break-word;line-height:1.55}
+.style-row[data-style="superscript"] .out,.style-row[data-style="subscript"] .out{font-size:1.7rem}
+.copy{flex:none}
+.toolmeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--muted);font-size:.88rem}
+.toolmeta .pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--cream)}
+.toolmeta .pill.over{border-color:#c0392b;color:#c0392b;font-weight:700}
+.toolmeta button{margin-left:auto}
+.style-row .out{cursor:pointer}
+.history{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.history h3{font-size:.95rem;margin:0 0 8px}
+.history ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.history li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:9px 14px;word-break:break-word}
+.rows-list{display:grid;gap:16px;margin-top:34px}
+.numrow{display:grid;grid-template-columns:76px 1fr auto;gap:24px;align-items:center;
+background:var(--mint);border-radius:18px;padding:26px 30px;text-decoration:none;
+color:var(--ink);transition:transform .2s,box-shadow .2s}
+.numrow:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.numrow .no{font-family:Oswald,sans-serif;font-size:2rem;color:var(--teal2)}
+.numrow h3{margin:0 0 4px}
+.numrow p{margin:0;color:var(--muted)}
+.numrow .sample{font-size:1.35rem;text-align:right;max-width:300px;word-break:break-word}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.stat{border-top:3px solid var(--lime);padding-top:14px}
+.stat b{font-family:Oswald,sans-serif;font-size:2.1rem;display:block;color:var(--teal)}
+.stat span{color:var(--muted);font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:18px;
+padding:26px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .sample{font-size:1.5rem;min-height:2.4em;word-break:break-word}
+.card h3{margin:.4em 0 .3em}
+.card p{color:var(--muted);margin:0}
+.steps{counter-reset:step;list-style:none;padding:0;display:grid;gap:14px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;
+padding:18px 20px 18px 66px;position:relative}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;
+left:18px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--lime);
+color:#0d2b12;font-weight:800;display:grid;place-items:center}
+.example{background:var(--teal);color:#fff;border-radius:18px;padding:28px 30px;margin:26px 0}
+.example .in{color:#cfe6cb}
+.example .out{font-size:1.5rem;word-break:break-word}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;
+padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;font-size:1.3rem;color:#6db33f}
+.faq details[open] summary::after{content:"\\2212"}
+.faq p{margin:12px 0 2px;color:var(--muted)}
+.crumbs{font-size:.9rem;color:var(--muted);padding:20px 0 0}
+.crumbs a{color:var(--muted)}
+footer{background:var(--teal);color:#d9ead6;padding:64px 0 34px;margin-top:0}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h3{color:#fff}
+footer a{color:#d9ead6;text-decoration:none}
+footer a:hover{color:var(--lime)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.contact-btns{display:flex;gap:14px;margin:18px 0}
+.contact-btns a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+transition:transform .2s}
+.contact-btns a:hover{transform:translateY(-3px)}
+.contact-btns svg{width:24px;height:24px;fill:#fff}
+.cb-mail{background:#2563eb}.cb-wa{background:#25d366}
+.cb-call{background:#fff}.cb-call svg{fill:var(--teal)}
+.foot-note{border-top:1px solid rgba(255,255,255,.18);margin-top:40px;padding-top:20px;
+font-size:.9rem;color:#a9c4a6}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);
+background:var(--teal);color:#fff;padding:12px 26px;border-radius:999px;font-weight:600;
+transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:860px){
+ header{position:static}
+ .nav{flex-wrap:wrap;gap:14px}
+ .nav nav{order:3;width:100%;margin-left:0}
+ .hero{padding:48px 0 56px}
+ .hero .grid,.split{grid-template-columns:1fr}
+ section{padding:52px 0}
+ .cards{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .numrow{grid-template-columns:52px 1fr}
+ .numrow .sample{grid-column:2;text-align:left}
+ .style-row{flex-wrap:wrap}
+ .style-row .meta{min-width:0;width:100%}
+ footer .cols{grid-template-columns:1fr}
+ .specimen{border-radius:120px 120px 20px 20px;padding:40px 24px 30px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important;animation:none!important}
+ .reveal{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+"""
+
+def js_engine():
+    maps = json.dumps(MAPS, ensure_ascii=False)
+    styles = json.dumps({k: v[1] for k, v in STYLES.items()}, ensure_ascii=False)
+    return """// Text conversion engine. Runs entirely in the browser.
+const MAPS = %s;
+const STYLE_KIND = %s;
+const GLITCH_MARKS = Array.from({length: 0x70}, (_, i) => String.fromCodePoint(0x300 + i));
+function convertText(text, style) {
+  const kind = STYLE_KIND[style];
+  if (kind === "map") {
+    const mp = MAPS[style];
+    return [...text.normalize("NFD")].map(ch => mp[ch] || ch).join("");
+  }
+  if (kind === "flip") {
+    const mp = MAPS.flip;
+    return [...text].reverse().map(ch => mp[ch] || ch).join("");
+  }
+  if (kind.startsWith("strike:")) {
+    const mark = kind.slice(7);
+    return [...text].map(ch => ch === " " ? " " : ch + mark).join("");
+  }
+  if (kind.startsWith("glitch:")) {
+    const n = parseInt(kind.slice(7), 10);
+    let out = "";
+    [...text].forEach((ch, i) => {
+      out += ch;
+      if (ch !== " ") for (let j = 0; j < n; j++)
+        out += GLITCH_MARKS[(i * 7 + j * 13) %% GLITCH_MARKS.length];
+    });
+    return out;
+  }
+  return text;
+}
+const REVERSE = {};
+Object.values(MAPS).forEach(mp => Object.entries(mp).forEach(([k, v]) => {
+  if (!(v in REVERSE) && /^[A-Za-z0-9]$/.test(k) && !/^[A-Za-z0-9]$/.test(v)) REVERSE[v] = k;
+}));
+function unstyleText(text) {
+  return [...text].filter(ch => !/[\u0300-\u036f]/.test(ch))
+    .map(ch => REVERSE[ch] || ch).join("");
+}
+if (typeof module !== "undefined") module.exports = { convertText, unstyleText };
+""" % (maps, styles)
+
+TOOL_JS = """
+function saveHistory(text) {
+  try {
+    var h = JSON.parse(localStorage.getItem("smalltext-history") || "[]");
+    h = [text].concat(h.filter(function (x) { return x !== text; })).slice(0, 10);
+    localStorage.setItem("smalltext-history", JSON.stringify(h));
+  } catch (e) {}
+  renderHistory();
+}
+function renderHistory() {
+  document.querySelectorAll("[data-history]").forEach(function (box) {
+    var h = [];
+    try { h = JSON.parse(localStorage.getItem("smalltext-history") || "[]"); } catch (e) {}
+    box.hidden = !h.length;
+    var ul = box.querySelector("ul"); ul.innerHTML = "";
+    h.forEach(function (text) {
+      var li = document.createElement("li");
+      var span = document.createElement("span"); span.textContent = text;
+      var btn = document.createElement("button");
+      btn.className = "btn small"; btn.type = "button"; btn.textContent = "Copy";
+      btn.setAttribute("data-copy-text", text);
+      li.appendChild(span); li.appendChild(btn); ul.appendChild(li);
+    });
+  });
+}
+document.querySelectorAll("[data-tool]").forEach(function (root) {
+  var input = root.querySelector("textarea");
+  var rows = root.querySelectorAll(".style-row");
+  try {
+    var saved = sessionStorage.getItem("smalltext-input");
+    if (saved) input.value = saved;
+  } catch (e) {}
+  function render() {
+    var text = input.value;
+    try { sessionStorage.setItem("smalltext-input", text); } catch (e) {}
+    rows.forEach(function (row) {
+      row.querySelector(".out").textContent =
+        convertText(text, row.getAttribute("data-style"));
+    });
+    var n = [...text].length;
+    root.querySelectorAll("[data-count]").forEach(function (el) {
+      el.textContent = n + " characters";
+    });
+    root.querySelectorAll("[data-limit]").forEach(function (el) {
+      var left = parseInt(el.getAttribute("data-limit"), 10) - n;
+      el.textContent = el.getAttribute("data-name") + ": " + left + " left";
+      el.classList.toggle("over", left < 0);
+    });
+  }
+  input.addEventListener("input", render);
+  render();
+  var clear = root.querySelector("[data-clear]");
+  if (clear) clear.addEventListener("click", function () {
+    input.value = ""; render(); input.focus();
+  });
+  var unstyle = root.querySelector("[data-unstyle]");
+  if (unstyle) unstyle.addEventListener("click", function () {
+    input.value = unstyleText(input.value); render(); input.focus();
+  });
+  root.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      root.querySelectorAll(".tab").forEach(function (t) {
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      var want = tab.getAttribute("data-filter");
+      rows.forEach(function (row) {
+        row.style.display =
+          want === "all" || row.getAttribute("data-style") === want ? "" : "none";
+      });
+    });
+  });
+  rows.forEach(function (row) {
+    row.querySelector(".out").addEventListener("click", function () {
+      row.querySelector("[data-copy]").click();
+    });
+  });
+});
+document.addEventListener("click", function (ev) {
+  var btn = ev.target.closest("[data-copy],[data-copy-text]");
+  if (!btn) return;
+  var row = btn.closest(".style-row");
+  var text = btn.getAttribute("data-copy-text") ||
+    (row ? row.querySelector(".out").textContent : btn.getAttribute("data-copy"));
+  if (!text) return;
+  function done() {
+    var toast = document.querySelector(".toast");
+    toast.textContent = "Copied to clipboard";
+    toast.classList.add("show");
+    setTimeout(function () { toast.classList.remove("show"); }, 1800);
+    var old = btn.textContent; btn.textContent = "Copied";
+    setTimeout(function () { btn.textContent = old; }, 1800);
+    saveHistory(text);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+  } else { fallback(); }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove(); done();
+  }
+});
+document.querySelectorAll("[data-history-clear]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    try { localStorage.removeItem("smalltext-history"); } catch (e) {}
+    renderHistory();
+  });
+});
+renderHistory();
+var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.12 }) : null;
+document.querySelectorAll(".reveal").forEach(function (el) {
+  if (io) io.observe(el); else el.classList.add("in");
+});
+var consent = document.querySelector("[data-consent]");
+if (consent) {
+  if (!localStorage.getItem("smalltext-cookie-consent")) consent.hidden = false;
+  consent.querySelector("button").addEventListener("click", function () {
+    localStorage.setItem("smalltext-cookie-consent", "ok");
+    consent.hidden = true;
+  });
+}
+"""
+
+SVG_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.3.3L12 11l7.7-5.7H4.3zM20 7.2l-8 5.9-8-5.9V19h16V7.2z"/></svg>'
+SVG_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>'
+SVG_CALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2z"/></svg>'
+
+def contact_btns():
+    return ('<div class="contact-btns">'
+            f'<a class="cb-mail" href="{MAIL}" aria-label="Email us">{SVG_MAIL}</a>'
+            f'<a class="cb-wa" href="{WA}" aria-label="WhatsApp us" target="_blank" rel="noopener">{SVG_WA}</a>'
+            f'<a class="cb-call" href="{TEL}" aria-label="Call us">{SVG_CALL}</a></div>')
+
+NAV = [("Home", ""), ("Small Text", "small-text-generator/"),
+       ("Tiny Text", "tiny-text-generator/"), ("Gothic", "gothic-text-generator/"),
+       ("Cursive", "cursive-text-generator/"), ("About", "about/"),
+       ("Contact", "contact/")]
+
+def header(prefix, current=""):
+    links = "".join(
+        f'<a href="{prefix}{href or "./"}"'
+        + (' aria-current="page"' if href == current else "")
+        + f'>{label}</a>' for label, href in NAV)
+    return f"""<header><div class="nav">
+<a class="brand" href="{prefix}./"><img src="{prefix}assets/logo.svg" alt="{SITE} logo" width="42" height="42">Small Text</a>
+<nav aria-label="Main">{links}</nav>
+<a class="btn small" href="{prefix}contact/">Contact <span class="arr">&rarr;</span></a>
+</div></header>"""
+
+def footer(prefix):
+    tool_links = "".join(
+        f'<li><a href="{prefix}{t["slug"]}/">{t["name"]}</a></li>' for t in TOOLS[:6])
+    company = [("About", "about/"), ("Contact", "contact/"),
+               ("Privacy Policy", "privacy/"), ("Terms of Use", "terms/"),
+               ("Cookie Policy", "cookie-policy/"), ("Disclaimer", "disclaimer/"),
+               ("Methodology", "methodology/"), ("Sources", "sources/")]
+    company_links = "".join(
+        f'<li><a href="{prefix}{href}">{label}</a></li>' for label, href in company)
+    return f"""<footer><div class="wrap"><div class="cols">
+<div><h3>Small Text Generator</h3>
+<p>Free copy-and-paste text styles: small, tiny, gothic, cursive and more.
+Every conversion runs in your browser.</p>
+{contact_btns()}
+<p>{PHONE}</p></div>
+<div><h3>Popular tools</h3><ul>{tool_links}</ul></div>
+<div><h3>Company</h3><ul>{company_links}</ul></div>
+</div>
+<div class="foot-note">&copy; 2026 {OWNER}. Independent tool site, not affiliated
+with Instagram, TikTok, Discord or any platform named on these pages.</div>
+</div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<div data-consent hidden style="position:fixed;left:18px;bottom:18px;max-width:360px;
+background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+box-shadow:var(--shadow);z-index:98">
+<p style="margin:0 0 12px">This site sets no tracking cookies. Your browser may
+store one small preference when you dismiss this notice, and fonts load from Google.</p>
+<button class="btn small" type="button">Got it</button></div>
+<script src="{prefix}assets/text.js" defer></script>
+<script src="{prefix}assets/tool.js" defer></script>"""
+
+def shell(prefix, title, desc, body, schema, current=""):
+    canon = f"{BASE}/{current}" if BASE else ("./" if not current else f"../{current}")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{prefix}assets/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="{prefix}manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{prefix}assets/style.css">
+<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+</head>
+<body>
+{header(prefix, current)}
+{body}
+{footer(prefix)}
+</body>
+</html>
+"""
+
+def tool_widget(slug, example):
+    styles = TOOL_STYLES[slug]
+    tabs = ['<button class="tab" type="button" data-filter="all" aria-selected="true">All styles</button>']
+    for s in styles:
+        tabs.append(f'<button class="tab" type="button" data-filter="{s}" '
+                    f'aria-selected="false">{STYLES[s][0]}</button>')
+    rows = []
+    for s in styles:
+        rows.append(
+            f'<div class="style-row" data-style="{s}">'
+            f'<div class="meta"><b>{STYLES[s][0]}</b><span>Copy and paste</span></div>'
+            f'<div class="out">{esc(convert(example, s))}</div>'
+            f'<button class="btn small copy" type="button" data-copy>Copy</button></div>')
+    return f"""<div class="toolcard" data-tool>
+<label for="input-{slug}">Your text</label>
+<textarea id="input-{slug}" rows="3" maxlength="2000">{esc(example)}</textarea>
+<div class="toolmeta"><span class="pill" data-count></span>
+<span class="pill" data-limit="150" data-name="Instagram bio"></span>
+<span class="pill" data-limit="80" data-name="TikTok bio"></span>
+<span class="pill" data-limit="280" data-name="X post"></span>
+<button class="tab" type="button" data-unstyle>Remove styling</button>
+<button class="tab" type="button" data-clear>Clear</button></div>
+<div class="tabs" role="tablist" aria-label="Text styles">{''.join(tabs)}</div>
+{''.join(rows)}
+<div class="history" data-history hidden><h3>Recent copies (only in your browser)</h3>
+<ul></ul><p><button class="tab" type="button" data-history-clear>Clear history</button></p></div>
+</div>"""
+
+def faq_html(faqs):
+    items = "".join(
+        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
+        for q, a in faqs)
+    return f'<div class="faq">{items}</div>'
+
+def faq_schema(faqs):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q,
+         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+
+HOME_FAQS = [
+ ("What is a small text generator?",
+  "It converts ordinary typing into small Unicode letters, such as small caps, superscript and subscript, that you can copy and paste into bios, captions, usernames and chats where font-size controls do not exist."),
+ ("Is small text a font?",
+  "No. Each small letter is a separate Unicode character, so the size is part of the text itself. Nothing needs installing, and the style survives pasting between apps."),
+ ("Where does small text work?",
+  "Instagram and TikTok bios and captions, Discord names and messages, WhatsApp, X posts and most game profiles accept these characters. If one style shows as boxes, another style usually renders."),
+ ("Is it really free?",
+  "Yes. All ten tools are free with no sign-up, watermark or length limit. Conversion runs in your browser, so your text is never uploaded."),
+ ("Why do some letters look different?",
+  "Unicode never defined a complete small alphabet, so a few letters use the closest look-alike. The pages for each tool explain exactly where those gaps are."),
+ ("Can I use small text in a username?",
+  "Often yes, but some platforms restrict handles to plain letters. Test the name first, and keep a plain spelling in your bio so people can search for you."),
+]
+
+def home_page():
+    specimen_rows = "".join(
+        f"<div>{esc(convert('Small text, big style', s))}</div>"
+        for s in ["smallCaps", "superscript", "gothic", "script"])
+    numbered = []
+    for i, t in enumerate(TOOLS, 1):
+        style = TOOL_STYLES[t["slug"]][0]
+        numbered.append(
+            f'<a class="numrow reveal" href="{t["slug"]}/">'
+            f'<span class="no">{i:02d}</span>'
+            f'<span><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p></span>'
+            f'<span class="sample">{esc(convert(t["example"], style))}</span></a>')
+    body = f"""
+<main>
+<div class="hero"><div class="wrap"><div class="grid">
+<div>
+<h1>Small text<br>that <span class="lime">stands out</span><br>anywhere.</h1>
+<p class="lead">Type once and get small caps, tiny letters, gothic, cursive
+and six more copy-and-paste styles. Free, instant, and nothing you type
+leaves your browser.</p>
+<div class="cta"><a class="btn" href="#tool">Make small text <span class="arr">&rarr;</span></a>
+<a class="btn ghost" href="#tools">See all 10 tools</a></div>
+</div>
+<div class="specimen" aria-label="Small text style examples">
+<div class="big">{esc(convert('Hello world', 'smallCaps'))}</div>
+<div class="rows">{specimen_rows}</div>
+</div>
+</div></div></div>
+
+<section id="tool"><div class="wrap">
+<span class="eyebrow">Try it now</span>
+<h2 class="two-tone"><span class="lime">Type it.</span> Copy it. Paste it.</h2>
+<p>The homepage tool covers the three small styles most people need.
+Every style updates as you type, and the tabs filter to the one you want.</p>
+{tool_widget('small-text-generator', 'Hello world')}
+<div class="stats">
+<div class="stat"><b>10</b><span>free text tools</span></div>
+<div class="stat"><b>20</b><span>copy-paste styles</span></div>
+<div class="stat"><b>0</b><span>sign-ups or watermarks</span></div>
+<div class="stat"><b>100%</b><span>converted in your browser</span></div>
+</div>
+</div></section>
+
+<section class="alt" id="tools"><div class="wrap">
+<span class="eyebrow">All tools</span>
+<h2 class="two-tone"><span class="lime">What we do.</span> How we help.</h2>
+<p>One family of Unicode text styles, each with its own page, honest limits
+and examples generated by the same engine that powers the tool.</p>
+<div class="rows-list">{''.join(numbered)}</div>
+</div></section>
+
+<section><div class="wrap"><div class="split">
+<div>
+<span class="eyebrow">Why it works</span>
+<h2 class="two-tone"><span class="lime">Real characters,</span> not a font.</h2>
+<p>Small letters come from phonetic alphabets, chemistry notation and
+mathematical symbol sets inside Unicode. Because each one is a real
+character, the size and shape travel with the text into Instagram bios,
+Discord nicknames, TikTok captions and chat messages that offer no
+formatting buttons at all.</p>
+<p>The trade-off is coverage. Unicode never defined a complete small
+alphabet, so a few letters borrow the closest look-alike, and subscript
+misses several letters entirely. Each tool page on this site says plainly
+where the gaps are, instead of silently dropping letters from your words.</p>
+</div>
+<div>
+<span class="eyebrow">Use it well</span>
+<h2 class="two-tone"><span class="lime">Small text,</span> clear meaning.</h2>
+<p>Styled text ranks information: a small line under a name, a tiny aside
+after a bold claim, a gothic title over plain details. It should never be
+the only copy of something people need, because screen readers handle these
+characters inconsistently and search engines treat them as different letters.</p>
+<p>Keep essential words in plain text, style the decoration, and preview at
+phone size before pasting. That one habit prevents almost every broken bio
+and unreadable caption.</p>
+</div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<span class="eyebrow">Questions</span>
+<h2 class="two-tone"><span class="lime">Asked often,</span> answered plainly.</h2>
+{faq_html(HOME_FAQS)}
+</div></section>
+</main>"""
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": SITE, "url": f"{BASE}/",
+         "publisher": {"@type": "Person", "name": OWNER}},
+        {"@type": "WebApplication", "name": SITE,
+         "applicationCategory": "UtilitiesApplication",
+         "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
+        faq_schema(HOME_FAQS)]}
+    return shell("", "Small Text Generator — Small, Tiny, Gothic and Cursive Text",
+                 "Free small text generator with 10 copy-and-paste tools: small caps, "
+                 "tiny text, gothic, italic, strikethrough, superscript, subscript, "
+                 "cursive, upside down and glitch text.",
+                 body, schema, "")
+
+def tool_page(t):
+    slug = t["slug"]
+    styles = TOOL_STYLES[slug]
+    sections = []
+    for i, (h, paras) in enumerate(t["sections"]):
+        ps = "".join(f"<p>{esc(p)}</p>" for p in paras)
+        sections.append(f'<div class="reveal"><h2>{esc(h)}</h2>{ps}</div>')
+        if i == 1:
+            ex_rows = "".join(
+                f'<div>{STYLES[s][0]}: <span class="out">{esc(convert(t["example"], s))}</span></div>'
+                for s in styles)
+            sections.append(
+                f'<div class="example"><p class="in">Example input: '
+                f'&ldquo;{esc(t["example"])}&rdquo;</p>{ex_rows}</div>')
+    steps = "".join(f"<li>{esc(s)}</li>" for s in t["steps"])
+    others = [x for x in TOOLS if x["slug"] != slug]
+    idx = TOOLS.index(t)
+    related = [others[(idx + k) % len(others)] for k in range(3)]
+    cards = "".join(
+        f'<a class="card reveal" href="../{r["slug"]}/">'
+        f'<div class="sample">{esc(convert(r["example"], TOOL_STYLES[r["slug"]][0]))}</div>'
+        f'<h3>{r["name"]}</h3><p>{esc(r["desc"])}</p></a>' for r in related)
+    intro = "".join(f"<p>{esc(p)}</p>" for p in t["intro"])
+    body = f"""
+<main><div class="wrap">
+<p class="crumbs"><a href="../">Home</a> &rsaquo; {t['name']}</p>
+<section style="padding-top:26px">
+<span class="eyebrow">Free tool</span>
+<h1>{esc(t['h1'])}</h1>
+{intro}
+{tool_widget(slug, t['example'])}
+</section>
+<section class="alt" style="border-radius:24px;padding-left:34px;padding-right:34px">
+{''.join(sections)}
+<h2>How to use it</h2>
+<ol class="steps">{steps}</ol>
+</section>
+<section>
+<span class="eyebrow">Questions</span>
+<h2>{t['name']} FAQ</h2>
+{faq_html(t['faqs'])}
+<h2>Keep going</h2>
+<div class="cards">{cards}</div>
+</section>
+</div></main>"""
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebApplication", "name": t["name"],
+         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+         "offers": {"@type": "Offer", "price": "0"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 2, "name": t["name"],
+             "item": f"{BASE}/{slug}/"}]},
+        faq_schema(t["faqs"])]}
+    return shell("../", t["title"], t["desc"], body, schema, slug + "/")
+
+COMPANY = {
+ "about": ("About", "Who runs this small text generator and how it works.", [
+   ("What this site is",
+    ["Small Text Generator is a free set of ten copy-and-paste text tools: small caps, tiny text, gothic, italic, strikethrough, superscript, subscript, cursive, upside down and glitch styles. Each tool converts ordinary typing into Unicode characters that keep their look when pasted into bios, captions, usernames and chats.",
+     "The site exists because plain-text spaces removed formatting buttons but not the need for emphasis, hierarchy and play. Every tool runs entirely in your browser; nothing you type is uploaded, stored or tracked."]),
+   ("Who runs it",
+    [f"The site is built and maintained by {OWNER}. It is an independent project, not affiliated with Instagram, TikTok, Discord, WhatsApp or any other platform mentioned in the guides.",
+     "Corrections are welcome. If a character renders wrongly on your device, or a guide overstates what a platform accepts, the contact page lists the fastest ways to reach us."]),
+   ("How the tools stay honest",
+    ["Worked examples on every page are generated by the same character maps that power the live tools, so the copy cannot promise output the tool does not produce. Where Unicode has gaps, such as missing subscript letters, the pages say so plainly instead of hiding the problem.",
+     "There are no fake reviews, ratings or user counts on this site. The only numbers shown are things you can count yourself: ten tools and twenty styles."]),
+ ]),
+ "contact": ("Contact", "Email, WhatsApp and phone contact for Small Text Generator.", [
+   ("Get in touch",
+    ["Questions, corrections and suggestions are all welcome. Email is best for anything detailed, WhatsApp for quick questions, and the phone number below reaches the same person.",
+     f"Phone and WhatsApp: {PHONE}. Email: mansoorchaudary71@gmail.com."]),
+   ("What to include",
+    ["If a style renders as boxes or looks broken, tell us the tool, the exact text you converted, the app you pasted into and your phone or browser. That combination usually identifies whether the problem is a missing font, a platform restriction or a genuine bug here.",
+     "We read every message. Replies come from the site owner directly; there is no support desk or ticket system behind this page."]),
+ ]),
+ "privacy": ("Privacy Policy", "What this site collects: almost nothing, and here is the detail.", [
+   ("Your text stays on your device",
+    ["Every conversion on this site happens in your browser using JavaScript. Text you type into a tool is never sent to a server and never seen by us. Your current text is kept only in this browser tab so it follows you between tool pages, and your last ten copies are kept in your browser history list until you clear them.",
+     "There are no accounts, no sign-ups and no comment forms, so the site holds no names, passwords or profiles."]),
+   ("Cookies and local storage",
+    ["The site sets no tracking or advertising cookies of its own. If you dismiss the cookie notice, your browser stores one small preference so the notice stays hidden. That preference never leaves your device.",
+     "Fonts load from Google Fonts, which means Google receives your IP address and browser details when the font files are requested, under Google's own privacy policy. No other third-party scripts run on these pages."]),
+   ("Analytics and advertising",
+    ["At present the site runs no analytics and shows no advertising. If that changes, this page will be updated before any such service is switched on, and any consent requirements will be honoured first.",
+     f"Privacy questions can be sent to mansoorchaudary71@gmail.com or raised on WhatsApp at {PHONE}."]),
+ ]),
+ "terms": ("Terms of Use", "The simple terms for using these free text tools.", [
+   ("Using the tools",
+    ["You may use every tool on this site free of charge, for personal or commercial text, without attribution. Output text is yours to paste wherever you like.",
+     "You are responsible for where you paste styled text. Some platforms restrict Unicode in usernames or treat decorated text as spam; their rules apply to your accounts, not to this site."]),
+   ("No warranty",
+    ["The tools are provided as they are. Character rendering depends on fonts and platforms outside our control, so a style that looks perfect here may show as boxes elsewhere. Test important uses, such as business names, before committing to them.",
+     "We may update, add or retire tools and pages at any time. The character maps aim to follow Unicode assignments, and corrections are applied when errors are reported."]),
+   ("Acceptable use",
+    ["Do not use styled text to impersonate other people, evade platform safety filters, or hide required disclosures. Decorative text should never be the only copy of safety, price or legal information.",
+     "Automated scraping that degrades the site for others is not permitted. Normal browsing, linking and sharing are welcome."]),
+ ]),
+ "cookie-policy": ("Cookie Policy", "The one preference this site stores, explained plainly.", [
+   ("What is stored",
+    ["This site sets no tracking cookies. The only stored item is a small browser preference, saved in local storage, recording that you dismissed the cookie notice so it does not reappear on every visit.",
+     "That preference contains no personal information and is never transmitted anywhere. Clearing your browser site data removes it, and the notice will simply show once more."]),
+   ("Third-party requests",
+    ["Font files load from Google Fonts. Google may set its own cookies or log the request under its policies when serving those files. No advertising, analytics or social-media trackers are loaded by this site.",
+     "If advertising or analytics are added in future, this policy will be rewritten first and consent will be requested where the law requires it."]),
+ ]),
+ "disclaimer": ("Disclaimer", "Limits of styled text and of the guidance on this site.", [
+   ("Rendering is not guaranteed",
+    ["Styled characters depend on the fonts and rules of the app you paste into. A result that displays perfectly here may appear as boxes, lose marks or be rejected by another platform. Always preview important text where it will live.",
+     "Guidance about platform behaviour reflects testing and public documentation at the time of writing. Platforms change their rules without notice, so treat compatibility notes as a starting point, not a promise."]),
+   ("Accessibility",
+    ["Decorative Unicode text is often read poorly by screen readers and can be hard for low-vision readers. Keep essential information in plain text and use styled text for decoration, emphasis and play.",
+     f"This is an independent tool site run by {OWNER}, not affiliated with any platform named in its guides."]),
+ ]),
+ "methodology": ("Methodology", "How the character maps and examples on this site are built and checked.", [
+   ("One map, everywhere",
+    ["Each style is defined once as a character map: small caps from phonetic alphabets, superscript and subscript from modifier and chemistry blocks, gothic and cursive from mathematical alphanumeric symbols, strikethrough and glitch from combining marks, and upside down from turned-letter sets.",
+     "The live JavaScript engine and every worked example in the page copy are generated from those same maps at build time. If a map changes, the tool and the examples change together, so the documentation cannot drift away from the product."]),
+   ("Handling Unicode gaps",
+    ["Where Unicode defines no character, the tool keeps the original letter rather than deleting it, and the tool page explains the gap. Subscript is the main case: several letters have no lowered form, so words stay complete but uneven.",
+     "Glitch marks are placed by a fixed pattern rather than at random, so the same input always produces the same output and examples can be verified exactly."]),
+   ("Checks before publishing",
+    ["Automated tests cover every style, including digits, punctuation, empty input and the flip-and-flip-back round trip. A site check verifies internal links, page counts, word counts and similarity between tool pages before anything is published.",
+     "Examples were also checked against the rendered output at phone width, because styled text fails most often on small screens."]),
+ ]),
+ "sources": ("Sources", "The Unicode blocks and references behind these text styles.", [
+   ("Character sources",
+    ["Small caps draw on the IPA Extensions and Phonetic Extensions blocks. Superscript and subscript letters come from Modifier Letters, Phonetic Extensions and Superscripts and Subscripts. Gothic, italic and cursive styles use Mathematical Alphanumeric Symbols, including its fraktur and script ranges.",
+     "Strikethrough and glitch effects use Combining Diacritical Marks, attached per character. Upside down text uses turned letters from IPA Extensions and related blocks, with the string reversed to complete the rotation."]),
+   ("Reference material",
+    ["Character assignments follow the Unicode Standard and its code charts, published by the Unicode Consortium at unicode.org. Platform behaviour notes come from the public help pages of the services named and from direct testing of pasted text.",
+     "No third-party text, fonts or images are copied into the tools. The specimen panels on this site are live text rendered by the same engine you use in the tool boxes."]),
+ ]),
+}
+
+def company_page(slug):
+    title, desc, sections = COMPANY[slug]
+    parts = []
+    for h, paras in sections:
+        parts.append(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{esc(p)}</p>" for p in paras))
+    extra = contact_btns() if slug in ("contact", "about") else ""
+    body = f"""
+<main><div class="wrap">
+<p class="crumbs"><a href="../">Home</a> &rsaquo; {title}</p>
+<section style="padding-top:26px;max-width:860px">
+<span class="eyebrow">Small Text Generator</span>
+<h1>{title}</h1>
+<p>Last updated 27 December 2026.</p>
+{''.join(parts)}
+{extra}
+</section></div></main>"""
+    schema = {"@context": "https://schema.org", "@type": "WebPage",
+              "name": title, "description": desc,
+              "publisher": {"@type": "Person", "name": OWNER}}
+    return shell("../", f"{title} — {SITE}", desc, body, schema, slug + "/")
+
+LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="29" fill="none" stroke="#a3d977" stroke-width="4"/>
+<text x="15" y="43" font-family="Georgia,serif" font-size="32" fill="#ffffff">A</text>
+<text x="37" y="48" font-family="Georgia,serif" font-size="20" fill="#a3d977">a</text>
+</svg>
+"""
+OG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#003b3f"/>
+<text x="80" y="270" font-family="Arial,sans-serif" font-size="96" font-weight="700" fill="#ffffff">SMALL TEXT</text>
+<text x="80" y="380" font-family="Arial,sans-serif" font-size="96" font-weight="700" fill="#a3d977">GENERATOR</text>
+<text x="80" y="470" font-family="Arial,sans-serif" font-size="40" fill="#d9ead6">Small, tiny, gothic and cursive copy-paste text</text>
+</svg>
+"""
+
+def write(path, content):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+
+def build():
+    write("assets/style.css", CSS)
+    write("assets/text.js", js_engine())
+    write("assets/tool.js", TOOL_JS)
+    write("assets/logo.svg", LOGO)
+    write("assets/favicon.svg", LOGO)
+    write("assets/og-image.svg", OG)
+    write("index.html", home_page())
+    urls = ["/"]
+    for t in TOOLS:
+        write(f"{t['slug']}/index.html", tool_page(t))
+        urls.append(f"/{t['slug']}/")
+    for slug in COMPANY:
+        write(f"{slug}/index.html", company_page(slug))
+        urls.append(f"/{slug}/")
+    write("404.html", shell("", "Page not found — " + SITE,
+          "That page does not exist. Try the small text tools instead.",
+          '<main><div class="wrap"><section><h1>Page not found</h1>'
+          '<p>That page does not exist. Head back to the tools.</p>'
+          '<p><a class="btn" href="./">Open the generator '
+          '<span class="arr">&rarr;</span></a></p></section></div></main>',
+          {"@context": "https://schema.org", "@type": "WebPage",
+           "name": "Page not found"}))
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        sitemap.append(f"<url><loc>{BASE}{u}</loc><lastmod>{DATE}</lastmod></url>")
+    sitemap.append("</urlset>")
+    write("sitemap.xml", "\n".join(sitemap) + "\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    write("manifest.webmanifest", json.dumps({
+        "name": SITE, "short_name": "Small Text", "start_url": ".",
+        "display": "standalone", "background_color": "#003b3f",
+        "theme_color": "#003b3f",
+        "icons": [{"src": "assets/logo.svg", "sizes": "any",
+                   "type": "image/svg+xml"}]}, indent=2) + "\n")
+    write("ads.txt", "# Add the real AdSense publisher line here at launch.\n")
+    print(f"Built {len(urls)} pages + 404")
+
+if __name__ == "__main__":
+    build()

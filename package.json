@@ -1,0 +1,10 @@
+{
+  "name": "small-text-generator-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "python3 scripts/build_site.py",
+    "test": "node --test tests/*.test.js",
+    "check": "python3 scripts/check_site.py"
+  }
+}
