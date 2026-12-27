@@ -1034,6 +1034,80 @@ GOTHIC_FAQS = [
   "Some letter shapes are unfamiliar, and lowercase s and f can look similar. Ornate capitals also take longer to recognise. Short, familiar phrases in title case are usually easier to read than long passages or all-capital text."),
 ]
 
+ITALIC_INTRO = [
+ "Need italic text in a caption, chat or bio where there is no italic button? This Italic Text Generator turns normal typing into slanted Unicode letters you can copy and paste. Choose from three styles: classic Italic, heavier Bold italic or clean Sans italic, each keeping the familiar slanted appearance with a different look.",
+ "The results update instantly as you type. Copy a style using its Copy button or click the result itself, then paste it into your chosen app. The tool is free, requires no sign-up or installation, and runs entirely in your browser. Your text is never uploaded.",
+]
+
+ITALIC_CONTENT = """
+<div class="reveal"><h2>Why use an italic text generator?</h2>
+<p>In a document editor, italic formatting is usually a button or keyboard shortcut: it changes how ordinary text is displayed without changing the underlying letters. Many social media fields, chat boxes and profile editors do not offer that formatting option.</p>
+<p>This generator takes a different approach. It converts ordinary letters into Unicode mathematical alphanumeric characters that already have an italic appearance, so the result is actual text characters rather than Markdown, an image or formatting applied to ordinary letters.</p>
+<p>That distinction makes copy and paste possible in many places where a normal italic control is unavailable. Most apps can display these characters, but support depends on the platform and the fonts installed on a device, so check the pasted result before using it in an important profile or message.</p></div>
+
+<div class="reveal"><h2>Italic vs bold italic vs sans italic</h2>
+<p>The tool offers three styles. All three cover the full alphabet in uppercase and lowercase, but their letter shapes and stroke weights differ.</p>
+<p><strong>Italic</strong> is the classic serifed mathematical italic. Its slanted letterforms look closest to italic type in a printed book, so choose it for quotations, titles, foreign phrases and gentle emphasis.</p>
+<p class="example-line">Example: 𝐻𝑒𝑙𝑙𝑜 𝑤𝑜𝑟𝑙𝑑</p>
+<p><strong>Bold italic</strong> combines the same general slant with heavier strokes. The extra weight helps a short phrase stand out in a busy feed or remain noticeable at phone size, making it the safer choice when one line needs attention.</p>
+<p class="example-line">Example: 𝑯𝒆𝒍𝒍𝒐 𝒘𝒐𝒓𝒍𝒅</p>
+<p><strong>Sans italic</strong> uses a clean sans-serif design with a slant. It has a more contemporary appearance and can suit modern profile layouts, short captions and display text.</p>
+<p class="example-line">Example: 𝘏𝘦𝘭𝘭𝘰 𝘸𝘰𝘳𝘭𝘥</p>
+<p>Compare all three at the size where your audience will see them: classic Italic for refined emphasis, Bold italic for visibility, and Sans italic for a clean modern look.</p></div>
+
+<div class="reveal"><h2>Use italic letters for emphasis, titles and tone</h2>
+<p>Italic text works best when it has a clear purpose. A small amount can change the tone of a sentence without making the whole message feel decorative.</p>
+<ul>
+<li><strong>Captions and chats:</strong> emphasise one word or phrase, add a stressed thought, or create a whispered aside.</li>
+<li><strong>Book, film and song titles:</strong> give a title a distinct appearance inside a caption or sentence.</li>
+<li><strong>Foreign phrases:</strong> set a short phrase apart from the surrounding text.</li>
+<li><strong>Bios and profile lines:</strong> add a slanted visual detail to a short description.</li>
+<li><strong>Student notes:</strong> distinguish species names or variables in informal notes.</li>
+</ul>
+<p>A phrase at a time usually looks polished. Turning an entire paragraph into generated italic makes reading harder, especially on a narrow phone screen, so keep the main content plain and reserve the slant for the words that need emphasis.</p></div>
+
+<div class="reveal"><h2>Where can you copy and paste italic text?</h2>
+<p>You can try the results in social media captions, chat messages, bios, comments and display names. Many apps support Unicode italic characters, but the final appearance depends on the receiving platform, device and font.</p>
+<p>Usernames need particular care. Some platforms accept italic letters in display names but do not allow them in the underlying account handle, and a handle that people cannot easily type or search for may be difficult to find. Test it in the actual username field before changing an account name.</p>
+<p>For a caption or chat, paste the text into the intended field and check the spacing and appearance. If the letters show as empty boxes, return to the generator and try another style: the three styles use different Unicode characters, so one may display correctly when another does not.</p>
+<p>For other text effects, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../tiny-text-generator/">Tiny Text Generator</a>, <a href="../gothic-text-generator/">Gothic Text Generator</a>, <a href="../strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="../superscript-generator/">Superscript Generator</a>, <a href="../subscript-generator/">Subscript Generator</a>, <a href="../cursive-text-generator/">Cursive Text Generator</a>, <a href="../upside-down-text-generator/">Upside Down Text Generator</a> and <a href="../glitch-text-generator/">Glitch Text Generator</a>.</p></div>
+
+<div class="reveal"><h2>Unicode limits, accessibility and search</h2>
+<p>Italic characters are not available for every type of character. Digits and punctuation stay upright in all three styles because Unicode mathematical alphanumeric characters define the italic alphabet, not matching italic forms for numbers and punctuation, so a date or price can look mixed beside italic letters. Accented letters are handled; for example, café converts sensibly while keeping its accent.</p>
+<p>There is also one unusual letter worth knowing about. Italic lowercase h uses the Planck constant character ℎ from the Letterlike Symbols block, because mathematical italic did not define its own lowercase h. That is normal Unicode behaviour rather than a conversion error.</p>
+<p>Some devices or apps may lack the characters needed to display a result and show empty boxes instead; try another style if that happens. Screen readers may read mathematical italic inconsistently, announce the characters or spell them out, and search engines treat these Unicode letters as different from ordinary A–Z text.</p>
+<p>For that reason, keep important information, essential keywords and searchable names in plain text, and use generated italic for visual emphasis rather than as a replacement for the words people need to read, search or understand.</p></div>
+"""
+
+ITALIC_STEPS = [
+ "Type or paste a phrase. Enter the word, title or short sentence you want to make italic; the input accepts up to 2,000 characters.",
+ "Compare the three styles. Italic, Bold italic and Sans italic update live as you type. Use the filter tabs to view one style at a time, or select All styles to see every result together.",
+ "Copy your preferred version. Press the Copy button beside a result, or click the result itself to copy it.",
+ "Paste and check it at phone size. Try the text in the intended app or field. If you see empty boxes or the letters are difficult to read, return and copy another style.",
+]
+
+ITALIC_NOTE = ("The page also includes a Remove styling button that turns generated text "
+               "back into plain text, plus a Clear button. Its character count shows "
+               "remaining counts for an Instagram bio (150), TikTok bio (80) and X post "
+               "(280). Recent copies keeps the last 10 copied results in your browser. "
+               "Your typed text is retained for the current browser tab session so it "
+               "follows you between this site's tool pages. It is never uploaded.")
+
+ITALIC_FAQS = [
+ ("How is this different from pressing an italic button?",
+  "An ordinary italic button changes the formatting of existing text in an editor. This generator converts letters into Unicode characters with an italic appearance, so you can copy and paste them into many fields without an italic formatting control."),
+ ("Which italic style should I use?",
+  "Choose Italic for quotations, titles and gentle emphasis. Bold italic is better when a short phrase needs to stand out at phone size. Sans italic offers a clean, modern slant for contemporary profile designs."),
+ ("Why are numbers not italic?",
+  "Unicode mathematical alphanumeric characters provide italic letter forms, but not matching italic forms for digits and most punctuation. Numbers and punctuation therefore remain upright in all three styles."),
+ ("Will italic text hurt search visibility?",
+  "Search engines treat Unicode italic characters as different from ordinary A–Z letters. Keep important keywords, searchable names and essential information in plain text rather than converting an entire profile or page."),
+ ("Can screen readers read italic text?",
+  "Screen readers may handle mathematical italic inconsistently. They might announce the characters differently or spell them out. Keep important messages and accessibility-critical information in ordinary text."),
+ ("Is the generator free?",
+  "Yes. It is free to use, with no sign-up, watermark or installation required. Conversion runs in your browser, and your typed text is never uploaded."),
+]
+
 
 def home_page():
     specimen_rows = "".join(
@@ -1160,6 +1234,10 @@ def tool_page(t):
         sections = [GOTHIC_CONTENT]
         step_items, faqs, intro_paras = GOTHIC_STEPS, GOTHIC_FAQS, GOTHIC_INTRO
         note = f"<p>{esc(GOTHIC_NOTE)}</p>"
+    elif slug == "italic-text-generator":
+        sections = [ITALIC_CONTENT]
+        step_items, faqs, intro_paras = ITALIC_STEPS, ITALIC_FAQS, ITALIC_INTRO
+        note = f"<p>{esc(ITALIC_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
