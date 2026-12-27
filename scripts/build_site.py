@@ -204,8 +204,25 @@ text-decoration:none;cursor:pointer;font-size:1rem;transition:background .2s,tra
 .hero h1 .lime{color:var(--lime)}
 .hero .lead{color:#d9ead6;font-size:1.13rem;max-width:54ch}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.specimen{background:var(--cream);color:var(--ink);border-radius:190px 190px 22px 22px;
-padding:52px 40px 40px;box-shadow:var(--shadow);text-align:center}
+.specimen{position:relative;background:linear-gradient(160deg,#fffef6 0%,var(--cream) 55%,#eef6dc 100%);
+color:var(--ink);border-radius:190px 190px 22px 22px;padding:52px 40px 40px;text-align:center;
+box-shadow:0 30px 70px rgba(0,0,0,.38),0 0 0 1px rgba(163,217,119,.55),inset 0 1px 0 #fff;
+overflow:hidden;transition:transform .45s cubic-bezier(.22,.8,.3,1),box-shadow .45s}
+.specimen::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(127,174,95,.5);
+border-radius:178px 178px 16px 16px;pointer-events:none}
+.specimen::after{content:"";position:absolute;top:-40%;left:-70%;width:55%;height:190%;
+background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),rgba(163,217,119,.35),transparent);
+transform:rotate(14deg);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{left:-70%}85%,100%{left:130%}}
+.specimen:hover{transform:translateY(-6px);
+box-shadow:0 42px 84px rgba(0,0,0,.44),0 0 0 1px rgba(163,217,119,.8),0 0 44px rgba(163,217,119,.35),inset 0 1px 0 #fff}
+.specimen .ptags{justify-content:center;position:relative;z-index:1}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-180px;top:-220px;width:560px;height:560px;border-radius:50%;
+background:radial-gradient(circle,rgba(163,217,119,.34),rgba(163,217,119,0) 68%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-140px;bottom:-300px;width:460px;height:460px;border-radius:50%;
+background:radial-gradient(circle,rgba(163,217,119,.18),rgba(163,217,119,0) 68%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
 .specimen .big{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.5;word-break:break-word}
 .specimen .rows{margin-top:22px;border-top:1px solid var(--line)}
 .specimen .rows div{padding:11px 4px;border-bottom:1px solid var(--line);
@@ -740,6 +757,7 @@ leaves your browser.</p>
 <div class="specimen" aria-label="Small text style examples">
 <div class="big">{esc(convert('Hello world', 'smallCaps'))}</div>
 <div class="rows">{specimen_rows}</div>
+<div class="ptags"><span class="ptag">Free</span><span class="ptag">Copy &amp; paste</span><span class="ptag">No sign-up</span></div>
 </div>
 </div></div></div>
 
