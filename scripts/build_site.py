@@ -1109,6 +1109,85 @@ ITALIC_FAQS = [
 ]
 
 
+STRIKE_INTRO = [
+ "Want to cross out words in a chat, caption or plain-text post without an editing toolbar? This Strikethrough Text Generator adds a visible line through your words so you can copy and paste crossed-out text wherever ordinary formatting options are unavailable. Choose the standard Strikethrough, heavier Double strike or diagonal Slash strike to match the message.",
+ "All three styles update live as you type. Copy a result with its Copy button or click the result itself, then paste it into your chosen app. The generator is free, needs no sign-up or installation, and processes your text entirely in your browser. Nothing you type is uploaded.",
+]
+
+STRIKE_CONTENT = """
+<div class="reveal"><h2>What strikethrough says without words</h2>
+<p>A line through text communicates that something has been removed, changed or rejected, but the meaning depends on the context.</p>
+<p>In a correction, strikethrough shows the original wording rather than silently replacing it. In a joke, it lets readers see the first thought and the pretend deletion together. In a price comparison, it can distinguish an old price from the replacement beside it.</p>
+<p>That visible contrast is what makes crossed-out text useful: it can add honesty to a correction or comic timing to a chat, and a revised caption or playful bio line can use a short strike to suggest that a thought has been withdrawn.</p>
+<p>Keep the purpose clear. The reader should understand whether the crossed-out words are an old version, a joke or something that should no longer be followed, and if the replacement matters, put it immediately beside the crossed-out text.</p></div>
+
+<div class="reveal"><h2>How the strikethrough line works</h2>
+<p>This generator does not replace ordinary letters with a different alphabet; the letters themselves stay the same. Instead, it attaches a combining Unicode mark after each character, and the mark is displayed over the character, creating the appearance of a line through the text.</p>
+<ul>
+<li><strong>Strikethrough:</strong> uses U+0336, a single horizontal overlay mark.</li>
+<li><strong>Double strike:</strong> uses the same horizontal mark twice for a heavier line.</li>
+<li><strong>Slash strike:</strong> uses U+0338, a diagonal overlay mark.</li>
+</ul>
+<p>Because the combining marks render over the characters before them, the line appears to run through the word. Spaces between words are left clean in all three styles, so the result remains separated into readable phrases.</p>
+<p>This approach also means digits and punctuation receive the strike, not just letters. Accented characters are handled too; for example, café converts sensibly while keeping its accent.</p></div>
+
+<div class="reveal"><h2>Strikethrough vs double strike vs slash strike</h2>
+<p>The tool provides three ways to cross out text, each with a different visual weight and a slightly different tone.</p>
+<p><strong>Strikethrough</strong> uses one horizontal line. It is the standard editorial style and the easiest to read through, so choose it for everyday corrections, revised captions and jokes where the original words should remain clear.</p>
+<p class="example-line">Example: d\u0336e\u0336f\u0336i\u0336n\u0336i\u0336t\u0336e\u0336l\u0336y\u0336 n\u0336o\u0336t\u0336 c\u0336a\u0336n\u0336c\u0336e\u0336l\u0336l\u0336e\u0336d\u0336</p>
+<p><strong>Double strike</strong> places two horizontal marks over each character. It looks heavier and more deliberate, making it suitable for an old price beside a new one or a joke where the deletion itself is the punchline.</p>
+<p class="example-line">Example: d\u0336\u0336e\u0336\u0336f\u0336\u0336i\u0336\u0336n\u0336\u0336i\u0336\u0336t\u0336\u0336e\u0336\u0336l\u0336\u0336y\u0336\u0336 n\u0336\u0336o\u0336\u0336t\u0336\u0336 c\u0336\u0336a\u0336\u0336n\u0336\u0336c\u0336\u0336e\u0336\u0336l\u0336\u0336l\u0336\u0336e\u0336\u0336d\u0336\u0336</p>
+<p><strong>Slash strike</strong> draws a diagonal line through the characters. It suggests rejection or cancellation more than an ordinary revision, almost like a censor's mark, and it is the hardest style to read through, so use it for very short phrases.</p>
+<p class="example-line">Example: d\u0338e\u0338f\u0338i\u0338n\u0338i\u0338t\u0338e\u0338l\u0338y\u0338 n\u0338o\u0338t\u0338 c\u0338a\u0338n\u0338c\u0338e\u0338l\u0338l\u0338e\u0338d\u0338</p>
+<p>For most messages, start with the single horizontal line. Choose Double strike when you want a stronger visual effect, and Slash strike when the crossed-out phrase is short and rejection is the intended meaning.</p></div>
+
+<div class="reveal"><h2>Where crossed-out text works best</h2>
+<p>Strikethrough is most effective when the reader can understand the original words at a glance.</p>
+<ul>
+<li><strong>Chats:</strong> show a correction or add comic timing by letting the reader see the thought you supposedly deleted.</li>
+<li><strong>Captions:</strong> make a revised phrase visible instead of quietly removing the earlier wording.</li>
+<li><strong>Old prices:</strong> cross out the previous price beside the replacement in a plain-text post, and make sure the new price is clearly identified.</li>
+<li><strong>Bios:</strong> add a playful line or a brief sign that a thought has been withdrawn.</li>
+</ul>
+<p>Keep the crossed-out part short. A few words can make a joke or correction clearer; a whole paragraph becomes difficult to read and loses its effect. If the message contains important replacement information, keep that information immediately beside the crossed-out version.</p>
+<p>For other text effects, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../tiny-text-generator/">Tiny Text Generator</a>, <a href="../gothic-text-generator/">Gothic Text Generator</a>, <a href="../italic-text-generator/">Italic Text Generator</a>, <a href="../superscript-generator/">Superscript Generator</a>, <a href="../subscript-generator/">Subscript Generator</a>, <a href="../cursive-text-generator/">Cursive Text Generator</a>, <a href="../upside-down-text-generator/">Upside Down Text Generator</a> and <a href="../glitch-text-generator/">Glitch Text Generator</a>.</p></div>
+
+<div class="reveal"><h2>Character limits, display and accessibility</h2>
+<p>Combining marks add characters to the copied text. A single strikethrough mark is attached to each character, so the copied result is roughly twice as long in character count as the original; Double strike adds the mark twice, making the result roughly three times as long. This matters in fields with strict character limits, even though the visible words look unchanged.</p>
+<p>The line can also appear slightly too high or too low in some fonts. That is a font-rendering difference, not a change to the underlying text, and another app will usually position it differently, so check the pasted result at phone size and try another style if the line looks poorly placed.</p>
+<p>Screen readers may announce crossed-out text as ordinary text or skip it unpredictably, so the meaning must remain understandable without relying on the line. Never strike the only copy of information someone needs, such as a changed meeting time, unless the replacement is placed immediately beside it.</p>
+<p>Avoid decorative strikethrough in contracts, official documents and instructions. In formal settings it can look careless or create uncertainty about what is still valid; use tracked changes or a clear plain-text correction instead.</p></div>
+"""
+
+STRIKE_STEPS = [
+ "Type or paste your words. Enter the phrase you want to cross out in the input area; the maximum input length is 2,000 characters.",
+ "Compare the three styles. Strikethrough, Double strike and Slash strike update live as you type. Use the filter tabs to view one style at a time, or select All styles to see every result together.",
+ "Copy your preferred result. Press the Copy button beside a result, or click the result itself to copy it.",
+ "Paste and check the line. Try the text in your intended app and check that the line sits well at phone size. If it looks poorly positioned or difficult to read, return and copy another style.",
+]
+
+STRIKE_NOTE = ("The tool also includes a Remove styling button to turn crossed-out text "
+               "back into plain text, a Clear button and a character count showing "
+               "remaining counts for an Instagram bio (150), TikTok bio (80) and X post "
+               "(280). Recent copies keeps the last 10 copied results in your browser. "
+               "Typed text stays available for the current browser tab session as you "
+               "move between this site's tool pages. It is never uploaded.")
+
+STRIKE_FAQS = [
+ ("How does strikethrough text work without a formatting button?",
+  "The generator attaches combining Unicode overlay marks to ordinary characters. These marks render as lines over the letters, allowing you to copy and paste the result into many plain-text fields without using an editor's formatting toolbar."),
+ ("Which strike style should I use?",
+  "Use Strikethrough for everyday corrections and readable jokes. Double strike gives old prices or punchlines a heavier appearance. Slash strike suggests rejection, but is harder to read, so keep it short."),
+ ("Why does the line sit high or low in some apps?",
+  "Different fonts position combining marks differently. The line may appear slightly above or below the centre of a character. Try another style or check the result in a different app."),
+ ("Does strikethrough count double toward character limits?",
+  "Approximately. A single overlay mark is added to each character, making the copied text roughly twice as long. Double strike adds two marks and makes it roughly three times as long."),
+ ("Can screen readers read crossed-out text?",
+  "Screen readers may read it as ordinary text or skip it unpredictably. Keep the meaning clear without depending on the line, and never cross out essential information without showing its replacement."),
+ ("Is the generator free?",
+  "Yes. It is free, with no sign-up, watermark or installation required. Conversion runs entirely in your browser, and your typed text is never uploaded."),
+]
+
 def home_page():
     specimen_rows = "".join(
         f'<div><span class="idx">{i:02d}</span>{esc(convert("Small text, big style", s))}'
@@ -1238,6 +1317,10 @@ def tool_page(t):
         sections = [ITALIC_CONTENT]
         step_items, faqs, intro_paras = ITALIC_STEPS, ITALIC_FAQS, ITALIC_INTRO
         note = f"<p>{esc(ITALIC_NOTE)}</p>"
+    elif slug == "strikethrough-text-generator":
+        sections = [STRIKE_CONTENT]
+        step_items, faqs, intro_paras = STRIKE_STEPS, STRIKE_FAQS, STRIKE_INTRO
+        note = f"<p>{esc(STRIKE_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
