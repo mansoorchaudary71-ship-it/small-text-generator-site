@@ -1349,6 +1349,79 @@ SUB_FAQS = [
   "Yes. It is free to use, with no sign-up, watermark or installation required. Conversion runs entirely in your browser, and your text is never uploaded."),
 ]
 
+CURSIVE_INTRO = [
+ "Turn a name, greeting or short phrase into elegant cursive text you can copy and paste into a bio, display name, invitation draft, caption or signature-style sign-off. This cursive text generator offers two looks: Cursive script for a light, delicate finish and Bold cursive for thicker letters that are easier to read at phone size.",
+ "Both styles update as you type, so you can compare them immediately without a convert button. Copy the version you prefer and paste it into most apps that support the Unicode characters. The generator is free, needs no sign-up or installation, adds no watermark and processes everything in your browser. Your text is never uploaded.",
+]
+
+CURSIVE_CONTENT = """
+<div class="reveal"><h2>What is cursive text?</h2>
+<p>Cursive lettering takes its look from flowing handwriting. In traditional cursive, letters are joined together, allowing a pen to move across a word without lifting from the page after every character. This connected style became familiar in formal writing, certificates, wedding invitations and shop signage.</p>
+<p>Today, people often search for a cursive font when they want that same flowing, elegant appearance in a social media bio, message or display name. This generator creates the look using Unicode mathematical script characters. They are actual text characters, not a font file, handwritten lettering or an image, so you can copy and paste the result into places where you cannot select a script font or use a formatting toolbar.</p>
+<p>Unicode&rsquo;s mathematical script characters were originally intended for mathematical notation, such as distinguishing sets and transforms. They can also give ordinary words a decorative script appearance. Both styles on this page cover the full alphabet in uppercase and lowercase, making them suitable for names, greetings and short phrases.</p></div>
+
+<div class="reveal"><h2>Cursive script vs bold cursive: which should you choose?</h2>
+<p>The two styles create different visual weights. The best choice depends on where the text will appear and how easily people need to read it.</p>
+<p>Cursive script is the lighter, more delicate option. It suits names, greetings and short quotations when you want a ceremonial or elegant appearance, and it works best at a display size where the fine details have room to show.</p>
+<p>Bold cursive thickens every stroke. Its stronger appearance makes it the safer choice for bios, display names and captions, particularly when people will view the text on a phone or against a busy background.</p>
+<p>Compare the exact output for &ldquo;With Love&rdquo;:</p>
+<p class="example-line">Cursive script: 𝒲𝒾𝓉𝒽 ℒℴ𝓋ℯ</p>
+<p class="example-line">Bold cursive: 𝓦𝓲𝓽𝓱 𝓛𝓸𝓿𝓮</p>
+<p>For &ldquo;Hello world&rdquo;, the results are:</p>
+<p class="example-line">Cursive script: ℋℯ𝓁𝓁ℴ 𝓌ℴ𝓇𝓁𝒹</p>
+<p class="example-line">Bold cursive: 𝓗𝓮𝓵𝓵𝓸 𝔀𝓸𝓻𝓵𝓭</p>
+<p>If your priority is a soft, formal mood, start with Cursive script. If the text must remain clearer at a smaller size, try Bold cursive first. Preview the actual result on the device where people will see it rather than choosing only by how it looks in the generator.</p></div>
+
+<div class="reveal"><h2>Where to use cursive script letters</h2>
+<p>Cursive text works well when appearance and mood matter more than compact, everyday readability. A short bio line can give a profile a more personal style. A display name can stand out visually, provided the platform accepts the characters. A greeting, caption or signature-style sign-off can also benefit from the flowing script appearance.</p>
+<p>You can use the generator to prepare wording for an invitation, including a wedding invitation draft. However, treat the copied result as a wording preview, not finished print artwork: the characters have fixed spacing and do not join like real pen handwriting. For a final printed invitation, a designer or calligrapher should set the type properly so the spacing and letter connections look intentional.</p>
+<p>Cursive script is best kept to a few words. A long paragraph in decorative lettering takes more effort to read, especially on a small screen. For a greeting or invitation message, consider using cursive for a short heading or sign-off and ordinary text for the main details.</p></div>
+
+<div class="reveal"><h2>Unusual letters and other limits</h2>
+<p>Some letters in the lighter Cursive script style come from Unicode&rsquo;s Letterlike Symbols block rather than the mathematical script alphabet. This is normal Unicode behaviour, not a conversion error.</p>
+<p>The affected capital letters are <strong>B, E, F, H, I, L, M and R</strong>. Their Unicode forms are ℬ, ℰ, ℱ, ℋ, ℐ, ℒ, ℳ and ℛ. The lowercase letters e, g and o also use Letterlike Symbols: ℯ, ℊ and ℴ.</p>
+<p>These characters can look more like ornate symbols than familiar handwriting to readers who do not recognise them. If a name begins with one of the unusual capitals, preview it at its actual display size before using it.</p>
+<p>Digits and punctuation stay upright and plain in both styles because mathematical script defines letters only, so dates and prices can look mixed when placed beside cursive lettering. Accented letters are handled; for example, café converts sensibly while keeping its accent.</p>
+<p>There is another important difference from real handwriting: the letters do not truly connect. Each Unicode character is separate, with fixed spacing that cannot be adjusted or kerned like professional type. The result gives you a script-like wording preview, not a substitute for custom lettering or final print design.</p></div>
+
+<div class="reveal"><h2>Readability, accessibility and search</h2>
+<p>Cursive is the least legible style family on this site, particularly for readers with dyslexia or low vision. Keep decorative script to short phrases and use ordinary text for anything essential. Bold cursive may be easier to distinguish at phone size, but it is still stylised Unicode text rather than a standard typeface.</p>
+<p>Most apps and phones can display many Unicode script characters, but font support varies. Some devices may show empty boxes where a font does not contain a particular character. If that happens, try the other weight, because the two styles use different Unicode characters.</p>
+<p>Screen readers may read script letters inconsistently or skip them. Search engines also treat these characters as different from ordinary A–Z letters, so keep essential information, dates, prices and searchable names in plain text, with a plain version nearby.</p>
+<p>Test usernames before relying on them. Some platforms accept script characters in display names but do not permit them in the underlying account handle.</p>
+<p>For other text effects, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../tiny-text-generator/">Tiny Text Generator</a>, <a href="../gothic-text-generator/">Gothic Text Generator</a>, <a href="../italic-text-generator/">Italic Text Generator</a>, <a href="../strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="../superscript-generator/">Superscript Generator</a>, <a href="../subscript-generator/">Subscript Generator</a>, <a href="../upside-down-text-generator/">Upside Down Text Generator</a> and <a href="../glitch-text-generator/">Glitch Text Generator</a>.</p></div>
+"""
+
+CURSIVE_STEPS = [
+ "Type or paste your text. Enter a name, greeting or short phrase into the input area; the maximum input length is 2,000 characters.",
+ "Compare both styles. Cursive script and Bold cursive update live as you type. Use the filter tabs to view one style at a time, or choose All styles to see both together.",
+ "Copy your preferred result. Press its Copy button or click the result itself to copy the text.",
+ "Paste and check the appearance. Try the result in your bio, message or other destination and view it at phone size. If characters appear as empty boxes, try the other weight.",
+]
+
+CURSIVE_NOTE = ("You can use Remove styling to return converted text to plain text, "
+                "or Clear to empty the input. The character count shows the "
+                "remaining space for Instagram bios (150), TikTok bios (80) and "
+                "X posts (280). Recent copies keeps your last 10 copies in your "
+                "browser only. Typed text stays available during the current "
+                "browser tab session as you move between this site's tool pages; "
+                "it is never uploaded.")
+
+CURSIVE_FAQS = [
+ ("Is cursive text a font I need to install?",
+  "No. The generator uses Unicode mathematical script characters, which are copied as text. You do not need to install a font, download an image or use a special formatting toolbar."),
+ ("Which cursive style is more readable?",
+  "Bold cursive is generally the safer choice for small displays, bios and captions because its strokes are thicker. Cursive script has a lighter, more delicate appearance and is better suited to short wording shown at a larger size."),
+ ("Why do some capital letters look unusual?",
+  "In the lighter Cursive script style, capitals B, E, F, H, I, L, M and R use characters from Unicode's Letterlike Symbols block. These ornate forms are part of the character set, not a bug. Preview names beginning with these letters at their intended size."),
+ ("Can I use cursive for wedding invitations?",
+  "Yes, you can use it to preview invitation wording or create a short decorative heading. For final printed invitations, have a designer or calligrapher set the type properly, because the generated characters have fixed spacing and do not connect like real handwriting."),
+ ("Will people find my name if it is in cursive?",
+  "Not necessarily. Search engines treat Unicode script letters differently from ordinary A–Z characters. Keep a plain-text version of your name nearby, and test whether the platform accepts script letters in a display name or username."),
+ ("Is the generator free?",
+  "Yes. It is free, with no sign-up, watermark or installation required. Conversion runs entirely in your browser, and your text is never uploaded."),
+]
+
 
 def home_page():
     specimen_rows = "".join(
@@ -1502,6 +1575,10 @@ def tool_page(t):
         sections = [SUB_CONTENT]
         step_items, faqs, intro_paras = SUB_STEPS, SUB_FAQS, SUB_INTRO
         note = f"<p>{esc(SUB_NOTE)}</p>"
+    elif slug == "cursive-text-generator":
+        sections = [CURSIVE_CONTENT]
+        step_items, faqs, intro_paras = CURSIVE_STEPS, CURSIVE_FAQS, CURSIVE_INTRO
+        note = f"<p>{esc(CURSIVE_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
