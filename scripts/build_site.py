@@ -205,6 +205,11 @@ text-decoration:none;cursor:pointer;font-size:1rem;transition:background .2s,tra
 .hero h1 .lime{color:var(--lime)}
 .hero .lead{color:#d9ead6;font-size:1.13rem;max-width:54ch}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px;max-width:560px}
+.hero-photos .photo{position:relative;border:0;border-radius:8px;height:118px;overflow:hidden;background:transparent;box-shadow:none;outline:0}
+.hero-photos .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1s cubic-bezier(.22,.8,.3,1)}
+.hero-photos .photo:hover img{transform:scale(1.14)}
+.hero-photos .photo .sample{position:absolute;left:10px;bottom:10px;z-index:1;color:#fff;background:rgba(0,59,63,.78);border:0;box-shadow:none;border-radius:999px;padding:4px 12px;font-size:.92rem;max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Editorial type-specimen board: flat paper, crisp corners, solid offset block.
    No glow, gradient or shine - a printed proof sheet, not an AI mockup. */
 .specimen{position:relative;background:#fffef8;color:var(--ink);border:2px solid #0d2b12;
@@ -398,6 +403,7 @@ transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
  .style-row .meta{min-width:0;width:100%}
  footer .cols{grid-template-columns:1fr}
  .specimen{box-shadow:9px 9px 0 var(--lime)}
+ .hero-photos{margin-top:30px;gap:9px}.hero-photos .photo{height:92px}
  .specimen .big{padding:22px 18px 4px}.specimen .rows{margin:14px 18px 0}
  .specimen .board-foot{padding:16px 18px 18px}
 }
@@ -679,7 +685,7 @@ def shell(prefix, title, desc, body, schema, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227e">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227f">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -1349,6 +1355,16 @@ def home_page():
         f'<div><span class="idx">{i:02d}</span>{esc(convert("Small text, big style", s))}'
         f'<span class="lbl">{esc(STYLES[s][0])}</span></div>'
         for i, s in enumerate(["smallCaps", "superscript", "gothic", "script"], 1))
+    import base64 as _hb64
+    _hero=[("typewriter","Close-up of typewriter letter keys","smallCaps","Type"),
+           ("specimen","Historic type specimen page","gothic","Type"),
+           ("press","Metal printing press letters","script","Type")]
+    hero_photos="".join(
+        f'<span class="photo"><img src="data:image/webp;base64,'
+        f'{_hb64.b64encode((pathlib.Path(ROOT)/"assets"/"cards"/f"{n}.webp").read_bytes()).decode()}" '
+        f'alt="{a}" width="560" height="340">'
+        f'<span class="sample">{esc(convert(w,st))}</span></span>'
+        for n,a,st,w in _hero)
     numbered = []
     for i, t in enumerate(TOOLS, 1):
         style = TOOL_STYLES[t["slug"]][0]
@@ -1378,6 +1394,7 @@ and six more copy-and-paste styles. Free, instant, and nothing you type
 leaves your browser.</p>
 <div class="cta"><a class="btn" href="#tool">Make small text <span class="arr">&rarr;</span></a>
 <a class="btn ghost" href="#tools">See all 10 tools</a></div>
+<div class="hero-photos">{hero_photos}</div>
 </div>
 <div class="specimen" aria-label="Small text style examples">
 <div class="board-head"><span>Specimen <b>No. 01</b></span><span>Unicode letters</span></div>
