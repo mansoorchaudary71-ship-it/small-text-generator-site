@@ -131,7 +131,7 @@ var io = "IntersectionObserver" in window ? new IntersectionObserver(function (e
       io.unobserve(e.target);
     }
   });
-}, { threshold: 0.12 }) : null;
+}, { threshold: 0, rootMargin: '0px 0px -4% 0px' }) : null;
 document.querySelectorAll("[data-countup]").forEach(function (el) {
   el.classList.add("reveal");
 });
