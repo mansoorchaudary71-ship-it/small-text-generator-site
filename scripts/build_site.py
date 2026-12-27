@@ -758,8 +758,7 @@ def footer(prefix):
 <div><h3>Small Text Generator</h3>
 <p>Free copy-and-paste text styles: small, tiny, gothic, cursive and more.
 Every conversion runs in your browser.</p>
-{contact_btns()}
-<p>{PHONE}</p></div>
+{contact_btns()}</div>
 <div><h3>Popular tools</h3><ul>{tool_links}</ul></div>
 <div><h3>Company</h3><ul>{company_links}</ul></div>
 </div>
