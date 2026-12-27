@@ -485,6 +485,7 @@ transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
 @keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes slideRight{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
 @keyframes clipIn{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}
+@keyframes clipInReverse{from{clip-path:inset(0 0 0 100% round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}
 @keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes rowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
@@ -493,7 +494,8 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,59,63,.38)}
 .hero h1{animation:riseIn .85s cubic-bezier(.16,1,.3,1) .05s both}
 .hero .lead{animation:riseIn .85s cubic-bezier(.16,1,.3,1) .2s both}
 .hero .cta{animation:riseIn .85s cubic-bezier(.16,1,.3,1) .34s both}
-.hero-photos .photo{animation:clipIn .95s cubic-bezier(.16,1,.3,1) both}
+.hero-photos .photo:nth-child(odd){animation:clipInReverse .95s cubic-bezier(.16,1,.3,1) both}
+.hero-photos .photo:nth-child(even){animation:clipIn .95s cubic-bezier(.16,1,.3,1) both}
 .hero-photos .photo:nth-child(1){animation-delay:.48s}
 .hero-photos .photo:nth-child(2){animation-delay:.6s}
 .hero-photos .photo:nth-child(3){animation-delay:.72s}
@@ -1395,7 +1397,7 @@ def shell(prefix, title, desc, body, schema, current=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227l">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227m">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
