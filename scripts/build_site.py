@@ -328,6 +328,7 @@ color:#0d2b12;font-weight:800;display:grid;place-items:center}
 .example{background:var(--teal);color:#fff;border-radius:18px;padding:28px 30px;margin:26px 0}
 .example .in{color:#cfe6cb}
 .example .out{font-size:1.5rem;word-break:break-word}
+.prose{max-width:840px}.prose p{margin:0 0 1em}.prose ul{margin:0 0 1.2em;padding-left:1.3em}.prose li{margin:0 0 .55em}.prose a{color:var(--teal);font-weight:600}.prose .example-line{font-size:1.25rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;
 padding:18px 22px;margin-bottom:12px}
 .faq summary{font-weight:700;cursor:pointer;list-style:none}
@@ -490,7 +491,7 @@ document.querySelectorAll("[data-tool]").forEach(function (root) {
         convertText(text, row.getAttribute("data-style"));
     });
     var n = [...text].length;
-    root.querySelectorAll("[data-countup]").forEach(function (el) {
+    root.querySelectorAll("[data-count]").forEach(function (el) {
       el.textContent = n + " characters";
     });
     root.querySelectorAll("[data-limit]").forEach(function (el) {
@@ -728,19 +729,83 @@ def faq_schema(faqs):
          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 
 HOME_FAQS = [
- ("What is a small text generator?",
-  "It converts ordinary typing into small Unicode letters, such as small caps, superscript and subscript, that you can copy and paste into bios, captions, usernames and chats where font-size controls do not exist."),
+ ("What is a Small Text Generator?",
+  "A Small Text Generator is a free online tool that changes ordinary text into smaller-looking Unicode characters. It provides styles such as small caps, superscript and subscript that you can copy and paste into social media profiles, captions, usernames and messages."),
  ("Is small text a font?",
-  "No. Each small letter is a separate Unicode character, so the size is part of the text itself. Nothing needs installing, and the style survives pasting between apps."),
- ("Where does small text work?",
-  "Instagram and TikTok bios and captions, Discord names and messages, WhatsApp, X posts and most game profiles accept these characters. If one style shows as boxes, another style usually renders."),
- ("Is it really free?",
-  "Yes. All ten tools are free with no sign-up, watermark or length limit. Conversion runs in your browser, so your text is never uploaded."),
- ("Why do some letters look different?",
-  "Unicode never defined a complete small alphabet, so a few letters use the closest look-alike. The pages for each tool explain exactly where those gaps are."),
- ("Can I use small text in a username?",
-  "Often yes, but some platforms restrict handles to plain letters. Test the name first, and keep a plain spelling in your bio so people can search for you."),
+  "No. Small text is made from Unicode characters, not a special font or a simple font-size adjustment. Each converted letter is a separate character. This is why the appearance can travel with copied text into applications that support the relevant Unicode characters."),
+ ("Where can I use small text?",
+  "You can use small Unicode text in most applications that support the characters, including Instagram, TikTok, Discord, WhatsApp and X. It is commonly used in bios, captions, usernames and chats. However, compatibility depends on the application, device and available font support."),
+ ("Why do some apps show boxes instead of small letters?",
+  "Empty boxes usually mean the application or device cannot display a particular Unicode character. Try another style from the generator. Different styles use different Unicode character blocks, so an alternative may work even when your first choice does not."),
+ ("Can screen readers read small text?",
+  "Not always correctly. Screen readers may read small caps letter by letter or skip certain Unicode characters. Search engines may also treat styled characters differently from normal letters. Keep important information in plain text to improve accessibility and searchability."),
+ ("Is this Small Text Generator free? Do I need to sign up?",
+  "Yes. The generator is completely free to use. No account, registration or sign-up is required, and copied text has no watermark. Conversion happens entirely in your browser, so your text is never uploaded to a server."),
 ]
+
+HOME_CONTENT = """
+<section><div class="wrap prose">
+<span class="eyebrow">Guide</span>
+<h2 class="two-tone reveal">What is small text? <span class="lime">Understanding Unicode small letters</span></h2>
+<p>Small text is normal text converted into smaller-looking Unicode characters. It is not simply regular text displayed at a reduced font size. Instead, the generator replaces supported letters with separate characters from the Unicode standard.</p>
+<p>For example, small caps use characters from phonetic alphabets, while superscript uses Unicode modifier letters. Subscript characters come from mathematical and chemical notation.</p>
+<p>The generator also handles accented letters. For example, a word such as café is converted sensibly rather than requiring you to remove its accent first.</p>
+
+<h2 class="two-tone reveal">Small caps vs superscript vs subscript: <span class="lime">which style should you choose?</span></h2>
+<h3>Small caps</h3>
+<p>Small caps are a good choice when you want a compact, uppercase-style appearance without making your text look like ordinary capital letters.</p>
+<p class="example-line">Example: ʜᴇʟʟᴏ ᴡᴏʀʟᴅ</p>
+<p>Use it for short profile descriptions, names, headings and captions. Unicode has no complete small-letter alphabet, so some letters use the closest available look-alikes.</p>
+<h3>Superscript</h3>
+<p>Superscript places smaller-looking characters in an elevated position relative to normal text.</p>
+<p class="example-line">Example: ˢᵐᵃˡˡ ᵗᵉˣᵗ</p>
+<p>It can be useful for decorative profile text, short labels and creative messages.</p>
+<h3>Subscript</h3>
+<p>Subscript characters appear lower than ordinary text. They are commonly associated with mathematical expressions and chemical notation.</p>
+<p class="example-line">Example: ₕ₂ₒ</p>
+<p>Choose subscript for a technical or scientific appearance. Unicode has no true subscript forms for b, c, d, f, g, q, w, y and z, so some words cannot be converted completely.</p>
+<h3>Other homepage styles</h3>
+<p>The homepage also includes Bold, Circled and Underline. Use the filter tabs to display one style at a time.</p>
+
+<h2 class="two-tone reveal">Where can you <span class="lime">use small text?</span></h2>
+<ul>
+<li><strong>Instagram bios:</strong> Give a short profile description a distinctive appearance. Keep important account information readable.</li>
+<li><strong>TikTok bios:</strong> Style a short introduction or profile label while keeping within the platform's character allowance.</li>
+<li><strong>Social media captions:</strong> Highlight a short phrase or create visual separation between parts of a caption.</li>
+<li><strong>Usernames and display names:</strong> Add a different appearance to supported profile names, where the platform allows the characters.</li>
+<li><strong>Discord messages:</strong> Use Unicode styles in messages, descriptions and profile text.</li>
+<li><strong>WhatsApp chats:</strong> Copy styled text into conversations without installing another keyboard or font.</li>
+<li><strong>X posts:</strong> Give selected words a different appearance in posts, while keeping essential information easy to read.</li>
+</ul>
+<p>The website also provides related tools for other text transformations: <a href="tiny-text-generator/">Tiny Text Generator</a>, <a href="gothic-text-generator/">Gothic Text Generator</a>, <a href="italic-text-generator/">Italic Text Generator</a>, <a href="strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="superscript-generator/">Superscript Text Generator</a>, <a href="subscript-generator/">Subscript Text Generator</a>, <a href="cursive-text-generator/">Cursive Text Generator</a>, <a href="upside-down-text-generator/">Upside Down Text Generator</a> and <a href="glitch-text-generator/">Glitch Text Generator</a>.</p>
+
+<h2 class="two-tone reveal">Limitations, compatibility <span class="lime">and readability</span></h2>
+<p><strong>Not every letter has a small Unicode equivalent.</strong> Unicode was not designed to provide a complete matching alphabet for every decorative text style. Some characters therefore use the closest available look-alike. Subscript has even more gaps, with several letters having no true subscript form.</p>
+<p><strong>Some devices display empty boxes.</strong> An application or phone may not have the font support needed to display a particular Unicode character. Instead of the intended character, you might see a square or empty box. If this happens, return to the generator and try another style. Different styles use different Unicode blocks, so another option may display correctly.</p>
+<p><strong>Screen readers may have difficulty reading small text.</strong> Accessibility is another important consideration. Screen readers may pronounce small caps letter by letter or skip some characters altogether. This can make a profile or message difficult for people who use assistive technology.</p>
+<p><strong>Search engines may not recognise styled words as normal text.</strong> Unicode small characters are different from ordinary A–Z letters. A name or keyword written entirely in small text may not match a search for its normal spelling. The same issue can affect copying, searching and text processing.</p>
+<p>For these reasons, keep essential information, contact details, instructions and important keywords in plain text. Use decorative Unicode characters only where they improve appearance without making the message harder to understand.</p>
+
+<h2 class="two-tone reveal">How to use small text <span class="lime">effectively</span></h2>
+<ul>
+<li><strong>Keep decorative text short.</strong> Small caps and superscript are often more useful for a name, heading, short phrase or profile label than for a long paragraph.</li>
+<li><strong>Create a clear visual hierarchy.</strong> Use a decorative style for selected words while keeping the main message in ordinary text.</li>
+<li><strong>Preview at phone size.</strong> A style that looks clear on a desktop may be harder to read on a small mobile screen.</li>
+<li><strong>Check the destination app.</strong> If characters appear as boxes or look inconsistent, try a different style.</li>
+<li><strong>Remember character limits.</strong> The homepage includes a character counter showing remaining space for Instagram bios (150), TikTok bios (80) and X posts (280).</li>
+<li><strong>Keep important words searchable.</strong> If people need to find your name or account through search, keep those details in normal letters.</li>
+</ul>
+
+<h2 class="two-tone reveal">How to use the <span class="lime">Small Text Generator</span></h2>
+<ol class="steps">
+<li><strong>Type or paste your text:</strong> Enter ordinary text into the generator's input area. You can start with a word, username, caption or longer phrase.</li>
+<li><strong>Watch the styles update live:</strong> The generator automatically displays the available conversions as you type. Use the filter tabs to show one style at a time. There is no convert button.</li>
+<li><strong>Copy your preferred result:</strong> Press the Copy button beside a result, or simply click the result itself. If you want to return to normal text, use Remove styling. Use Clear to empty the input.</li>
+<li><strong>Paste your text:</strong> Open Instagram, TikTok, Discord, WhatsApp, X or another supported app and paste your copied result. If you see empty boxes, return and copy a different style.</li>
+</ol>
+<p>Your Recent copies list also keeps your last 10 copied results in your browser, making it easier to access recently used text. This information stays in your browser and is not uploaded to the website's server.</p>
+</div></section>
+"""
 
 def home_page():
     specimen_rows = "".join(
@@ -789,9 +854,9 @@ leaves your browser.</p>
 <section id="tool"><div class="wrap">
 <span class="eyebrow">Try it now</span>
 <h2 class="two-tone reveal"><span class="lime">Type it.</span> Copy it. Paste it.</h2>
-<p>The homepage tool covers the three small styles most people need.
-Every style updates as you type, and the tabs filter to the one you want.</p>
+<p>Type or paste your normal text into the Small Text Generator and instantly turn it into smaller-looking Unicode characters. Choose from small caps, superscript, subscript, bold, circled or underlined styles, then copy and paste your result into your Instagram bio, TikTok profile, caption, username or chat. Your text updates live as you type, so there is no convert button to press.</p>
 {tool_widget('small-text-generator', 'Hello world')}
+<p>This free Small Text Generator works directly in your browser. There is no sign-up, no watermark and nothing to install. Your text is never uploaded to a server. Pick a style, click Copy or select a result to copy it, and use your new text wherever you want.</p>
 <div class="stats">
 <div class="stat"><b data-countup="10">10</b><span>free text tools</span></div>
 <div class="stat"><b data-countup="20">20</b><span>copy-paste styles</span></div>
@@ -808,32 +873,7 @@ and examples generated by the same engine that powers the tool.</p>
 <div class="rows-list">{''.join(numbered)}</div>
 </div></section>
 
-<section><div class="wrap"><div class="split">
-<div>
-<span class="eyebrow">Why it works</span>
-<h2 class="two-tone reveal"><span class="lime">Real characters,</span> not a font.</h2>
-<p>Small letters come from phonetic alphabets, chemistry notation and
-mathematical symbol sets inside Unicode. Because each one is a real
-character, the size and shape travel with the text into Instagram bios,
-Discord nicknames, TikTok captions and chat messages that offer no
-formatting buttons at all.</p>
-<p>The trade-off is coverage. Unicode never defined a complete small
-alphabet, so a few letters borrow the closest look-alike, and subscript
-misses several letters entirely. Each tool page on this site says plainly
-where the gaps are, instead of silently dropping letters from your words.</p>
-</div>
-<div>
-<span class="eyebrow">Use it well</span>
-<h2 class="two-tone reveal"><span class="lime">Small text,</span> clear meaning.</h2>
-<p>Styled text ranks information: a small line under a name, a tiny aside
-after a bold claim, a gothic title over plain details. It should never be
-the only copy of something people need, because screen readers handle these
-characters inconsistently and search engines treat them as different letters.</p>
-<p>Keep essential words in plain text, style the decoration, and preview at
-phone size before pasting. That one habit prevents almost every broken bio
-and unreadable caption.</p>
-</div>
-</div></div></section>
+{HOME_CONTENT}
 
 <section class="dark"><div class="wrap">
 <span class="eyebrow">Why people trust it</span>
@@ -849,7 +889,7 @@ and unreadable caption.</p>
 
 <section class="alt"><div class="wrap">
 <span class="eyebrow">Questions</span>
-<h2 class="two-tone reveal"><span class="lime">Asked often,</span> answered plainly.</h2>
+<h2 class="two-tone reveal">Frequently <span class="lime">asked questions</span></h2>
 {faq_html(HOME_FAQS)}
 </div></section>
 </main>"""

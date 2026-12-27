@@ -38,7 +38,7 @@ document.querySelectorAll("[data-tool]").forEach(function (root) {
         convertText(text, row.getAttribute("data-style"));
     });
     var n = [...text].length;
-    root.querySelectorAll("[data-countup]").forEach(function (el) {
+    root.querySelectorAll("[data-count]").forEach(function (el) {
       el.textContent = n + " characters";
     });
     root.querySelectorAll("[data-limit]").forEach(function (el) {
