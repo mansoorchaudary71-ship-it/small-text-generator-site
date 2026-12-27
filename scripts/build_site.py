@@ -1537,6 +1537,78 @@ CURSIVE_FAQS = [
 ]
 
 
+UPSIDE_INTRO = [
+ "Want to make a chat message, bio or caption look upside down? This Upside Down Text Generator flips ordinary typing into reversed Unicode characters you can copy and paste. It is useful for visual jokes, playful profile lines, usernames and casual spoiler hiding. Short phrases are easiest to decode: friends can tilt their phones or turn their heads to read the message.",
+ "The tool has one style: Upside down. Your result updates instantly as you type, with no convert button. Copy it using the Copy button or by clicking the result, then paste it into most apps that support the characters. It is free, needs no sign-up or installation, has no watermark and runs entirely in your browser. Your text is never uploaded.",
+]
+
+UPSIDE_CONTENT = """
+<div class="reveal"><h2>How does upside down text work?</h2>
+<p>Upside down text is not simply a normal sentence rotated as an image. The generator replaces letters with Unicode characters that resemble rotated versions of the originals, then reverses the order of the entire string.</p>
+<p>For example, the lowercase letter a becomes ɐ, e becomes ǝ and h becomes ɥ. These look-alike characters come from Unicode phonetic alphabets and turned-letter blocks. Since turning a complete line over also swaps its left-to-right order, the generator reverses the character sequence after applying the replacements.</p>
+<p>Punctuation changes direction too. A question mark becomes ¿, while an exclamation mark becomes ¡. This helps punctuation appear correctly when the flipped sentence is viewed upside down. Digits rotate into rough equivalents, so numbers remain recognisable in the flipped line.</p>
+<p>Here are three examples from the tool:</p>
+<p class="example-line">&ldquo;turn me over&rdquo; becomes ɹǝʌo ǝɯ uɹnʇ</p>
+<p class="example-line">&ldquo;Hello world!&rdquo; becomes ¡plɹoʍ ollǝH</p>
+<p class="example-line">&ldquo;What?&rdquo; becomes ¿ʇɐɥM</p>
+<p>The result is actual Unicode text rather than a picture. You can select it, copy it and paste it into a message or profile field without needing an image editor.</p></div>
+
+<div class="reveal"><h2>Why flip text? Jokes, spoilers and profile signatures</h2>
+<p>The main appeal of upside down writing is the moment it takes someone to recognise the message. A short line in a group chat can create a visual joke because readers have to pause, tilt their heads and work out what it says.</p>
+<p>It can also make a playful bio line or caption look different from ordinary text. Some people use flipped characters for a signature-style line, clan tags or usernames, provided the platform accepts the Unicode characters. You can also put answers at the bottom of a worksheet to make them less immediately visible.</p>
+<p>Another use is casual spoiler hiding. In an app without a dedicated spoiler tag, flipped text can make an answer or plot detail less obvious at first glance. It is a visual effect, not a security feature: anyone who recognises the trick can decode it.</p>
+<p>The generator is designed for short messages and decorative text rather than long passages. A few words can be fun to decipher; a large block of upside down writing quickly becomes difficult to follow.</p></div>
+
+<div class="reveal"><h2>Keep flipped text easy to read</h2>
+<p>A good upside down message should be a small puzzle, not a reading test. Five or six words usually provide enough of a challenge without making the reader work through a full paragraph. Short captions and punchlines are generally more effective than long explanations.</p>
+<p>Some rotated letters can resemble other letters. For example, p and d can swap roles visually, as can b and q. This can make a word confusing even when the character mapping is correct. If a word looks ambiguous when flipped, try a synonym that produces a clearer shape.</p>
+<p>Do not judge the result only while looking at it upright on your screen. Paste the text where you plan to use it, then physically tilt your phone and see whether the message reads naturally. Your eyes are the final judge of whether the joke lands.</p>
+<p>The tool also handles accented letters where the base character can be converted. For example, café converts sensibly while keeping its accent. A few capital letters do not have true rotated forms, so they remain recognisable rather than appearing perfectly turned.</p></div>
+
+<div class="reveal"><h2>Spoilers and playful hiding: a curtain, not a lock</h2>
+<p>Upside down text can hide a message from a casual glance, but it does not protect private information. It is more like a curtain than a lock. Anyone can copy the flipped characters and paste them back into this generator to reveal the original wording.</p>
+<p>Flipping back is straightforward for the letters and digits produced by this tool. When you paste those flipped characters into the input box, the letter mapping reverses and restores the original phrase. However, punctuation such as ¡ and ¿ does not automatically return to its original orientation, so a restored sentence may keep its upside down punctuation marks.</p>
+<p>Use the effect for jokes, casual spoilers and playful presentation. Do not use it to conceal passwords, personal details or genuinely sensitive information. If a platform provides a proper spoiler feature, that is a better choice when you want to control what other people see.</p></div>
+
+<div class="reveal"><h2>Compatibility, accessibility and search limits</h2>
+<p>Most apps that support the relevant Unicode characters can display upside down text, but compatibility varies. Some apps and older game clients may not have fonts containing particular phonetic characters. These can appear as empty boxes instead of letters. Short phrases using common characters have the best chance of displaying correctly.</p>
+<p>Screen readers may announce flipped characters by their phonetic names or skip them. That makes this style unsuitable for essential instructions or information that everyone needs to understand. Keep an upright, plain-text version nearby when clarity matters.</p>
+<p>Search engines also treat flipped Unicode characters differently from ordinary A–Z letters. A name or keyword written upside down may not be recognised or searched like its normal spelling, so keep important information and searchable names upright.</p>
+<p>If you want to use flipped characters in a username, test the platform first. Some services allow Unicode in display names but reject it in the underlying account handle.</p>
+<p>For other text effects, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../tiny-text-generator/">Tiny Text Generator</a>, <a href="../gothic-text-generator/">Gothic Text Generator</a>, <a href="../italic-text-generator/">Italic Text Generator</a>, <a href="../strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="../superscript-generator/">Superscript Generator</a>, <a href="../subscript-generator/">Subscript Generator</a>, <a href="../cursive-text-generator/">Cursive Text Generator</a> and <a href="../glitch-text-generator/">Glitch Text Generator</a>.</p></div>
+"""
+
+UPSIDE_STEPS = [
+ "Type or paste a short phrase. Enter the message, joke, caption or profile wording you want to flip; the input limit is 2,000 characters.",
+ "Watch the result update live. The generator replaces letters with rotated Unicode look-alikes and reverses their order automatically. There is no separate conversion step.",
+ "Copy the flipped text. Press the Copy button or click the result itself to copy it.",
+ "Paste and check the effect. Put the text into your chat, bio or caption, then tilt your phone to check that the wording is readable and the joke works.",
+]
+
+UPSIDE_NOTE = ("You can use Remove styling to turn the converted text back into "
+               "plain text, or Clear to empty the input. The character count shows "
+               "remaining space for Instagram bios (150), TikTok bios (80) and "
+               "X posts (280). Recent copies stores the last 10 copies in your "
+               "browser only. Your typed text stays available during the current "
+               "browser tab session as you move between this site's tool pages; "
+               "it is never uploaded.")
+
+UPSIDE_FAQS = [
+ ("How do you flip text upside down?",
+  "The generator replaces letters with rotated-looking Unicode characters and reverses their order. It also changes punctuation where a flipped version is available, producing text that can be read by tilting your head or turning your phone."),
+ ("Can I flip upside down text back to normal?",
+  "Yes. Paste the flipped letters and digits from this generator into its input box, and the character mapping restores the original phrase. Flipped punctuation such as ¡ and ¿ may remain upside down."),
+ ("Why does the word order reverse?",
+  "Turning a complete line of writing upside down swaps its left-to-right direction. Reversing the character order helps the result read correctly when viewed from the opposite orientation."),
+ ("Where can I paste upside down text?",
+  "You can try it in chats, social media bios, captions, display names and other text fields that support the Unicode characters. Compatibility varies, so check the pasted result. Some platforms accept flipped letters in display names but not in account handles."),
+ ("Is upside down text accessible?",
+  "Not reliably. Screen readers may read the characters by their phonetic names or skip them. Keep important instructions, essential information and searchable names in ordinary upright text."),
+ ("Is the generator free?",
+  "Yes. It is free to use, with no sign-up, watermark or installation required. Conversion runs entirely in your browser, and your text is never uploaded."),
+]
+
+
 def home_page():
     specimen_rows = "".join(
         f'<div><span class="idx">{i:02d}</span>{esc(convert("Small text, big style", s))}'
@@ -1693,6 +1765,10 @@ def tool_page(t):
         sections = [CURSIVE_CONTENT]
         step_items, faqs, intro_paras = CURSIVE_STEPS, CURSIVE_FAQS, CURSIVE_INTRO
         note = f"<p>{esc(CURSIVE_NOTE)}</p>"
+    elif slug == "upside-down-text-generator":
+        sections = [UPSIDE_CONTENT]
+        step_items, faqs, intro_paras = UPSIDE_STEPS, UPSIDE_FAQS, UPSIDE_INTRO
+        note = f"<p>{esc(UPSIDE_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
