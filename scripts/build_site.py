@@ -205,29 +205,30 @@ text-decoration:none;cursor:pointer;font-size:1rem;transition:background .2s,tra
 .hero h1 .lime{color:var(--lime)}
 .hero .lead{color:#d9ead6;font-size:1.13rem;max-width:54ch}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.specimen{position:relative;background:linear-gradient(160deg,#fffef6 0%,var(--cream) 55%,#eef6dc 100%);
-color:var(--ink);border-radius:190px 190px 22px 22px;padding:52px 40px 40px;text-align:center;
-box-shadow:0 30px 70px rgba(0,0,0,.38),0 0 0 1px rgba(163,217,119,.55),inset 0 1px 0 #fff;
-overflow:hidden;transition:transform .45s cubic-bezier(.22,.8,.3,1),box-shadow .45s}
-.specimen::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(127,174,95,.5);
-border-radius:178px 178px 16px 16px;pointer-events:none}
-.specimen::after{content:"";position:absolute;top:-40%;left:-70%;width:55%;height:190%;
-background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),rgba(163,217,119,.35),transparent);
-transform:rotate(14deg);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%,55%{left:-70%}85%,100%{left:130%}}
-.specimen:hover{transform:translateY(-6px);
-box-shadow:0 42px 84px rgba(0,0,0,.44),0 0 0 1px rgba(163,217,119,.8),0 0 44px rgba(163,217,119,.35),inset 0 1px 0 #fff}
-.specimen .ptags{justify-content:center;position:relative;z-index:1}
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-180px;top:-220px;width:560px;height:560px;border-radius:50%;
-background:radial-gradient(circle,rgba(163,217,119,.34),rgba(163,217,119,0) 68%);pointer-events:none}
-.hero::after{content:"";position:absolute;left:-140px;bottom:-300px;width:460px;height:460px;border-radius:50%;
-background:radial-gradient(circle,rgba(163,217,119,.18),rgba(163,217,119,0) 68%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1}
-.specimen .big{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.5;word-break:break-word}
-.specimen .rows{margin-top:22px;border-top:1px solid var(--line)}
-.specimen .rows div{padding:11px 4px;border-bottom:1px solid var(--line);
-font-size:1.18rem;word-break:break-word}
+/* Editorial type-specimen board: flat paper, crisp corners, solid offset block.
+   No glow, gradient or shine - a printed proof sheet, not an AI mockup. */
+.specimen{position:relative;background:#fffef8;color:var(--ink);border:2px solid #0d2b12;
+border-radius:6px;padding:0;text-align:left;box-shadow:14px 14px 0 var(--lime);
+transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s}
+.specimen:hover{transform:translate(-3px,-3px);box-shadow:18px 18px 0 var(--lime)}
+.specimen .board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;
+background:var(--teal);color:#fff;padding:13px 20px;border-bottom:2px solid #0d2b12;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.specimen .board-head b{color:var(--lime);font-weight:700}
+.specimen .big{font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:600;
+font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;padding:26px 24px 6px;word-break:break-word}
+.specimen .big small{display:block;font-family:Inter,sans-serif;text-transform:none;
+font-size:.92rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.55}
+.specimen .rows{margin:16px 24px 0;border-top:2px solid #0d2b12}
+.specimen .rows div{display:flex;flex-wrap:wrap;min-width:0;align-items:baseline;gap:14px;padding:12px 2px;
+border-bottom:1px solid var(--line);font-size:1.22rem;word-break:break-word;
+transition:background .25s,padding-left .25s}
+.specimen .rows div:hover{background:var(--mint);padding-left:10px}
+.specimen .rows .idx{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:#6db33f;font-weight:700}
+.specimen .rows .lbl{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;letter-spacing:.12em;
+text-transform:uppercase;color:var(--muted)}
+.specimen .board-foot{display:flex;gap:8px;flex-wrap:wrap;padding:18px 24px 22px}
+.specimen .board-foot .ptag{background:transparent}
 .eyebrow{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;
 padding:5px 16px;font-size:.78rem;font-weight:700;letter-spacing:.14em;
 text-transform:uppercase;margin-bottom:18px}
@@ -274,15 +275,15 @@ border-bottom:1px solid var(--line)}
 .history ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .history li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:9px 14px;word-break:break-word}
 .rows-list{display:grid;gap:18px;margin-top:34px}
-.numrow{display:grid;grid-template-columns:42px 330px 1fr;gap:22px;align-items:center;
-background:#cdeaa9;border-radius:14px;padding:20px 28px 20px 20px;text-decoration:none;
+.numrow{display:grid;grid-template-columns:42px 300px 1fr;gap:22px;align-items:center;
+background:#cdeaa9;border-radius:14px;padding:18px 28px 18px 20px;text-decoration:none;
 color:var(--ink);transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s}
 .numrow:nth-child(even){background:#d9f1ba}
 .numrow:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,59,63,.18)}
 .numrow .no{align-self:start;padding-top:6px;font-family:Oswald,sans-serif;font-size:1.15rem;
 font-weight:600;letter-spacing:.04em;color:var(--teal);transition:transform .4s ease}
 .numrow:hover .no{transform:translateY(4px)}
-.numrow .photo{position:relative;border-radius:12px;min-height:176px;overflow:hidden;background:var(--teal)}
+.numrow .photo{position:relative;border-radius:12px;height:128px;align-self:center;overflow:hidden;background:var(--teal)}
 .numrow .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 transform:scale(1.12);transition:transform 1s cubic-bezier(.22,.8,.3,1)}
 .numrow.in .photo img{transform:scale(1)}
@@ -299,6 +300,12 @@ color:#fff;border-radius:999px;padding:8px 20px;font-weight:600;font-size:.9rem;
 .numrow:hover .more{background:#0d2b12;transform:translateY(-2px)}
 .numrow .more .arr{transition:transform .25s}
 .numrow:hover .more .arr{transform:translateX(4px)}
+.numrow .ptag{transition:background .25s,color .25s,transform .3s cubic-bezier(.22,.8,.3,1)}
+.numrow .ptag:nth-child(2){transition-delay:.05s}.numrow .ptag:nth-child(3){transition-delay:.1s}
+.numrow .photo{clip-path:inset(0 0 0 0 round 12px);transition:clip-path .8s cubic-bezier(.22,.8,.3,1)}
+.numrow.reveal:not(.in) .photo{clip-path:inset(0 100% 0 0 round 12px)}
+.numrow h3{transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+.numrow:hover h3{transform:translateX(4px)}
 .numrow.reveal{transform:translateY(34px) scale(.985)}
 .numrow.reveal.in{transform:none}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
@@ -376,16 +383,21 @@ transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
  .nav nav{order:3;width:100%;margin-left:0}
  .hero{padding:48px 0 56px}
  .hero .grid,.split{grid-template-columns:1fr}
+ .hero{padding:44px 0 56px}.hero .grid>*{min-width:0}.specimen{min-width:0}
+ .specimen .board-head{flex-wrap:wrap}.hero .lead{max-width:none}.hero h1{font-size:2.35rem}
+ .hero .cta .btn{padding:11px 20px}
  section{padding:52px 0}
  .cards{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(2,1fr)}
  .numrow{grid-template-columns:34px 1fr;padding:16px}.numrow .photo{grid-column:2}.numrow .body{grid-column:2}
- .numrow .photo{min-height:130px}
+ .numrow .photo{height:104px}
  .trust-cards{grid-template-columns:1fr}
  .style-row{flex-wrap:wrap}
  .style-row .meta{min-width:0;width:100%}
  footer .cols{grid-template-columns:1fr}
- .specimen{border-radius:120px 120px 20px 20px;padding:40px 24px 30px}
+ .specimen{box-shadow:9px 9px 0 var(--lime)}
+ .specimen .big{padding:22px 18px 4px}.specimen .rows{margin:14px 18px 0}
+ .specimen .board-foot{padding:16px 18px 18px}
 }
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important}
@@ -732,8 +744,9 @@ HOME_FAQS = [
 
 def home_page():
     specimen_rows = "".join(
-        f"<div>{esc(convert('Small text, big style', s))}</div>"
-        for s in ["smallCaps", "superscript", "gothic", "script"])
+        f'<div><span class="idx">{i:02d}</span>{esc(convert("Small text, big style", s))}'
+        f'<span class="lbl">{esc(STYLES[s][0])}</span></div>'
+        for i, s in enumerate(["smallCaps", "superscript", "gothic", "script"], 1))
     numbered = []
     for i, t in enumerate(TOOLS, 1):
         style = TOOL_STYLES[t["slug"]][0]
@@ -748,7 +761,7 @@ def home_page():
         numbered.append(
             f'<a class="numrow reveal {side}" style="--d:{(i % 3) * 0.08:.2f}s" href="{t["slug"]}/">'
             f'<span class="no">{i:02d}</span>'
-            f'<span class="photo"><img src="data:image/webp;base64,{img}" alt="{alts[pi%len(alts)]}" loading="lazy" width="560" height="340">'
+            f'<span class="photo"><img src="data:image/webp;base64,{img}" alt="{alts[pi%len(alts)]}" loading="lazy" width="560" height="240">'
             f'<span class="sample">{esc(convert(t["example"], style))}</span></span>'
             f'<span class="body"><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p>'
             f'<span class="ptags">{tags}</span>'
@@ -765,9 +778,11 @@ leaves your browser.</p>
 <a class="btn ghost" href="#tools">See all 10 tools</a></div>
 </div>
 <div class="specimen" aria-label="Small text style examples">
-<div class="big">{esc(convert('Hello world', 'smallCaps'))}</div>
+<div class="board-head"><span>Specimen <b>No. 01</b></span><span>Unicode letters</span></div>
+<div class="big">{esc(convert('Hello world', 'smallCaps'))}
+<small>One line of typing, set four ways. Every row is real text you can copy.</small></div>
 <div class="rows">{specimen_rows}</div>
-<div class="ptags"><span class="ptag">Free</span><span class="ptag">Copy &amp; paste</span><span class="ptag">No sign-up</span></div>
+<div class="board-foot"><span class="ptag">Free</span><span class="ptag">Copy &amp; paste</span><span class="ptag">No sign-up</span></div>
 </div>
 </div></div></div>
 
