@@ -117,7 +117,7 @@ border-bottom:1px solid var(--line)}
 background:#cdeaa9;border:1px solid transparent;border-radius:14px;padding:18px 28px 18px 20px;text-decoration:none;
 color:var(--ink);transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s}
 /* Video rhythm: one parrot-green card, then one cream card, alternating. */
-.numrow:nth-child(even){background:#fefdf2;border-color:#e3d29b;box-shadow:0 6px 20px rgba(120,96,20,.08)}
+.numrow:nth-child(even){background:var(--cream);border-color:transparent;box-shadow:none}
 .numrow:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,59,63,.18)}
 .numrow .no{align-self:start;padding-top:2px;font-family:Oswald,sans-serif;font-size:1.7rem;line-height:1;
 font-weight:600;letter-spacing:.04em;color:var(--teal);transition:transform .4s ease}
