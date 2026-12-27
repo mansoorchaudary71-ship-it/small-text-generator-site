@@ -963,6 +963,77 @@ TINY_FAQS = [
   "No. The generator works in your browser and uses Unicode characters rather than a special font or font-size setting. It is free, requires no sign-up and has nothing to install."),
 ]
 
+GOTHIC_INTRO = [
+ "Give a name, username or short phrase a gothic blackletter look with this Gothic Text Generator. It changes ordinary typing into two Unicode fraktur styles: Gothic fraktur and Bold gothic. Use the lighter style for decorative names and titles, or choose Bold gothic when your text needs stronger strokes that remain easier to see on a phone.",
+ "Both results update as you type. Select a style, copy it with the Copy button or by clicking the result, then paste it into a bio, display name, caption or design draft. The tool is free, needs no sign-up or installation, and processes everything in your browser. Your text is never uploaded.",
+]
+
+GOTHIC_CONTENT = """
+<div class="reveal"><h2>What is gothic or blackletter text?</h2>
+<p>Gothic lettering, often called blackletter, is a writing style recognised by its dense strokes, angular shapes and ornate letterforms. Fraktur is one of the best-known blackletter styles, and it gives ordinary words a traditional, dramatic appearance that differs from modern sans-serif lettering.</p>
+<p>Blackletter was the standard writing style across northern Europe from the twelfth century. Although everyday writing later moved towards other letterforms, blackletter remained visible in distinctive settings: newspaper nameplates, metal album covers, brewery labels, university crests and tattoo lettering.</p>
+<p>When people search for a gothic font, they often mean this fraktur appearance rather than the rounded sans-serif typefaces that designers also describe as gothic. This generator creates the blackletter look using Unicode characters, so the result is text you can copy and paste, not a font file or an image.</p></div>
+
+<div class="reveal"><h2>Gothic fraktur vs bold gothic: which should you choose?</h2>
+<p>The tool provides two styles. Both cover the full alphabet in uppercase and lowercase, but their stroke weight gives them a different feel.</p>
+<p>Gothic fraktur is the lighter, more ceremonial option. It suits names, titles and short quotations where the ornate letter shapes are part of the design, though the details may become harder to distinguish when displayed very small.</p>
+<p class="example-line">Example: 𝔇𝔞𝔯𝔨 𝔈𝔩𝔢𝔤𝔞𝔫𝔠𝔢</p>
+<p>Bold gothic uses thicker strokes. The stronger shapes make it the safer choice for usernames, bios and display names that people will view on phones, and it generally holds its appearance better at smaller sizes than the lighter style.</p>
+<p class="example-line">Example: 𝕯𝖆𝖗𝖐 𝕰𝖑𝖊𝖌𝖆𝖓𝖈𝖊</p>
+<p>The two styles use real Unicode mathematical fraktur characters. A few ornate capitals come from the Letterlike Symbols block because mathematical fraktur never defined those particular capital forms; characters such as ℭ, ℌ, ℑ, ℜ and ℨ are normal parts of Unicode behaviour, not conversion errors. Compare both results at the size where people will actually see them: Gothic fraktur for a lighter decorative treatment, Bold gothic when visibility matters more.</p></div>
+
+<div class="reveal"><h2>Where gothic text works best</h2>
+<p>Blackletter lettering makes a strong visual statement, so it is most useful for short text rather than long passages.</p>
+<ul>
+<li><strong>Bios and display names:</strong> a short name or decorative heading gives a profile a distinctive style; Bold gothic is usually the more practical choice at phone size.</li>
+<li><strong>Usernames:</strong> try the copied result in the actual username field before relying on it, because platform rules and character support vary.</li>
+<li><strong>Band and clan names:</strong> fraktur can suit a dramatic identity, especially as a title rather than a long description.</li>
+<li><strong>Poster drafts:</strong> compare both weights while planning a heading, and check the result at the intended display size.</li>
+<li><strong>Tattoo wording previews:</strong> explore the mood and wording before discussing the design with a tattoo artist; it is only a preview, and the artist should redraw the lettering with suitable size and spacing for skin.</li>
+</ul>
+<p>For a different text treatment, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../tiny-text-generator/">Tiny Text Generator</a>, <a href="../italic-text-generator/">Italic Text Generator</a>, <a href="../strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="../superscript-generator/">Superscript Generator</a>, <a href="../subscript-generator/">Subscript Generator</a>, <a href="../cursive-text-generator/">Cursive Text Generator</a>, <a href="../upside-down-text-generator/">Upside Down Text Generator</a> and <a href="../glitch-text-generator/">Glitch Text Generator</a>.</p></div>
+
+<div class="reveal"><h2>How to keep blackletter readable</h2>
+<p>Blackletter can be harder to recognise than ordinary lettering because some shapes are unfamiliar to modern readers. Lowercase s and f can look alike, while ornate capital letters may need a second look, especially in unfamiliar names.</p>
+<p>Short, familiar words in title case are generally easier to read than long paragraphs or text written entirely in capitals. For a username or bio, choose a short phrase and test it at phone size; Bold gothic is often the more readable of the two styles when the display is small.</p>
+<p>Numbers and punctuation do not become fraktur. Mathematical fraktur defines letters, not matching decorative forms for digits and punctuation, so dates, prices and other number-heavy text keep their normal appearance and can make a phrase look mixed. Accented letters are handled; for example, café converts sensibly while keeping its accent.</p>
+<p>Some phones and apps may show empty boxes if their fonts do not support particular characters. If this happens, try the other weight: the two styles use different Unicode characters, so one may display when the other does not. Check the actual username, bio or caption after pasting rather than assuming it will look the same everywhere.</p></div>
+
+<div class="reveal"><h2>Meaning, context and accessibility</h2>
+<p>Blackletter has a long visual history, but its meaning depends on where and how it is used. It appears in traditional publishing, music artwork, crests and decorative lettering, and it also has later historical associations, including misuse in twentieth-century propaganda. Consider the context before using it on official material or anywhere its appearance could carry an unintended message.</p>
+<p>There are practical accessibility and search considerations too. Screen readers may read fraktur characters inconsistently or skip them, and search engines treat these characters as different from ordinary A–Z letters, so a decorative name may not be as easy to search, recognise or read aloud.</p>
+<p>Keep essential information, contact details and searchable names in plain text. If you use gothic characters in a social media bio, keep a plain version there as well, and use blackletter as decoration rather than the only way to communicate something important.</p></div>
+"""
+
+GOTHIC_STEPS = [
+ "Type or paste your text. Enter a name, title or short phrase in the input area; the maximum input length is 2,000 characters.",
+ "Compare both styles. Gothic fraktur and Bold gothic update live as you type. Use the filter tabs to view one style at a time, or select All styles to see both together.",
+ "Copy your preferred result. Press the Copy button beside the result, or click the result itself to copy it.",
+ "Paste and check it at phone size. Try the text in its intended app or field. If characters appear as empty boxes, copy the other weight and test again.",
+]
+
+GOTHIC_NOTE = ("The tool also includes a Remove styling button to turn styled text back "
+               "into plain text, a Clear button and a character count showing the "
+               "remaining limits for an Instagram bio (150), TikTok bio (80) and X post "
+               "(280). Recent copies keeps the last 10 copied results in your browser. "
+               "Your typed text stays available for the current browser tab session as "
+               "you move between this site's tool pages. It is never uploaded.")
+
+GOTHIC_FAQS = [
+ ("Is gothic text a font I need to install?",
+  "No. The generator uses Unicode mathematical fraktur characters, not a downloadable font or an image. You can copy and paste the result without installing anything. How it appears depends on the characters supported by the receiving app and device."),
+ ("What is the difference between fraktur and bold fraktur?",
+  "Gothic fraktur has a lighter, more ceremonial appearance suited to names, titles and short quotations. Bold gothic uses thicker strokes, making it a safer option for small display sizes, usernames and bios."),
+ ("Can I use gothic letters in a username?",
+  "You can try copying them into a username or display-name field, but acceptance depends on the platform. Some services restrict Unicode characters, and some devices may show boxes. Test the name in the actual field before using it."),
+ ("Why do numbers stay normal?",
+  "Mathematical fraktur provides decorative forms for letters, not matching forms for digits and punctuation. Numbers and most punctuation therefore keep their ordinary appearance in both styles."),
+ ("Is gothic text good for tattoo lettering?",
+  "It can help you preview the wording and overall mood, but it is not a final tattoo design. Ask your tattoo artist to redraw the lettering at the right size and spacing for skin."),
+ ("Why is blackletter hard to read?",
+  "Some letter shapes are unfamiliar, and lowercase s and f can look similar. Ornate capitals also take longer to recognise. Short, familiar phrases in title case are usually easier to read than long passages or all-capital text."),
+]
+
 
 def home_page():
     specimen_rows = "".join(
@@ -1085,6 +1156,10 @@ def tool_page(t):
         sections = [TINY_CONTENT]
         step_items, faqs, intro_paras = TINY_STEPS, TINY_FAQS, TINY_INTRO
         note = f"<p>{esc(TINY_NOTE)}</p>"
+    elif slug == "gothic-text-generator":
+        sections = [GOTHIC_CONTENT]
+        step_items, faqs, intro_paras = GOTHIC_STEPS, GOTHIC_FAQS, GOTHIC_INTRO
+        note = f"<p>{esc(GOTHIC_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
