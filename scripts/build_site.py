@@ -1609,6 +1609,85 @@ UPSIDE_FAQS = [
 ]
 
 
+GLITCH_INTRO = [
+ "Want corrupted-looking text for a gaming profile, clan tag, horror title, music post or joke about technology breaking? This Glitch Text Generator adds stacked Unicode marks to ordinary letters, creating the distorted appearance known as glitch or zalgo text. Choose Light glitch for a name people still need to recognise, Medium glitch for the classic corrupted look, or Heavy glitch for a more extreme effect.",
+ "All three styles update instantly as you type, with no convert button. Copy a result using its Copy button or click the result itself. The generator is free, requires no sign-up or installation, adds no watermark and runs entirely in your browser. Your text is never uploaded.",
+]
+
+GLITCH_CONTENT = f"""
+<div class="reveal"><h2>What is glitch text or zalgo text?</h2>
+<p>Glitch text, often called zalgo text, is ordinary writing covered with unusual marks that appear above, below and through the letters. The effect became popular through an internet meme and is now used to imitate corrupted files, failing screens and broken digital messages.</p>
+<p>The letters themselves remain ordinary. The generator attaches combining Unicode diacritical marks after each character. These marks stack around the original letter, creating the distorted appearance without replacing the underlying alphabet.</p>
+<p>The three intensities control how many marks are attached to each character:</p>
+<ul>
+<li><strong>Light glitch:</strong> 2 combining marks per character.</li>
+<li><strong>Medium glitch:</strong> 5 combining marks per character.</li>
+<li><strong>Heavy glitch:</strong> 10 combining marks per character.</li>
+</ul>
+<p>Unicode allows combining marks to stack without a strict limit, which is why a single letter can appear surrounded by a tower of accents and strokes. Spaces between words stay clean in all three styles. Digits and punctuation receive marks too, because the effect attaches to characters rather than only letters.</p>
+<p>Accented letters are handled as well. For example, café converts sensibly, keeping its accent underneath the additional marks.</p></div>
+
+<div class="reveal"><h2>Light vs medium vs heavy glitch</h2>
+<p>The right intensity depends on whether your priority is recognition or visual distortion. More marks create a stronger corrupted appearance, but they also make the original wording harder to read.</p>
+<p>Light glitch looks unstable while remaining readable at a glance. It is the best option for usernames and display names that people still need to recognise. If you want a small corrupted effect without losing the word, start here.</p>
+<p>Medium glitch creates the classic zalgo appearance. Marks extend above and below the writing line, making the text look more chaotic. Readability drops, and the distorted mood becomes more important than quick recognition. It works well for a horror or music title and a short dramatic message.</p>
+<p>Heavy glitch pushes the effect towards abstraction. Its dense marks can become difficult to read and may overlap neighbouring lines in some apps. Use it for a single word or title rather than instructions, names people must identify or important information.</p>
+<p>Here is the exact output for &ldquo;Hello world&rdquo; in all three styles:</p>
+<p class="example-line">Light glitch: {convert("Hello world", "glitchLight")}</p>
+<p class="example-line">Medium glitch: {convert("Hello world", "glitchMedium")}</p>
+<p class="example-line">Heavy glitch: {convert("Hello world", "glitchHeavy")}</p>
+<p>If the text needs to remain recognisable, choose Light. For a stronger horror-style appearance, compare Medium and Heavy before copying.</p></div>
+
+<div class="reveal"><h2>Where glitch text works best</h2>
+<p>Glitch lettering is most effective when it has a clear purpose. It can give a gaming profile or clan tag a corrupted-machine identity, make a character name look unusual, or add an unsettling title to a horror or electronic music post.</p>
+<p>In a chat, one corrupted word can work like a sound effect for a voice breaking up or a system malfunctioning. A short bio line can also use the effect to create a broken-machine mood. Heavy glitch is better suited to a single title or word than a full profile description.</p>
+<p>Restraint is part of the design. One glitched word inside a normal sentence attracts attention because the surrounding text is clean. A whole corrupted paragraph is much harder to read, and many readers will simply skip it.</p>
+<p>Think about the purpose before choosing the intensity. If someone needs to recognise your gaming name, use Light glitch. If the text is only there to create atmosphere, Medium or Heavy may suit it better.</p></div>
+
+<div class="reveal"><h2>Why glitch text looks different in each app</h2>
+<p>The copied Unicode characters are the same, but apps and devices do not necessarily render stacked marks in the same way. Each app uses its own fonts and text layout behaviour, which affects how far the marks can extend beyond the normal letter height.</p>
+<p>Some apps clip tall stacks to the line height. This cuts off the upper or lower parts of the effect. Other apps allow marks to overflow into the lines above or below, making neighbouring text overlap. A result that looks dramatic in one text field may look crowded or incomplete somewhere else.</p>
+<p>This is why checking the pasted result matters. Preview it in the actual app, especially at phone size. Look at the line spacing as well as the individual letters. If the marks are clipped or overlap nearby text, move down from Heavy to Medium or Light.</p></div>
+
+<div class="reveal"><h2>Character limits, accessibility and search</h2>
+<p>Glitch text can be much longer than the original input because every character carries additional combining marks. For &ldquo;Hello world&rdquo;, 11 characters typed become 31 copied characters in Light glitch, 61 in Medium and 111 in Heavy. This matters when a platform limits the length of a bio, username or post.</p>
+<p>Screen readers may announce every combining mark or give up entirely. Glitch text is also difficult for readers with visual sensitivities, making it the least accessible style on this site. Keep essential instructions and information in ordinary text.</p>
+<p>Search engines treat marked characters differently from standard A–Z letters. Important keywords and searchable names should stay plain, with a normal spelling kept nearby in your bio or profile.</p>
+<p>Usernames need particular care. Platforms may reject combining marks, strip them out or display them inconsistently across devices. Test the exact name on the platform before relying on it, and prefer Light glitch when recognition matters.</p>
+<p>For other text effects, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../tiny-text-generator/">Tiny Text Generator</a>, <a href="../gothic-text-generator/">Gothic Text Generator</a>, <a href="../italic-text-generator/">Italic Text Generator</a>, <a href="../strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="../superscript-generator/">Superscript Generator</a>, <a href="../subscript-generator/">Subscript Generator</a>, <a href="../cursive-text-generator/">Cursive Text Generator</a> and <a href="../upside-down-text-generator/">Upside Down Text Generator</a>.</p></div>
+"""
+
+GLITCH_STEPS = [
+ "Type or paste your text. Enter a word or short phrase in the input area; the maximum input length is 2,000 characters.",
+ "Compare the three intensities. Light glitch, Medium glitch and Heavy glitch update live as you type. Use the filter tabs to view one style at a time, or select All styles to see every result together.",
+ "Copy your preferred result. Press its Copy button or click the result itself to copy the corrupted text.",
+ "Paste and check the display. Try it in your gaming profile, chat, bio or caption. Check readability and line spacing at phone size. If the marks clip or overlap, choose a lower intensity.",
+]
+
+GLITCH_NOTE = ("You can use Remove styling to strip the marks and return to "
+               "plain text, or Clear to empty the input. The character count "
+               "shows remaining space for Instagram bios (150), TikTok bios "
+               "(80) and X posts (280). Recent copies stores the last 10 "
+               "copies in your browser only. Typed text stays available "
+               "during the current browser tab session as you move between "
+               "this site's tool pages; it is never uploaded.")
+
+GLITCH_FAQS = [
+ ("What is zalgo or glitch text?",
+  "Zalgo text is ordinary writing with stacked Unicode combining marks attached to its characters. The marks extend above, below and through letters to create a corrupted or distorted appearance. The original letters remain underneath the effect."),
+ ("Which glitch level should I use?",
+  "Choose Light glitch when people need to recognise the text, especially for usernames and display names. Medium gives the classic zalgo appearance, while Heavy creates a dense effect best kept to a single word or title."),
+ ("Why does glitch text look different in each app?",
+  "Apps handle stacked Unicode marks differently. Some clip the marks to the line height, while others allow them to overflow into neighbouring lines. Paste the result into your intended app and check it before using it."),
+ ("Can I use glitch text in a username?",
+  "You can try it, but platform support varies. Some services reject combining marks, remove them or display them inconsistently. Test the exact username on the platform and start with Light glitch for better recognition."),
+ ("Is glitch text accessible?",
+  "Not reliably. Screen readers may announce every mark or skip the text, and dense stacks can be difficult for readers with visual sensitivities. Keep essential information and searchable names in plain text."),
+ ("Is the generator free?",
+  "Yes. It is free to use, with no sign-up, watermark or installation required. Conversion runs entirely in your browser, and your text is never uploaded."),
+]
+
+
 def home_page():
     specimen_rows = "".join(
         f'<div><span class="idx">{i:02d}</span>{esc(convert("Small text, big style", s))}'
@@ -1769,6 +1848,10 @@ def tool_page(t):
         sections = [UPSIDE_CONTENT]
         step_items, faqs, intro_paras = UPSIDE_STEPS, UPSIDE_FAQS, UPSIDE_INTRO
         note = f"<p>{esc(UPSIDE_NOTE)}</p>"
+    elif slug == "glitch-text-generator":
+        sections = [GLITCH_CONTENT]
+        step_items, faqs, intro_paras = GLITCH_STEPS, GLITCH_FAQS, GLITCH_INTRO
+        note = f"<p>{esc(GLITCH_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
