@@ -275,15 +275,16 @@ border-bottom:1px solid var(--line)}
 .history ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .history li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:9px 14px;word-break:break-word}
 .rows-list{display:grid;gap:18px;margin-top:34px}
-.numrow{display:grid;grid-template-columns:56px 300px 1fr;gap:24px;align-items:start;
-background:#cdeaa9;border-radius:14px;padding:18px 28px 18px 20px;text-decoration:none;
+.numrow{display:grid;grid-template-columns:56px 320px 1fr;gap:24px;align-items:start;
+background:#cdeaa9;border:1px solid transparent;border-radius:14px;padding:18px 28px 18px 20px;text-decoration:none;
 color:var(--ink);transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .35s}
-.numrow:nth-child(even){background:#d9f1ba}
+/* Video rhythm: one parrot-green card, then one cream card, alternating. */
+.numrow:nth-child(even){background:var(--cream);border-color:var(--line)}
 .numrow:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,59,63,.18)}
 .numrow .no{align-self:start;padding-top:2px;font-family:Oswald,sans-serif;font-size:1.7rem;line-height:1;
 font-weight:600;letter-spacing:.04em;color:var(--teal);transition:transform .4s ease}
 .numrow:hover .no{transform:translateY(4px)}
-.numrow .photo{position:relative;border:0;border-radius:8px;height:128px;align-self:start;overflow:hidden;background:transparent;box-shadow:none;outline:0}
+.numrow .photo{position:relative;border:0;border-radius:8px;height:168px;align-self:start;overflow:hidden;background:transparent;box-shadow:none;outline:0}
 .numrow .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 transform:scale(1.12);transition:transform 1s cubic-bezier(.22,.8,.3,1)}
 .numrow.in .photo img{transform:scale(1)}
@@ -391,7 +392,7 @@ transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
  .cards{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(2,1fr)}
  .numrow{grid-template-columns:34px 1fr;padding:16px}.numrow .photo{grid-column:2}.numrow .body{grid-column:2}
- .numrow .photo{height:104px}
+ .numrow .photo{height:148px}
  .trust-cards{grid-template-columns:1fr}
  .style-row{flex-wrap:wrap}
  .style-row .meta{min-width:0;width:100%}
