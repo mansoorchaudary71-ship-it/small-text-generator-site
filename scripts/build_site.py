@@ -887,6 +887,83 @@ SMALL_FAQS = [
   "Not always. Screen readers may read small caps letter by letter or skip certain Unicode characters. For better accessibility, keep important information, account names and essential messages in ordinary text rather than converting everything into decorative characters."),
 ]
 
+TINY_INTRO = [
+ "Need tiny letters that look raised or lowered beside ordinary text? This Tiny Text Generator turns a short phrase into superscript, subscript or small caps so you can copy it into a chat, caption, bio, username or compact label. Superscript sits above the normal line, subscript sits below it, and small caps gives you a smaller but easier-to-read alternative.",
+ "All three styles update instantly as you type. Choose a style, copy the result with its Copy button or by clicking the result itself, and paste it where you need it. The tool is free, has no sign-up, watermark or installation, and processes your text entirely in your browser. Nothing you type is uploaded.",
+]
+
+TINY_CONTENT = """
+<div class="reveal"><h2>Tiny text vs small text: which style should you choose?</h2>
+<p>Tiny text creates a whisper-like effect. Its letters are smaller than ordinary text and sit above or below the normal writing line, so a phrase looks like a quiet aside rather than another full-sized sentence.</p>
+<p>Small caps look different. Their letters sit on the normal baseline at roughly two-thirds of the height of regular capitals. They do not have the same raised or lowered appearance, but they are generally easier to read, which makes small caps a useful comparison when superscript or subscript looks too miniature.</p>
+<ul>
+<li><strong>Superscript:</strong> raised letters for a light, floating appearance.</li>
+<li><strong>Subscript:</strong> lowered letters for text that sits beneath the normal line.</li>
+<li><strong>Small caps:</strong> smaller baseline letters for a more readable compact look.</li>
+</ul>
+<p>For a short whisper in a chat or caption, superscript or subscript may give you the effect you want. For a miniature profile line or label that people still need to read, small caps may be the better choice.</p></div>
+
+<div class="reveal"><h2>Superscript vs subscript: raised or lowered letters</h2>
+<p>Superscript characters sit above the writing line. The tool uses Unicode modifier letters and phonetic extensions to represent the letters. It covers every letter in this tool, although a few characters are the closest available look-alikes rather than exact miniature versions.</p>
+<p class="example-line">Example: ᵗⁱⁿʸ ᵇᵘᵗ ᵐⁱᵍʰᵗʸ</p>
+<p>Subscript characters sit below the writing line. These characters come from Unicode forms used in chemistry and mathematical notation. The available alphabet is incomplete, so some letters remain at normal size.</p>
+<p class="example-line">Example: ₜᵢₙy bᵤₜ ₘᵢgₕₜy</p>
+<p>Notice that the y in &ldquo;tiny&rdquo;, the b in &ldquo;but&rdquo;, and the g and y in &ldquo;mighty&rdquo; remain full size. Unicode does not provide true subscript forms for those letters, which is why some subscript words look uneven even when the rest of the phrase is lowered.</p>
+<p>Small caps provide a more consistent-looking alternative:</p>
+<p class="example-line">Example: ᴛɪɴʏ ʙᴜᴛ ᴍɪɢʜᴛʏ</p>
+<p>These characters come from phonetic alphabets. They sit on the baseline rather than above or below it, making them easier to follow in longer phrases.</p></div>
+
+<div class="reveal"><h2>Good uses for tiny letters</h2>
+<p>Tiny letters work best when they add a visual detail without carrying the main message. A short phrase can look like a whisper beside normal text, making superscript or subscript useful for informal chats and captions. You can also try a tiny phrase as a miniature tag in a social media bio or username, or as a compact label in a caption or profile line.</p>
+<p>Keep the phrase short. Tiny characters can be harder to read, and not every platform supports every Unicode character. Most apps allow you to copy and paste Unicode text, but the appearance can vary between devices, fonts and platforms. Always check how the result looks after pasting it.</p>
+<p>If you want a different visual treatment, the site also provides the <a href="../small-text-generator/">Small Text Generator</a>, <a href="../gothic-text-generator/">Gothic Text Generator</a>, <a href="../italic-text-generator/">Italic Text Generator</a>, <a href="../strikethrough-text-generator/">Strikethrough Text Generator</a>, <a href="../superscript-generator/">Superscript Generator</a>, <a href="../subscript-generator/">Subscript Generator</a>, <a href="../cursive-text-generator/">Cursive Text Generator</a>, <a href="../upside-down-text-generator/">Upside Down Text Generator</a> and <a href="../glitch-text-generator/">Glitch Text Generator</a>.</p></div>
+
+<div class="reveal"><h2>Why tiny words can look uneven</h2>
+<p>Unicode does not contain a complete set of raised and lowered versions of every ordinary letter. The difference is especially noticeable with subscript, which has no true forms for <strong>b, c, d, f, g, q, w, y and z</strong>. Those letters stay normal size, while supported letters become smaller and lower, so a word containing several unsupported letters may look mixed rather than uniformly tiny.</p>
+<ul>
+<li><strong>Digits:</strong> numbers convert in superscript and subscript, but stay full size in small caps.</li>
+<li><strong>Punctuation:</strong> most punctuation remains normal size in all three styles.</li>
+<li><strong>Capital letters:</strong> superscript keeps a raised capital form — for example, H becomes ᴴ. Subscript and small caps lower capitals to their available small forms.</li>
+<li><strong>Accented letters:</strong> accents are handled where supported; café converts sensibly while keeping its accent.</li>
+</ul></div>
+
+<div class="reveal"><h2>Readability, compatibility and accessibility</h2>
+<p>Tiny text is a visual effect, not a good replacement for ordinary writing. Use it for a brief aside, decorative tag or short label, rather than an important instruction, full paragraph or essential name. Keep enough contrast between the text and its background, and choose small caps when readability matters more than the raised or lowered effect.</p>
+<p>Some phones and apps may show empty boxes when their fonts do not contain the Unicode characters. If that happens, try another style: superscript, subscript and small caps use different Unicode character blocks, so one may display correctly when another does not. Check the pasted result instead of assuming it will look identical everywhere.</p>
+<p>Screen readers may skip or garble tiny characters, and search engines treat these Unicode characters as different from ordinary A–Z letters. Keep essential information, searchable names and important messages in plain text.</p></div>
+"""
+
+TINY_STEPS = [
+ "Type or paste a phrase. Enter the words you want to shrink in the input area, and keep the phrase short for easier reading.",
+ "Compare the three styles. Superscript, subscript and small caps update live as you type. Use the filter tabs to view one style at a time, or choose All styles to see every result together.",
+ "Copy your preferred result. Press the Copy button beside a result, or click the result itself to copy it.",
+ "Paste and check the appearance. Try the copied text in your chat, caption, bio or username field. If you see empty boxes or uneven letters, return to the tool and copy a different style.",
+]
+
+TINY_NOTE = ("The Remove styling button turns styled text back into plain text and Clear "
+             "removes the current input. A character count shows the remaining counts "
+             "for an Instagram bio (150), TikTok bio (80) and X post (280). The Recent "
+             "copies list keeps the last 10 copies in your browser, your typed text is "
+             "retained for the current browser tab session so it can follow you between "
+             "this site's tool pages, and the input limit is 2,000 characters. Nothing "
+             "is uploaded.")
+
+TINY_FAQS = [
+ ("What is the difference between tiny text and small text?",
+  "Tiny text usually refers to raised superscript or lowered subscript characters that sit above or below the normal writing line. Small caps are smaller characters that stay on the baseline. They look compact but are generally easier to read."),
+ ("Why are some subscript letters not tiny?",
+  "Unicode does not provide true subscript forms for every letter. The letters b, c, d, f, g, q, w, y and z have no true subscript forms in this tool, so they remain normal size. This can make some words look uneven."),
+ ("Can I make numbers tiny too?",
+  "Yes. Digits convert into superscript and subscript forms. They stay full size in small caps. Most punctuation also remains at its normal size across all three styles."),
+ ("Where can I paste tiny text?",
+  "You can try it in chats, social media captions, bios, usernames and short labels. Most apps support many Unicode characters, but display depends on the app, device and font. Check the result after pasting."),
+ ("Is tiny text bad for accessibility?",
+  "It can create problems for readability and screen readers. Some assistive technologies may skip or garble tiny characters. Keep important information, instructions and searchable names in ordinary text."),
+ ("Do I need to install a font or an app?",
+  "No. The generator works in your browser and uses Unicode characters rather than a special font or font-size setting. It is free, requires no sign-up and has nothing to install."),
+]
+
+
 def home_page():
     specimen_rows = "".join(
         f'<div><span class="idx">{i:02d}</span>{esc(convert("Small text, big style", s))}'
@@ -1004,6 +1081,10 @@ def tool_page(t):
         sections = [SMALL_CONTENT]
         step_items, faqs, intro_paras = SMALL_STEPS, SMALL_FAQS, SMALL_INTRO
         note = f"<p>{esc(SMALL_NOTE)}</p>"
+    elif slug == "tiny-text-generator":
+        sections = [TINY_CONTENT]
+        step_items, faqs, intro_paras = TINY_STEPS, TINY_FAQS, TINY_INTRO
+        note = f"<p>{esc(TINY_NOTE)}</p>"
     else:
         step_items, faqs, intro_paras, note = t["steps"], t["faqs"], t["intro"], ""
     steps = "".join(f"<li>{esc(s)}</li>" for s in step_items)
