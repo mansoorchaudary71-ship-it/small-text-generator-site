@@ -9,6 +9,7 @@ import html
 import json
 import os
 import pathlib
+import re
 import shutil
 import unicodedata
 import sys
@@ -177,18 +178,99 @@ h3{font-size:1.15rem}
 p{margin:0 0 1em;max-width:72ch}
 a{color:var(--teal2)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-header{background:var(--teal);position:sticky;top:0;z-index:50;
+header{background:var(--teal);position:sticky;top:0;z-index:110;
 box-shadow:0 2px 18px rgba(0,59,63,.25)}
-.nav{display:flex;align-items:center;gap:26px;padding:14px 22px;max-width:1180px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;
+.nav{display:flex;align-items:center;gap:22px;padding:14px 22px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;flex:none;
 font-family:Oswald,sans-serif;text-transform:uppercase;font-size:1.05rem;letter-spacing:.04em}
 .brand img{width:42px;height:42px}
-.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
-.nav nav a{color:#e8f3e4;text-decoration:none;font-size:.92rem;position:relative;padding:4px 0}
-.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
-background:var(--lime);transition:width .25s ease}
-.nav nav a:hover::after,.nav nav a[aria-current]::after{width:100%}
-.nav nav a[aria-current]{color:var(--lime)}
+.header-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
+.header-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+min-height:40px;padding:8px 17px;border:1.5px solid rgba(255,255,255,.34);border-radius:999px;
+background:rgba(255,255,255,.06);color:#eef7ea;text-decoration:none;font:inherit;
+font-size:.93rem;font-weight:650;line-height:1;cursor:pointer;white-space:nowrap;
+transition:background .22s,color .22s,border-color .22s,transform .22s}
+.header-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.62);
+color:#fff;transform:translateY(-1px)}
+.header-btn:active{transform:translateY(0) scale(.97)}
+.header-btn[aria-current="page"],.header-btn.is-active{background:var(--lime);
+border-color:var(--lime);color:#0d2b12}
+.header-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;
+stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tools-menu{position:relative}
+.tools-chevron{display:inline-block;font-size:.78rem;line-height:1;
+transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.tools-menu.open .tools-chevron{transform:rotate(180deg)}
+.tools-dropdown{position:absolute;top:calc(100% + 12px);right:0;z-index:80;width:318px;
+max-height:min(680px,calc(100dvh - 96px));overflow:auto;padding:8px;
+background:var(--cream);border:1px solid var(--line);border-radius:18px;
+box-shadow:0 24px 54px rgba(0,59,63,.28);transform-origin:top right}
+.tools-dropdown[hidden]{display:none}
+.tools-menu.open .tools-dropdown{animation:menuIn .28s cubic-bezier(.16,1,.3,1) both}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.97)}
+to{opacity:1;transform:none}}
+.tools-dropdown a{display:flex;align-items:center;gap:12px;padding:10px 12px;
+border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.25;
+transition:background .18s,transform .18s}
+.tools-dropdown a:hover,.tools-dropdown a:focus-visible{background:var(--mint);
+transform:translateX(3px)}
+.tools-dropdown a[aria-current="page"]{background:var(--lime);color:#0d2b12}
+.tools-dropdown .tool-no{flex:none;width:34px;height:34px;border-radius:50%;
+display:grid;place-items:center;background:var(--teal);color:var(--lime);
+font-family:Oswald,sans-serif;font-size:.82rem;font-weight:600}
+.tools-dropdown a[aria-current="page"] .tool-no{background:#0d2b12}
+.tools-dropdown .tool-name{display:block;font-weight:700}
+.tools-dropdown .tool-styles{display:block;margin-top:2px;color:var(--muted);
+font-size:.8rem;font-weight:500}
+.tools-dropdown a[aria-current="page"] .tool-styles{color:#29452c}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body.search-open{overflow:hidden}
+.search-overlay{position:fixed;inset:0;z-index:120;padding:28px 18px;
+background:rgba(0,35,38,.68);backdrop-filter:blur(5px)}
+.search-overlay[hidden]{display:none}
+.search-panel{width:min(700px,100%);max-height:calc(100dvh - 56px);overflow:auto;
+margin:7vh auto 0;background:var(--cream);border:1px solid var(--line);
+border-radius:24px;padding:26px;box-shadow:0 30px 80px rgba(0,35,38,.42);
+animation:searchIn .34s cubic-bezier(.16,1,.3,1) both}
+@keyframes searchIn{from{opacity:0;transform:translateY(18px) scale(.98)}
+to{opacity:1;transform:none}}
+.search-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.search-head h2{margin:0;font-size:2rem;color:var(--teal)}
+.search-head p{margin:5px 0 0;color:var(--muted)}
+.search-close{flex:none;width:42px;height:42px;border:1.5px solid var(--line);
+border-radius:50%;background:#fff;color:var(--teal);font:inherit;font-size:1.45rem;
+line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.search-close:hover{background:var(--mint);transform:rotate(90deg)}
+.search-form{display:flex;gap:10px;margin-top:22px}
+.search-input-wrap{position:relative;flex:1;min-width:0}
+.search-input-wrap svg{position:absolute;left:17px;top:50%;width:21px;height:21px;
+transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2.2;
+stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.search-input{width:100%;min-height:56px;border:2px solid var(--line);border-radius:999px;
+background:#fff;color:var(--ink);font:inherit;font-size:1.05rem;padding:13px 20px 13px 50px}
+.search-input:focus{outline:3px solid var(--lime);border-color:var(--teal2)}
+.search-submit{flex:none}
+.search-status{margin:17px 2px 10px;color:var(--muted);font-size:.92rem}
+.search-results{display:grid;gap:9px}
+.search-result{display:block;padding:15px 17px;background:#fff;border:1.5px solid var(--line);
+border-radius:16px;color:var(--ink);text-decoration:none;
+transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.search-result:hover,.search-result.active{border-color:var(--lime2);background:#f4fbe9;
+transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,59,63,.12)}
+.search-result-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.search-result-title{font-weight:800;color:var(--teal)}
+.search-result-category{flex:none;border-radius:999px;background:var(--mint);
+color:var(--teal);padding:3px 10px;font-size:.72rem;font-weight:800;
+letter-spacing:.07em;text-transform:uppercase}
+.search-result-snippet{display:block;margin-top:5px;color:var(--muted);
+font-size:.92rem;line-height:1.5}
+.search-result mark{background:var(--lime);color:#0d2b12;border-radius:3px;padding:0 2px}
+.search-empty{padding:22px;border:1.5px dashed #9db98a;border-radius:16px;
+background:#fff;color:var(--muted);text-align:center}
+.search-hint{margin:16px 2px 0;color:var(--muted);font-size:.84rem}
+.search-hint kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
+background:#fff;padding:1px 6px;font-family:inherit;font-size:.8rem}
 .btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:#0d2b12;
 border:2px solid var(--lime);border-radius:999px;padding:12px 26px;font-weight:600;
 text-decoration:none;cursor:pointer;font-size:1rem;transition:background .2s,transform .2s}
@@ -470,9 +552,27 @@ background:var(--lime);transform-origin:left;transition:transform .9s cubic-bezi
 .steps li:hover{transform:translateX(6px);box-shadow:0 12px 28px rgba(0,59,63,.12)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lime2);outline-offset:3px}
 @media(max-width:860px){
- header{position:static}
- .nav{flex-wrap:wrap;gap:14px}
- .nav nav{order:3;width:100%;margin-left:0}
+ header{position:relative;z-index:110}
+ .nav{flex-wrap:wrap;gap:10px;padding:12px 16px}
+ .brand{gap:8px;font-size:.96rem}
+ .brand img{width:37px;height:37px}
+ .header-actions{gap:7px}
+ .header-btn{min-height:38px;padding:7px 12px;font-size:.88rem}
+ .search-open .search-label{display:none}
+ .search-open{width:40px;padding:7px}
+ .tools-dropdown{width:min(318px,calc(100vw - 24px));
+ max-height:calc(100dvh - 96px)}
+ .tools-dropdown a{padding:9px 11px;gap:10px}
+ .tools-dropdown .tool-no{width:30px;height:30px}
+ .tools-dropdown .tool-styles{font-size:.76rem}
+ .search-overlay{padding:12px}
+ .search-panel{margin:0 auto;max-height:calc(100dvh - 24px);padding:20px 16px;
+ border-radius:20px}
+ .search-head h2{font-size:1.65rem}
+ .search-form{gap:8px}
+ .search-input{min-height:52px;font-size:1rem;padding-left:46px}
+ .search-submit{padding:10px 17px}
+ .search-result{padding:13px 14px}
  .hero{padding:48px 0 56px}
  .hero .grid,.split{grid-template-columns:1fr}
  .hero{padding:44px 0 56px}.hero .grid>*{min-width:0}.specimen{min-width:0}
@@ -719,6 +819,440 @@ if (consent) {
 }
 """
 
+
+HEADER_JS = r"""
+// Header navigation and site search. The search index is generated at
+// build time from every published page, then ranked here in the browser.
+const SEARCH_SYNONYMS = {
+  tiny: ["small", "superscript", "subscript"],
+  small: ["tiny", "caps"],
+  blackletter: ["gothic", "fraktur"],
+  fraktur: ["gothic", "blackletter"],
+  script: ["cursive"],
+  handwriting: ["cursive", "script"],
+  slant: ["italic"],
+  slanted: ["italic"],
+  cross: ["strikethrough"],
+  crossed: ["strikethrough"],
+  strike: ["strikethrough"],
+  raised: ["superscript"],
+  exponent: ["superscript"],
+  lowered: ["subscript"],
+  formula: ["subscript", "superscript"],
+  chemistry: ["subscript"],
+  flip: ["upside", "down"],
+  flipped: ["upside", "down"],
+  rotated: ["upside", "down"],
+  zalgo: ["glitch"],
+  corrupt: ["glitch"],
+  corrupted: ["glitch"],
+  bio: ["username", "caption"],
+  username: ["bio", "name"]
+};
+const SEARCH_STOPWORDS = new Set([
+  "a", "an", "and", "are", "can", "do", "for", "how", "i", "in", "is",
+  "me", "my", "of", "on", "or", "the", "to", "what", "with"
+]);
+
+function normalizeSearchText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function searchTokens(query) {
+  return [...new Set(normalizeSearchText(query).split(" ")
+    .filter(token => token && !SEARCH_STOPWORDS.has(token)))];
+}
+
+function editDistance(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  const row = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let previous = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const old = row[j];
+      row[j] = Math.min(
+        row[j] + 1,
+        row[j - 1] + 1,
+        previous + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+      previous = old;
+    }
+  }
+  return row[b.length];
+}
+
+function wordList(value) {
+  return normalizeSearchText(value).split(" ").filter(Boolean);
+}
+
+function tokenFieldScore(token, value, exactScore) {
+  const words = wordList(value);
+  if (words.includes(token)) return exactScore;
+  if (words.some(word => word.startsWith(token))) return exactScore * 0.72;
+  if (normalizeSearchText(value).includes(token)) return exactScore * 0.45;
+  return 0;
+}
+
+function scoreSearchEntry(entry, query) {
+  const phrase = normalizeSearchText(query);
+  const tokens = searchTokens(query);
+  if (!phrase || !tokens.length) return 0;
+  const title = normalizeSearchText(entry.title);
+  const keywords = normalizeSearchText((entry.keywords || []).join(" "));
+  const category = normalizeSearchText(entry.category);
+  const description = normalizeSearchText(entry.description);
+  const headings = normalizeSearchText((entry.headings || []).join(" "));
+  const body = normalizeSearchText(entry.body);
+  let score = 0;
+  if (title === phrase) score += 140;
+  else if (title.includes(phrase)) score += 90;
+  if (keywords.includes(phrase)) score += 58;
+  if (description.includes(phrase)) score += 36;
+  if (headings.includes(phrase)) score += 32;
+  if (body.includes(phrase)) score += 20;
+
+  tokens.forEach(token => {
+    score += tokenFieldScore(token, title, 34);
+    score += tokenFieldScore(token, keywords, 20);
+    score += tokenFieldScore(token, category, 12);
+    score += tokenFieldScore(token, description, 11);
+    score += tokenFieldScore(token, headings, 10);
+    const occurrences = body.split(token).length - 1;
+    score += Math.min(occurrences, 6) * 2;
+
+    (SEARCH_SYNONYMS[token] || []).forEach(synonym => {
+      score += tokenFieldScore(synonym, title, 15);
+      score += tokenFieldScore(synonym, keywords, 9);
+      score += tokenFieldScore(synonym, description, 5);
+    });
+
+    if (token.length >= 4) {
+      const candidates = [...wordList(title), ...wordList(keywords)];
+      const fuzzy = candidates.some(word =>
+        editDistance(token, word) <= (token.length > 6 ? 2 : 1));
+      if (fuzzy) score += 24;
+    }
+  });
+  if (entry.category === "Tool") score += 4;
+  return score;
+}
+
+function searchEntries(entries, query, limit = 8) {
+  const clean = String(query || "").trim();
+  if (!clean) {
+    return entries.filter(entry => entry.category === "Tool").slice(0, 10)
+      .map(entry => ({...entry, score: 0}));
+  }
+  const ranked = entries
+    .map(entry => ({...entry, score: scoreSearchEntry(entry, clean)}))
+    .filter(entry => entry.score > 0)
+    .sort((a, b) => b.score - a.score ||
+      String(a.title).localeCompare(String(b.title)));
+  if (!ranked.length || ranked[0].score < 20) return [];
+  const cutoff = Math.max(20, ranked[0].score * 0.2);
+  return ranked.filter(entry => entry.score >= cutoff).slice(0, limit);
+}
+
+function makeSearchSnippet(entry, query) {
+  const tokens = searchTokens(query);
+  const description = String(entry.description || "");
+  const body = String(entry.body || "");
+  const normalizedDescription = normalizeSearchText(description);
+  if (!tokens.length || tokens.some(token => normalizedDescription.includes(token))) {
+    return description;
+  }
+  const normalizedBody = normalizeSearchText(body);
+  let index = -1;
+  tokens.forEach(token => {
+    const found = normalizedBody.indexOf(token);
+    if (found >= 0 && (index < 0 || found < index)) index = found;
+  });
+  if (index < 0) return description;
+  const start = Math.max(0, index - 72);
+  const end = Math.min(body.length, index + 150);
+  return (start ? "…" : "") + body.slice(start, end).trim() +
+    (end < body.length ? "…" : "");
+}
+
+if (typeof module !== "undefined") {
+  module.exports = {
+    normalizeSearchText, searchTokens, scoreSearchEntry,
+    searchEntries, makeSearchSnippet
+  };
+}
+
+if (typeof document !== "undefined") {
+  const header = document.querySelector("[data-site-header]");
+  const toolsMenu = document.querySelector("[data-tools-menu]");
+  const toolsButton = document.querySelector("[data-tools-button]");
+  const toolsDropdown = document.querySelector("[data-tools-dropdown]");
+  const searchOpen = document.querySelector("[data-search-open]");
+  const searchOverlay = document.querySelector("[data-search-overlay]");
+  const searchPanel = document.querySelector("[data-search-panel]");
+  const searchForm = document.querySelector("[data-search-form]");
+  const searchInput = document.querySelector("[data-search-input]");
+  const searchResults = document.querySelector("[data-search-results]");
+  const searchStatus = document.querySelector("[data-search-status]");
+  const searchClose = document.querySelector("[data-search-close]");
+  const root = header ? (header.getAttribute("data-root") || "./") : "./";
+  const indexUrl = header ? header.getAttribute("data-search-index") : "";
+  let indexPromise = null;
+  let activeIndex = -1;
+  let currentResults = [];
+  let lastFocused = null;
+  let searchTimer = null;
+
+  function setToolsOpen(open) {
+    if (!toolsMenu || !toolsButton || !toolsDropdown) return;
+    toolsMenu.classList.toggle("open", open);
+    toolsButton.setAttribute("aria-expanded", open ? "true" : "false");
+    toolsDropdown.hidden = !open;
+  }
+
+  if (toolsButton && toolsDropdown) {
+    toolsButton.addEventListener("click", event => {
+      event.stopPropagation();
+      setToolsOpen(toolsDropdown.hidden);
+    });
+    toolsDropdown.addEventListener("click", event => {
+      if (event.target.closest("a")) setToolsOpen(false);
+    });
+    document.addEventListener("click", event => {
+      if (!toolsMenu.contains(event.target)) setToolsOpen(false);
+    });
+    toolsMenu.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        setToolsOpen(false);
+        toolsButton.focus();
+      }
+      if (event.key === "ArrowDown" && event.target === toolsButton) {
+        event.preventDefault();
+        setToolsOpen(true);
+        const first = toolsDropdown.querySelector("a");
+        if (first) first.focus();
+      }
+    });
+  }
+
+  function fallbackEntries() {
+    if (!toolsDropdown) return [];
+    return [...toolsDropdown.querySelectorAll("a")].map(link => {
+      const name = link.querySelector(".tool-name");
+      const title = name ? name.textContent.trim() : link.textContent.trim();
+      let url = link.getAttribute("href") || "";
+      if (url.startsWith(root)) url = url.slice(root.length);
+      return {
+        title, url, category: "Tool",
+        description: "Open this free copy-and-paste text tool.",
+        keywords: [title], headings: [], body: title
+      };
+    });
+  }
+
+  function loadSearchIndex() {
+    if (indexPromise) return indexPromise;
+    if (!indexUrl || typeof fetch !== "function") {
+      indexPromise = Promise.resolve(fallbackEntries());
+      return indexPromise;
+    }
+    indexPromise = fetch(indexUrl, {credentials: "same-origin"})
+      .then(response => {
+        if (!response.ok) throw new Error("Search index unavailable");
+        return response.json();
+      })
+      .then(data => Array.isArray(data.entries) ? data.entries : fallbackEntries())
+      .catch(() => fallbackEntries());
+    return indexPromise;
+  }
+
+  function appendHighlighted(parent, text, query) {
+    const tokens = searchTokens(query).filter(token => token.length >= 2)
+      .sort((a, b) => b.length - a.length);
+    if (!tokens.length) {
+      parent.textContent = text;
+      return;
+    }
+    const pattern = new RegExp("(" + tokens.map(token =>
+      token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "ig");
+    let last = 0;
+    String(text).replace(pattern, (match, _group, offset) => {
+      if (offset > last) parent.append(document.createTextNode(text.slice(last, offset)));
+      const mark = document.createElement("mark");
+      mark.textContent = match;
+      parent.append(mark);
+      last = offset + match.length;
+      return match;
+    });
+    if (last < text.length) parent.append(document.createTextNode(text.slice(last)));
+  }
+
+  function setActive(index) {
+    const links = [...searchResults.querySelectorAll(".search-result")];
+    if (!links.length) {
+      activeIndex = -1;
+      searchInput.removeAttribute("aria-activedescendant");
+      return;
+    }
+    activeIndex = (index + links.length) % links.length;
+    links.forEach((link, i) => {
+      link.classList.toggle("active", i === activeIndex);
+      link.setAttribute("aria-selected", i === activeIndex ? "true" : "false");
+    });
+    searchInput.setAttribute("aria-activedescendant", links[activeIndex].id);
+    links[activeIndex].scrollIntoView({block: "nearest"});
+  }
+
+  function renderSearch(entries, query) {
+    currentResults = searchEntries(entries, query, query.trim() ? 8 : 10);
+    searchResults.innerHTML = "";
+    activeIndex = -1;
+    if (!query.trim()) {
+      searchStatus.textContent = "Browse all 10 tools, or type to search every page.";
+    } else if (currentResults.length) {
+      searchStatus.textContent = currentResults.length +
+        (currentResults.length === 1 ? " result" : " results") +
+        " for “" + query.trim() + "”";
+    } else {
+      searchStatus.textContent = "No results for “" + query.trim() + "”.";
+    }
+    if (!currentResults.length) {
+      const empty = document.createElement("div");
+      empty.className = "search-empty";
+      empty.textContent = "Try “gothic”, “tiny”, “cursive”, “H2O” or “zalgo”.";
+      searchResults.append(empty);
+      return;
+    }
+    currentResults.forEach((entry, i) => {
+      const link = document.createElement("a");
+      link.className = "search-result";
+      link.id = "site-search-result-" + i;
+      link.href = root + (entry.url || "");
+      link.setAttribute("role", "option");
+      link.setAttribute("aria-selected", "false");
+      const top = document.createElement("span");
+      top.className = "search-result-top";
+      const title = document.createElement("span");
+      title.className = "search-result-title";
+      appendHighlighted(title, entry.title, query);
+      const category = document.createElement("span");
+      category.className = "search-result-category";
+      category.textContent = entry.category || "Page";
+      top.append(title, category);
+      const snippet = document.createElement("span");
+      snippet.className = "search-result-snippet";
+      appendHighlighted(snippet, makeSearchSnippet(entry, query), query);
+      link.append(top, snippet);
+      link.addEventListener("mouseenter", () => setActive(i));
+      searchResults.append(link);
+    });
+    if (query.trim()) setActive(0);
+  }
+
+  function runSearch() {
+    const query = searchInput.value;
+    searchStatus.textContent = "Searching…";
+    loadSearchIndex().then(entries => {
+      if (searchOverlay.hidden) return;
+      renderSearch(entries, query);
+    });
+  }
+
+  function openSearch(initialQuery) {
+    if (!searchOverlay || !searchInput) return;
+    setToolsOpen(false);
+    lastFocused = document.activeElement;
+    searchOverlay.hidden = false;
+    document.body.classList.add("search-open");
+    if (searchOpen) searchOpen.setAttribute("aria-expanded", "true");
+    if (typeof initialQuery === "string") searchInput.value = initialQuery;
+    runSearch();
+    window.setTimeout(() => {
+      searchInput.focus();
+      searchInput.select();
+    }, 30);
+  }
+
+  function closeSearch() {
+    if (!searchOverlay || searchOverlay.hidden) return;
+    searchOverlay.hidden = true;
+    document.body.classList.remove("search-open");
+    if (searchOpen) searchOpen.setAttribute("aria-expanded", "false");
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+
+  if (searchOpen) searchOpen.addEventListener("click", () => openSearch());
+  if (searchClose) searchClose.addEventListener("click", closeSearch);
+  if (searchOverlay) {
+    searchOverlay.addEventListener("click", event => {
+      if (event.target === searchOverlay) closeSearch();
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(runSearch, 70);
+    });
+    searchInput.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setActive(activeIndex + 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setActive(activeIndex - 1);
+      }
+    });
+  }
+  if (searchForm) {
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const links = searchResults.querySelectorAll(".search-result");
+      const target = links[activeIndex >= 0 ? activeIndex : 0];
+      if (target) window.location.href = target.href;
+      else runSearch();
+    });
+  }
+  document.addEventListener("keydown", event => {
+    const target = event.target;
+    const typing = target && (target.matches("input, textarea, select") ||
+      target.isContentEditable);
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      openSearch();
+    } else if (event.key === "/" && !typing) {
+      event.preventDefault();
+      openSearch();
+    } else if (event.key === "Escape" && searchOverlay && !searchOverlay.hidden) {
+      closeSearch();
+    } else if (event.key === "Tab" && searchOverlay && !searchOverlay.hidden &&
+               searchPanel) {
+      const focusable = [...searchPanel.querySelectorAll(
+        "button, input, a[href]")].filter(el => !el.disabled && el.offsetParent);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  const initialQuery = new URLSearchParams(window.location.search).get("q");
+  if (initialQuery) openSearch(initialQuery);
+}
+"""
+
 SVG_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.3.3L12 11l7.7-5.7H4.3zM20 7.2l-8 5.9-8-5.9V19h16V7.2z"/></svg>'
 SVG_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>'
 SVG_CALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2z"/></svg>'
@@ -729,21 +1263,72 @@ def contact_btns():
             f'<a class="cb-wa" href="{WA}" aria-label="WhatsApp us" target="_blank" rel="noopener">{SVG_WA}</a>'
             f'<a class="cb-call" href="{TEL}" aria-label="Call us">{SVG_CALL}</a></div>')
 
-NAV = [("Home", ""), ("Small Text", "small-text-generator/"),
-       ("Tiny Text", "tiny-text-generator/"), ("Gothic", "gothic-text-generator/"),
-       ("Cursive", "cursive-text-generator/"), ("About", "about/"),
-       ("Contact", "contact/")]
+SVG_SEARCH = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
+              '<circle cx="11" cy="11" r="7"></circle>'
+              '<path d="m20 20-3.8-3.8"></path></svg>')
 
 def header(prefix, current=""):
-    links = "".join(
-        f'<a href="{prefix}{href or "./"}"'
-        + (' aria-current="page"' if href == current else "")
-        + f'>{label}</a>' for label, href in NAV)
-    return f"""<header><div class="nav">
+    root = prefix or "./"
+    tool_links = []
+    for i, tool in enumerate(TOOLS, 1):
+        href = f"{prefix}{tool['slug']}/"
+        current_attr = (' aria-current="page"'
+                        if current == tool["slug"] + "/" else "")
+        styles = ", ".join(STYLES[s][0] for s in TOOL_STYLES[tool["slug"]])
+        tool_links.append(
+            f'<a href="{href}" role="menuitem"{current_attr}>'
+            f'<span class="tool-no">{i:02d}</span>'
+            f'<span><span class="tool-name">{esc(tool["name"])}</span>'
+            f'<span class="tool-styles">{esc(styles)}</span></span></a>')
+    home_current = ' aria-current="page"' if not current else ""
+    tools_active = " is-active" if any(
+        current == tool["slug"] + "/" for tool in TOOLS) else ""
+    return f"""<header data-site-header data-root="{root}"
+data-search-index="{prefix}assets/search-index.json?v=20261227j">
+<div class="nav">
 <a class="brand" href="{prefix}./"><img src="{prefix}assets/logo.svg" alt="{SITE} logo" width="42" height="42">Small Text</a>
-<nav aria-label="Main">{links}</nav>
-<a class="btn small" href="{prefix}contact/">Contact <span class="arr">&rarr;</span></a>
-</div></header>"""
+<nav class="header-actions" aria-label="Main">
+<a class="header-btn" href="{prefix}./"{home_current}>Home</a>
+<div class="tools-menu" data-tools-menu>
+<button class="header-btn{tools_active}" type="button" data-tools-button
+aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">
+Tools <span class="tools-chevron" aria-hidden="true">&#9662;</span></button>
+<div class="tools-dropdown" id="tools-dropdown" data-tools-dropdown
+role="menu" aria-label="All tools" hidden>{''.join(tool_links)}</div>
+</div>
+<button class="header-btn search-open" type="button" data-search-open
+aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search"
+aria-label="Search this site" title="Search (Ctrl+K)">{SVG_SEARCH}
+<span class="search-label">Search</span></button>
+</nav>
+</div>
+</header>
+<div class="search-overlay" data-search-overlay hidden>
+<div class="search-panel" id="site-search" data-search-panel role="dialog"
+aria-modal="true" aria-labelledby="site-search-title">
+<div class="search-head"><div>
+<h2 id="site-search-title">Search</h2>
+<p>Find a tool, style or guide across this site.</p>
+</div>
+<button class="search-close" type="button" data-search-close
+aria-label="Close search">&times;</button></div>
+<form class="search-form" data-search-form role="search">
+<label class="sr-only" for="site-search-input">Search this site</label>
+<div class="search-input-wrap">{SVG_SEARCH}
+<input class="search-input" id="site-search-input" data-search-input
+type="search" name="q" placeholder="Try gothic, tiny, cursive or H2O"
+autocomplete="off" spellcheck="false" aria-controls="site-search-results"
+aria-autocomplete="list"></div>
+<button class="btn search-submit" type="submit">Search</button>
+</form>
+<p class="search-status" data-search-status aria-live="polite">
+Browse all 10 tools, or type to search every page.</p>
+<div class="search-results" id="site-search-results" data-search-results
+role="listbox" aria-label="Search results"></div>
+<p class="search-hint">Use <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to choose,
+<kbd>Enter</kbd> to open and <kbd>Esc</kbd> to close.</p>
+</div>
+</div>"""
 
 def footer(prefix):
     tool_links = "".join(
@@ -773,7 +1358,8 @@ box-shadow:var(--shadow);z-index:98">
 store one small preference when you dismiss this notice, and fonts load from Google.</p>
 <button class="btn small" type="button">Got it</button></div>
 <script src="{prefix}assets/text.js" defer></script>
-<script src="{prefix}assets/tool.js?v=20261227g" defer></script>"""
+<script src="{prefix}assets/tool.js?v=20261227g" defer></script>
+<script src="{prefix}assets/header.js?v=20261227j" defer></script>"""
 
 def shell(prefix, title, desc, body, schema, current=""):
     canon = f"{BASE}/{current}" if BASE else ("./" if not current else f"../{current}")
@@ -796,7 +1382,7 @@ def shell(prefix, title, desc, body, schema, current=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227i">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227j">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -1997,6 +2583,64 @@ OG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
 </svg>
 """
 
+
+SEARCH_KEYWORDS = {
+    "": ["home", "all tools", "small text", "tiny text", "copy paste"],
+    "small-text-generator": ["small caps", "miniature", "bio", "username"],
+    "tiny-text-generator": ["tiny", "whisper", "superscript", "subscript"],
+    "gothic-text-generator": ["blackletter", "fraktur", "tattoo", "medieval"],
+    "italic-text-generator": ["slanted", "slant", "emphasis", "title"],
+    "strikethrough-text-generator": ["cross out", "crossed out", "strike", "slash"],
+    "superscript-generator": ["raised", "exponent", "power", "footnote", "ordinal"],
+    "subscript-generator": ["lowered", "chemical formula", "H2O", "CO2", "chemistry"],
+    "cursive-text-generator": ["script", "handwriting", "invitation", "signature"],
+    "upside-down-text-generator": ["flip", "flipped", "rotated", "spoiler"],
+    "glitch-text-generator": ["zalgo", "corrupted", "corrupt", "horror", "gaming"],
+}
+
+def plain_text(fragment):
+    fragment = re.sub(r"<script.*?</script>|<style.*?</style>", " ",
+                      fragment, flags=re.S | re.I)
+    fragment = re.sub(r"<[^>]+>", " ", fragment)
+    return re.sub(r"\s+", " ", html.unescape(fragment)).strip()
+
+def search_index():
+    """Build the search backend index from the generated pages themselves."""
+    specs = [("", "Home", "Page",
+              "Free small text generator with 10 copy-and-paste tools: "
+              "small caps, tiny text, gothic, italic, strikethrough, "
+              "superscript, subscript, cursive, upside down and glitch text.",
+              SEARCH_KEYWORDS[""])]
+    for tool in TOOLS:
+        keywords = list(SEARCH_KEYWORDS.get(tool["slug"], []))
+        keywords.extend(STYLES[s][0] for s in TOOL_STYLES[tool["slug"]])
+        keywords.extend([tool["example"], "copy paste", "unicode", "free"])
+        specs.append((tool["slug"] + "/", tool["name"], "Tool",
+                      tool["desc"], keywords))
+    for slug, (title, desc, _sections) in COMPANY.items():
+        specs.append((slug + "/", title, "Page", desc,
+                      [title, "small text generator"]))
+    entries = []
+    for url, title, category, desc, keywords in specs:
+        path = "index.html" if not url else url + "index.html"
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            source = f.read()
+        main_match = re.search(r"<main.*?</main>", source, flags=re.S | re.I)
+        main = main_match.group(0) if main_match else source
+        headings = [plain_text(h) for h in re.findall(
+            r"<h[123][^>]*>(.*?)</h[123]>", main, flags=re.S | re.I)]
+        entries.append({
+            "title": title,
+            "url": url,
+            "category": category,
+            "description": desc,
+            "keywords": keywords,
+            "headings": [h for h in headings if h],
+            "body": plain_text(main)[:16000],
+        })
+    return json.dumps({"version": DATE, "entries": entries},
+                      ensure_ascii=False, separators=(",", ":")) + "\n"
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -2007,6 +2651,7 @@ def build():
     write("assets/style.css", CSS)
     write("assets/text.js", js_engine())
     write("assets/tool.js", TOOL_JS)
+    write("assets/header.js", HEADER_JS)
     write("assets/logo.svg", LOGO)
     write("assets/favicon.svg", LOGO)
     write("assets/og-image.svg", OG)
@@ -2031,6 +2676,7 @@ def build():
     for u in urls:
         sitemap.append(f"<url><loc>{BASE}{u}</loc><lastmod>{DATE}</lastmod></url>")
     sitemap.append("</urlset>")
+    write("assets/search-index.json", search_index())
     write("sitemap.xml", "\n".join(sitemap) + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     write("manifest.webmanifest", json.dumps({

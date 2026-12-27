@@ -5,16 +5,25 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class Text(HTMLParser):
+    VOID = {"area","base","br","col","embed","hr","img","input","link",
+            "meta","param","source","track","wbr"}
     def __init__(self):
-        super().__init__(); self.parts=[]; self.skip=False; self.links=[]
+        super().__init__(); self.parts=[]; self.skip_stack=[]; self.links=[]
     def handle_starttag(self, tag, attrs):
-        if tag in ("script","style","header","footer"): self.skip=True
+        attr_names = {k for k, _v in attrs}
+        if self.skip_stack:
+            if tag not in self.VOID: self.skip_stack.append(tag)
+        elif tag in ("script","style","header","footer") or \
+                "data-search-overlay" in attr_names:
+            if tag not in self.VOID: self.skip_stack.append(tag)
         for k,v in attrs:
             if k in ("href","src") and v: self.links.append(v)
     def handle_endtag(self, tag):
-        if tag in ("script","style","header","footer"): self.skip=False
+        if tag in self.skip_stack:
+            while self.skip_stack:
+                if self.skip_stack.pop() == tag: break
     def handle_data(self, d):
-        if not self.skip and d.strip(): self.parts.append(d.strip())
+        if not self.skip_stack and d.strip(): self.parts.append(d.strip())
 
 pages=[]
 for dirpath,_,files in os.walk(ROOT):

@@ -17,15 +17,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="../assets/style.css?v=20261227i">
+<link rel="stylesheet" href="../assets/style.css?v=20261227j">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Contact", "description": "Email, WhatsApp and phone contact for Small Text Generator.", "publisher": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}}</script>
 </head>
 <body>
-<header><div class="nav">
+<header data-site-header data-root="../"
+data-search-index="../assets/search-index.json?v=20261227j">
+<div class="nav">
 <a class="brand" href=".././"><img src="../assets/logo.svg" alt="Small Text Generator logo" width="42" height="42">Small Text</a>
-<nav aria-label="Main"><a href=".././">Home</a><a href="../small-text-generator/">Small Text</a><a href="../tiny-text-generator/">Tiny Text</a><a href="../gothic-text-generator/">Gothic</a><a href="../cursive-text-generator/">Cursive</a><a href="../about/">About</a><a href="../contact/" aria-current="page">Contact</a></nav>
-<a class="btn small" href="../contact/">Contact <span class="arr">&rarr;</span></a>
-</div></header>
+<nav class="header-actions" aria-label="Main">
+<a class="header-btn" href=".././">Home</a>
+<div class="tools-menu" data-tools-menu>
+<button class="header-btn" type="button" data-tools-button
+aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">
+Tools <span class="tools-chevron" aria-hidden="true">&#9662;</span></button>
+<div class="tools-dropdown" id="tools-dropdown" data-tools-dropdown
+role="menu" aria-label="All tools" hidden><a href="../small-text-generator/" role="menuitem"><span class="tool-no">01</span><span><span class="tool-name">Small Text Generator</span><span class="tool-styles">Small caps, Superscript, Subscript, Bold, Circled, Underline</span></span></a><a href="../tiny-text-generator/" role="menuitem"><span class="tool-no">02</span><span><span class="tool-name">Tiny Text Generator</span><span class="tool-styles">Superscript, Subscript, Small caps</span></span></a><a href="../gothic-text-generator/" role="menuitem"><span class="tool-no">03</span><span><span class="tool-name">Gothic Text Generator</span><span class="tool-styles">Gothic fraktur, Bold gothic</span></span></a><a href="../italic-text-generator/" role="menuitem"><span class="tool-no">04</span><span><span class="tool-name">Italic Text Generator</span><span class="tool-styles">Italic, Bold italic, Sans italic</span></span></a><a href="../strikethrough-text-generator/" role="menuitem"><span class="tool-no">05</span><span><span class="tool-name">Strikethrough Text Generator</span><span class="tool-styles">Strikethrough, Double strike, Slash strike</span></span></a><a href="../superscript-generator/" role="menuitem"><span class="tool-no">06</span><span><span class="tool-name">Superscript Generator</span><span class="tool-styles">Superscript, Small caps</span></span></a><a href="../subscript-generator/" role="menuitem"><span class="tool-no">07</span><span><span class="tool-name">Subscript Generator</span><span class="tool-styles">Subscript, Superscript</span></span></a><a href="../cursive-text-generator/" role="menuitem"><span class="tool-no">08</span><span><span class="tool-name">Cursive Text Generator</span><span class="tool-styles">Cursive script, Bold cursive</span></span></a><a href="../upside-down-text-generator/" role="menuitem"><span class="tool-no">09</span><span><span class="tool-name">Upside Down Text Generator</span><span class="tool-styles">Upside down</span></span></a><a href="../glitch-text-generator/" role="menuitem"><span class="tool-no">10</span><span><span class="tool-name">Glitch Text Generator</span><span class="tool-styles">Light glitch, Medium glitch, Heavy glitch</span></span></a></div>
+</div>
+<button class="header-btn search-open" type="button" data-search-open
+aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search"
+aria-label="Search this site" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+<span class="search-label">Search</span></button>
+</nav>
+</div>
+</header>
+<div class="search-overlay" data-search-overlay hidden>
+<div class="search-panel" id="site-search" data-search-panel role="dialog"
+aria-modal="true" aria-labelledby="site-search-title">
+<div class="search-head"><div>
+<h2 id="site-search-title">Search</h2>
+<p>Find a tool, style or guide across this site.</p>
+</div>
+<button class="search-close" type="button" data-search-close
+aria-label="Close search">&times;</button></div>
+<form class="search-form" data-search-form role="search">
+<label class="sr-only" for="site-search-input">Search this site</label>
+<div class="search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+<input class="search-input" id="site-search-input" data-search-input
+type="search" name="q" placeholder="Try gothic, tiny, cursive or H2O"
+autocomplete="off" spellcheck="false" aria-controls="site-search-results"
+aria-autocomplete="list"></div>
+<button class="btn search-submit" type="submit">Search</button>
+</form>
+<p class="search-status" data-search-status aria-live="polite">
+Browse all 10 tools, or type to search every page.</p>
+<div class="search-results" id="site-search-results" data-search-results
+role="listbox" aria-label="Search results"></div>
+<p class="search-hint">Use <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to choose,
+<kbd>Enter</kbd> to open and <kbd>Esc</kbd> to close.</p>
+</div>
+</div>
 
 <main><div class="wrap">
 <p class="crumbs"><a href="../">Home</a> &rsaquo; Contact</p>
@@ -56,5 +97,6 @@ store one small preference when you dismiss this notice, and fonts load from Goo
 <button class="btn small" type="button">Got it</button></div>
 <script src="../assets/text.js" defer></script>
 <script src="../assets/tool.js?v=20261227g" defer></script>
+<script src="../assets/header.js?v=20261227j" defer></script>
 </body>
 </html>
