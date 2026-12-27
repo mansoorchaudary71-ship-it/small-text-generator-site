@@ -34,7 +34,7 @@ for p in pages:
     for link in t.links:
         if link.startswith(("http","mailto:","tel:","#","data:")): continue
         refs+=1
-        target=os.path.normpath(os.path.join(os.path.dirname(p), link.split("#")[0]))
+        target=os.path.normpath(os.path.join(os.path.dirname(p), link.split("#")[0].split("?")[0]))
         if link.endswith("/") or link in ("./","../"):
             target=os.path.join(target,"index.html")
         if not os.path.exists(target):
