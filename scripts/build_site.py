@@ -165,6 +165,7 @@ CSS = """
 --shadow:0 18px 44px rgba(0,59,63,.16)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Oswald,"Arial Narrow",Inter,sans-serif;text-transform:uppercase;
@@ -197,6 +198,7 @@ text-decoration:none;cursor:pointer;font-size:1rem;transition:background .2s,tra
 .btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
 .btn.small{padding:8px 20px;font-size:.92rem}
 .hero{background:var(--teal);color:#fff;padding:74px 0 84px}
+.hero .grid>*{min-width:0}
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
 .hero h1{color:#fff}
 .hero h1 .lime{color:var(--lime)}
@@ -222,10 +224,19 @@ textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:1
 padding:15px 17px;font:inherit;font-size:1.12rem;background:var(--cream);resize:vertical}
 textarea:focus{outline:3px solid var(--lime);border-color:var(--teal2)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
-.tab{border:2px solid var(--line);background:var(--cream);border-radius:999px;
-padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;transition:all .2s}
-.tab:hover{border-color:var(--lime2)}
-.tab[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab{border:1.5px solid #9db98a;background:#fff;color:var(--teal);border-radius:999px;
+padding:7px 17px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
+transition:background .25s,color .25s,transform .25s,box-shadow .25s,border-color .25s}
+.tab:hover{background:var(--mint);border-color:var(--lime2);transform:translateY(-2px);
+box-shadow:0 8px 18px rgba(120,190,70,.28)}
+.tab:active{transform:translateY(0) scale(.97)}
+.tab[aria-selected="true"]{background:var(--lime);color:#0d2b12;border-color:var(--lime);
+box-shadow:0 10px 22px rgba(140,210,80,.4)}
+.ptags{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.ptag{border:1.5px solid #7fae5f;color:var(--teal);background:rgba(255,255,255,.35);
+border-radius:999px;padding:3px 13px;font-size:.78rem;font-weight:700;letter-spacing:.06em;
+text-transform:uppercase;transition:background .25s,color .25s,transform .25s}
+.numrow:hover .ptag,.card:hover .ptag{background:var(--lime);color:#0d2b12;transform:translateY(-2px)}
 .style-row{display:flex;align-items:center;gap:16px;padding:17px 4px;
 border-bottom:1px solid var(--line)}
 .style-row .meta{min-width:150px}
@@ -235,7 +246,8 @@ border-bottom:1px solid var(--line)}
 .style-row[data-style="superscript"] .out,.style-row[data-style="subscript"] .out{font-size:1.7rem}
 .copy{flex:none}
 .toolmeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--muted);font-size:.88rem}
-.toolmeta .pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--cream)}
+.toolmeta .pill{border:1.5px solid #9db98a;border-radius:999px;padding:4px 13px;background:var(--mint);color:var(--teal);font-weight:600;transition:background .25s,transform .25s}
+.toolmeta .pill:hover{background:var(--lime);transform:translateY(-2px)}
 .toolmeta .pill.over{border-color:#c0392b;color:#c0392b;font-weight:700}
 .toolmeta button{margin-left:auto}
 .style-row .out{cursor:pointer}
@@ -243,15 +255,31 @@ border-bottom:1px solid var(--line)}
 .history h3{font-size:.95rem;margin:0 0 8px}
 .history ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .history li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:9px 14px;word-break:break-word}
-.rows-list{display:grid;gap:16px;margin-top:34px}
-.numrow{display:grid;grid-template-columns:76px 1fr auto;gap:24px;align-items:center;
-background:var(--mint);border-radius:18px;padding:26px 30px;text-decoration:none;
-color:var(--ink);transition:transform .2s,box-shadow .2s}
-.numrow:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.numrow .no{font-family:Oswald,sans-serif;font-size:2rem;color:var(--teal2)}
-.numrow h3{margin:0 0 4px}
-.numrow p{margin:0;color:var(--muted)}
-.numrow .sample{font-size:1.35rem;text-align:right;max-width:300px;word-break:break-word}
+.rows-list{display:grid;gap:20px;margin-top:34px}
+.numrow{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center;
+background:#cdeaa9;border-radius:20px;padding:22px 30px 22px 22px;text-decoration:none;
+color:var(--ink);transition:transform .3s,box-shadow .3s}
+.numrow:nth-child(even){background:#fff;border:1px solid var(--line)}
+.numrow:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.numrow .photo{position:relative;background:var(--teal);color:#fff;border-radius:16px;
+min-height:168px;display:grid;place-items:center;padding:26px 20px;overflow:hidden}
+.numrow:nth-child(even) .photo{background:var(--lime);color:#0d2b12}
+.numrow .photo::after{content:"";position:absolute;inset:auto -30% -55% auto;width:190px;height:190px;
+border-radius:50%;background:rgba(163,217,119,.35);transition:transform .5s ease}
+.numrow:nth-child(even) .photo::after{background:rgba(0,59,63,.16)}
+.numrow:hover .photo::after{transform:scale(1.45)}
+.numrow .photo .sample{position:relative;z-index:1;font-size:1.55rem;text-align:center;
+word-break:break-word;line-height:1.5;transition:transform .35s ease}
+.numrow:hover .photo .sample{transform:scale(1.06)}
+.numrow .no{position:absolute;top:12px;left:16px;z-index:1;font-family:Oswald,sans-serif;
+font-size:1.05rem;font-weight:600;letter-spacing:.08em}
+.numrow h3{margin:0 0 6px;font-size:1.35rem}
+.numrow p{margin:0;color:#33463c;max-width:56ch}
+.numrow .more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--teal);
+color:#fff;border-radius:999px;padding:8px 20px;font-weight:600;font-size:.92rem;transition:background .25s}
+.numrow .more .arr{transition:transform .25s}
+.numrow:hover .more{background:#0d2b12}
+.numrow:hover .more .arr{transform:translateX(4px)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
 .stat{border-top:3px solid var(--lime);padding-top:14px}
 .stat b{font-family:Oswald,sans-serif;font-size:2.1rem;display:block;color:var(--teal)}
@@ -296,8 +324,27 @@ transition:transform .2s}
 .cb-call{background:#fff}.cb-call svg{fill:var(--teal)}
 .foot-note{border-top:1px solid rgba(255,255,255,.18);margin-top:40px;padding-top:20px;
 font-size:.9rem;color:#a9c4a6}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.dark{background:var(--teal);color:#eaf4e6}
+.dark h2{color:#fff}.dark h2 .lime{color:var(--lime)}
+.dark .eyebrow{background:var(--lime);color:#0d2b12}
+.wide-panel{background:var(--cream);color:var(--ink);border-radius:20px;padding:38px 34px;
+text-align:center;margin:30px 0 24px;overflow:hidden}
+.wide-panel .big{font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.55;word-break:break-word}
+.trust-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trust-card{background:var(--cream);color:var(--ink);border-radius:18px;padding:26px;
+transition:transform .3s,box-shadow .3s}
+.trust-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.trust-card .dot{width:38px;height:38px;border-radius:50%;background:var(--lime);color:#0d2b12;
+display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.trust-card p{color:var(--muted);margin:0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1);transition-delay:var(--d,0s)}
+.reveal.from-left{transform:translateX(-34px)}
+.reveal.from-right{transform:translateX(34px)}
 .reveal.in{opacity:1;transform:none}
+.two-tone .lime{display:inline-block;transition:color .6s ease,transform .6s ease}
+h2.reveal:not(.in) .lime{color:#9db98a;transform:translateY(6px)}
+.eyebrow{transition:background .3s,color .3s,transform .3s}
+section:hover .eyebrow{transform:translateY(-2px)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);
 background:var(--teal);color:#fff;padding:12px 26px;border-radius:999px;font-weight:600;
 transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
@@ -311,8 +358,9 @@ transition:transform .3s;z-index:99;box-shadow:var(--shadow)}
  section{padding:52px 0}
  .cards{grid-template-columns:1fr}
  .stats{grid-template-columns:repeat(2,1fr)}
- .numrow{grid-template-columns:52px 1fr}
- .numrow .sample{grid-column:2;text-align:left}
+ .numrow{grid-template-columns:1fr;padding:18px}
+ .numrow .photo{min-height:130px}
+ .trust-cards{grid-template-columns:1fr}
  .style-row{flex-wrap:wrap}
  .style-row .meta{min-width:0;width:100%}
  footer .cols{grid-template-columns:1fr}
@@ -409,7 +457,7 @@ document.querySelectorAll("[data-tool]").forEach(function (root) {
         convertText(text, row.getAttribute("data-style"));
     });
     var n = [...text].length;
-    root.querySelectorAll("[data-count]").forEach(function (el) {
+    root.querySelectorAll("[data-countup]").forEach(function (el) {
       el.textContent = n + " characters";
     });
     root.querySelectorAll("[data-limit]").forEach(function (el) {
@@ -478,9 +526,34 @@ document.querySelectorAll("[data-history-clear]").forEach(function (btn) {
   });
 });
 renderHistory();
+function countUp(el) {
+  var target = parseInt(el.getAttribute("data-countup"), 10);
+  var suffix = el.getAttribute("data-suffix") || "";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = target + suffix; return;
+  }
+  var start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    var k = Math.min((ts - start) / 1100, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))) + suffix;
+    if (k < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
 var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-  es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  es.forEach(function (e) {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-countup]").forEach(countUp);
+      if (e.target.hasAttribute("data-countup")) countUp(e.target);
+      io.unobserve(e.target);
+    }
+  });
 }, { threshold: 0.12 }) : null;
+document.querySelectorAll("[data-countup]").forEach(function (el) {
+  el.classList.add("reveal");
+});
 document.querySelectorAll(".reveal").forEach(function (el) {
   if (io) io.observe(el); else el.classList.add("in");
 });
@@ -643,11 +716,16 @@ def home_page():
     numbered = []
     for i, t in enumerate(TOOLS, 1):
         style = TOOL_STYLES[t["slug"]][0]
+        tags = "".join(f'<span class="ptag">{esc(STYLES[x][0])}</span>'
+                       for x in TOOL_STYLES[t["slug"]][:3])
+        side = "from-left" if i % 2 else "from-right"
         numbered.append(
-            f'<a class="numrow reveal" href="{t["slug"]}/">'
-            f'<span class="no">{i:02d}</span>'
-            f'<span><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p></span>'
-            f'<span class="sample">{esc(convert(t["example"], style))}</span></a>')
+            f'<a class="numrow reveal {side}" style="--d:{(i % 3) * 0.08:.2f}s" href="{t["slug"]}/">'
+            f'<span class="photo"><span class="no">{i:02d}</span>'
+            f'<span class="sample">{esc(convert(t["example"], style))}</span></span>'
+            f'<span><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p>'
+            f'<span class="ptags">{tags}</span>'
+            f'<span class="more">Open tool <span class="arr">&rarr;</span></span></span></a>')
     body = f"""
 <main>
 <div class="hero"><div class="wrap"><div class="grid">
@@ -667,21 +745,21 @@ leaves your browser.</p>
 
 <section id="tool"><div class="wrap">
 <span class="eyebrow">Try it now</span>
-<h2 class="two-tone"><span class="lime">Type it.</span> Copy it. Paste it.</h2>
+<h2 class="two-tone reveal"><span class="lime">Type it.</span> Copy it. Paste it.</h2>
 <p>The homepage tool covers the three small styles most people need.
 Every style updates as you type, and the tabs filter to the one you want.</p>
 {tool_widget('small-text-generator', 'Hello world')}
 <div class="stats">
-<div class="stat"><b>10</b><span>free text tools</span></div>
-<div class="stat"><b>20</b><span>copy-paste styles</span></div>
+<div class="stat"><b data-countup="10">10</b><span>free text tools</span></div>
+<div class="stat"><b data-countup="20">20</b><span>copy-paste styles</span></div>
 <div class="stat"><b>0</b><span>sign-ups or watermarks</span></div>
-<div class="stat"><b>100%</b><span>converted in your browser</span></div>
+<div class="stat"><b data-countup="100" data-suffix="%">100%</b><span>converted in your browser</span></div>
 </div>
 </div></section>
 
 <section class="alt" id="tools"><div class="wrap">
 <span class="eyebrow">All tools</span>
-<h2 class="two-tone"><span class="lime">What we do.</span> How we help.</h2>
+<h2 class="two-tone reveal"><span class="lime">What we do.</span> How we help.</h2>
 <p>One family of Unicode text styles, each with its own page, honest limits
 and examples generated by the same engine that powers the tool.</p>
 <div class="rows-list">{''.join(numbered)}</div>
@@ -690,7 +768,7 @@ and examples generated by the same engine that powers the tool.</p>
 <section><div class="wrap"><div class="split">
 <div>
 <span class="eyebrow">Why it works</span>
-<h2 class="two-tone"><span class="lime">Real characters,</span> not a font.</h2>
+<h2 class="two-tone reveal"><span class="lime">Real characters,</span> not a font.</h2>
 <p>Small letters come from phonetic alphabets, chemistry notation and
 mathematical symbol sets inside Unicode. Because each one is a real
 character, the size and shape travel with the text into Instagram bios,
@@ -703,7 +781,7 @@ where the gaps are, instead of silently dropping letters from your words.</p>
 </div>
 <div>
 <span class="eyebrow">Use it well</span>
-<h2 class="two-tone"><span class="lime">Small text,</span> clear meaning.</h2>
+<h2 class="two-tone reveal"><span class="lime">Small text,</span> clear meaning.</h2>
 <p>Styled text ranks information: a small line under a name, a tiny aside
 after a bold claim, a gothic title over plain details. It should never be
 the only copy of something people need, because screen readers handle these
@@ -714,9 +792,21 @@ and unreadable caption.</p>
 </div>
 </div></div></section>
 
+<section class="dark"><div class="wrap">
+<span class="eyebrow">Why people trust it</span>
+<h2 class="two-tone reveal"><span class="lime">Small text,</span> made honestly.</h2>
+<div class="wide-panel reveal"><div class="big">{esc(convert('Type it. Copy it. Paste it anywhere.', 'smallCaps'))}</div>
+<div class="ptags" style="justify-content:center"><span class="ptag">Free</span><span class="ptag">No sign-up</span><span class="ptag">In your browser</span><span class="ptag">Copy &amp; paste</span></div></div>
+<div class="trust-cards">
+<div class="trust-card reveal from-left"><div class="dot">1</div><h3>Private by design</h3><p>Conversion happens in your browser. Your text is never uploaded, stored on a server or seen by us.</p></div>
+<div class="trust-card reveal" style="--d:.1s"><div class="dot">2</div><h3>Honest limits</h3><p>Where Unicode has no true small letter, each tool page says so plainly instead of silently dropping characters.</p></div>
+<div class="trust-card reveal from-right" style="--d:.2s"><div class="dot">3</div><h3>Built to keep</h3><p>Real Unicode characters travel with your text into bios, captions and chats — no font to install, nothing to expire.</p></div>
+</div>
+</div></section>
+
 <section class="alt"><div class="wrap">
 <span class="eyebrow">Questions</span>
-<h2 class="two-tone"><span class="lime">Asked often,</span> answered plainly.</h2>
+<h2 class="two-tone reveal"><span class="lime">Asked often,</span> answered plainly.</h2>
 {faq_html(HOME_FAQS)}
 </div></section>
 </main>"""
