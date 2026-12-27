@@ -529,7 +529,8 @@ h2 .lime{transition:color .7s ease .15s,transform .7s cubic-bezier(.16,1,.3,1) .
 .js .numrow.reveal{opacity:1}
 .numrow .photo{clip-path:inset(0 0 0 0 round 8px);
 transition:clip-path .95s cubic-bezier(.16,1,.3,1) .12s}
-.js .numrow.reveal:not(.in) .photo{clip-path:inset(0 100% 0 0 round 8px)}
+.js .numrow.reveal.from-left:not(.in) .photo{clip-path:inset(0 0 0 100% round 8px)}
+.js .numrow.reveal.from-right:not(.in) .photo{clip-path:inset(0 100% 0 0 round 8px)}
 .numrow .photo img{transform:scale(1.16);transition:transform 1.1s cubic-bezier(.16,1,.3,1) .12s}
 .numrow.in .photo img{transform:scale(1)}
 .numrow:hover .photo img{transform:scale(1.07);transition-delay:0s}
@@ -1394,7 +1395,7 @@ def shell(prefix, title, desc, body, schema, current=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227k">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227l">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
