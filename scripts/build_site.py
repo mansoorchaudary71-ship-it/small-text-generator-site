@@ -1630,15 +1630,15 @@ def home_page():
         tags = "".join(f'<span class="ptag">{esc(STYLES[x][0])}</span>'
                        for x in TOOL_STYLES[t["slug"]][:3])
         side = "from-left" if i % 2 else "from-right"
-        photos=["phone","typewriter","specimen","laptop","press","neon","phone","specimen","typewriter","neon"]
-        alts=["Typing a message on a smartphone","Close-up of a typewriter key","Historic type specimen page","Typing on a vintage typewriter","Metal printing press letters","Neon letter sign"]
-        pi=(i-1)%len(photos); ph=photos[pi]
+        photos=["phone","typewriter","specimen","laptop","press","neon","chemistry","calligraphy","reflection","glitch"]
+        alts=["Typing a message on a smartphone","Close-up of a typewriter key","Historic type specimen page","Typing on a vintage typewriter","Metal printing press letters","Neon letter sign","Researcher preparing a reaction in a small test tube","Handwritten calligraphy on coloured paper","Monument reflected upside down in still water at night","Glitched text on a train station display"]
+        pi=i-1; ph=photos[pi]
         import base64 as _b64
         img=_b64.b64encode((pathlib.Path(ROOT)/"assets"/"cards"/f"{ph}.webp").read_bytes()).decode()
         numbered.append(
             f'<a class="numrow reveal {side}" style="--d:{(i % 3) * 0.08:.2f}s" href="{t["slug"]}/">'
             f'<span class="no">{i:02d}</span>'
-            f'<span class="photo"><img src="data:image/webp;base64,{img}" alt="{alts[pi%len(alts)]}" loading="lazy" width="560" height="240">'
+            f'<span class="photo"><img src="data:image/webp;base64,{img}" alt="{alts[pi]}" loading="lazy" width="560" height="240">'
             f'<span class="sample">{esc(convert(t["example"], style))}</span></span>'
             f'<span class="body"><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p>'
             f'<span class="ptags">{tags}</span>'
