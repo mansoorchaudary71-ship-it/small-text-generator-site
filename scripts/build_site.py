@@ -1294,7 +1294,7 @@ def header(prefix, current=""):
             f'<span class="tool-no">{i:02d}</span>'
             f'<span><span class="tool-name">{esc(tool["name"])}</span>'
             f'<span class="tool-styles">{esc(styles)}</span></span></a>')
-    home_current = ' aria-current="page"' if not current else ""
+    home_btn = "" if not current else f'<a class="header-btn" href="{prefix}./">Home</a>' 
     tools_active = " is-active" if any(
         current == tool["slug"] + "/" for tool in TOOLS) else ""
     return f"""<header data-site-header data-root="{root}"
@@ -1302,7 +1302,7 @@ data-search-index="{prefix}assets/search-index.json?v=20261227j">
 <div class="nav">
 <a class="brand" href="{prefix}./" aria-label="{SITE} home"><img src="{prefix}assets/logo.svg?v=20261227k" alt="{SITE} logo" width="44" height="44"><span class="brand-text"><span class="brand-word"><b>small</b><span class="lt">text</span><span class="dot">.</span></span><span class="brand-tag">Text Generator</span></span></a>
 <nav class="header-actions" aria-label="Main">
-<a class="header-btn" href="{prefix}./"{home_current}>Home</a>
+{home_btn}
 <div class="tools-menu" data-tools-menu>
 <button class="header-btn{tools_active}" type="button" data-tools-button
 aria-haspopup="true" aria-expanded="false" aria-controls="tools-dropdown">
@@ -1373,7 +1373,7 @@ store one small preference when you dismiss this notice, and fonts load from Goo
 <button class="btn small" type="button">Got it</button></div>
 <script src="{prefix}assets/text.js" defer></script>
 <script src="{prefix}assets/tool.js?v=20261227g" defer></script>
-<script src="{prefix}assets/header.js?v=20261227j" defer></script>"""
+<script src="{prefix}assets/header.js?v=20261229a" defer></script>"""
 
 def shell(prefix, title, desc, body, schema, current=""):
     canon = f"{BASE}/{current}" if BASE else ("./" if not current else f"../{current}")
