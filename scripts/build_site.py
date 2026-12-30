@@ -277,6 +277,9 @@ font-size:.92rem;line-height:1.5}
 .search-result mark{background:var(--lime);color:#0d2b12;border-radius:3px;padding:0 2px}
 .search-empty{padding:22px;border:1.5px dashed #9db98a;border-radius:16px;
 background:#fff;color:var(--muted);text-align:center}
+.search-skeleton{height:74px;border:1.5px solid var(--line);border-radius:16px;background:linear-gradient(100deg,#fff 40%,#eef6e4 50%,#fff 60%);background-size:200% 100%;animation:searchShimmer 1.1s linear infinite}
+@keyframes searchShimmer{to{background-position:-200% 0}}
+.style-row .out:empty::before{content:"Type above to see this style";color:var(--muted);font-size:.95rem}
 .search-hint{margin:16px 2px 0;color:var(--muted);font-size:.84rem}
 .search-hint kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
 background:#fff;padding:1px 6px;font-family:inherit;font-size:.8rem}
@@ -1173,7 +1176,13 @@ if (typeof document !== "undefined") {
   function runSearch() {
     const query = searchInput.value;
     searchStatus.textContent = "Searching…";
+    if (!indexPromise) {
+      searchResults.setAttribute("aria-busy", "true");
+      searchResults.innerHTML =
+        '<div class="search-skeleton"></div><div class="search-skeleton"></div><div class="search-skeleton"></div>';
+    }
     loadSearchIndex().then(entries => {
+      searchResults.removeAttribute("aria-busy");
       if (searchOverlay.hidden) return;
       renderSearch(entries, query);
     });
@@ -1373,7 +1382,7 @@ store one small preference when you dismiss this notice, and fonts load from Goo
 <button class="btn small" type="button">Got it</button></div>
 <script src="{prefix}assets/text.js" defer></script>
 <script src="{prefix}assets/tool.js?v=20261227g" defer></script>
-<script src="{prefix}assets/header.js?v=20261229a" defer></script>"""
+<script src="{prefix}assets/header.js?v=20261230a" defer></script>"""
 
 def shell(prefix, title, desc, body, schema, current=""):
     canon = f"{BASE}/{current}" if BASE else ("./" if not current else f"../{current}")
@@ -1397,7 +1406,7 @@ def shell(prefix, title, desc, body, schema, current=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{prefix}assets/style.css?v=20261227m">
+<link rel="stylesheet" href="{prefix}assets/style.css?v=20261230a">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -2295,8 +2304,9 @@ def home_page():
     hero_photos="".join(
         f'<span class="photo"><img src="data:image/webp;base64,'
         f'{_hb64.b64encode((pathlib.Path(ROOT)/"assets"/"cards"/f"{n}.webp").read_bytes()).decode()}" '
-        f'alt="{a}" width="560" height="560"></span>'
-        for n,a in _hero)
+        f'alt="{a}" width="560" height="560" decoding="async" '
+        f'{"fetchpriority=\"high\"" if i==0 else "loading=\"lazy\""}></span>'
+        for i,(n,a) in enumerate(_hero))
     numbered = []
     for i, t in enumerate(TOOLS, 1):
         style = TOOL_STYLES[t["slug"]][0]
@@ -2311,7 +2321,7 @@ def home_page():
         numbered.append(
             f'<a class="numrow reveal {side}" style="--d:{(i % 3) * 0.08:.2f}s" href="{t["slug"]}/">'
             f'<span class="no">{i:02d}</span>'
-            f'<span class="photo"><img src="data:image/webp;base64,{img}" alt="{alts[pi]}" loading="lazy" width="560" height="240">'
+            f'<span class="photo"><img src="data:image/webp;base64,{img}" alt="{alts[pi]}" loading="lazy" decoding="async" width="560" height="240">'
             f'<span class="sample">{esc(convert(t["example"], style))}</span></span>'
             f'<span class="body"><h3>{t["name"]}</h3><p>{esc(t["desc"])}</p>'
             f'<span class="ptags">{tags}</span>'

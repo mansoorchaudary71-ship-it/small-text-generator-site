@@ -337,7 +337,13 @@ if (typeof document !== "undefined") {
   function runSearch() {
     const query = searchInput.value;
     searchStatus.textContent = "Searching…";
+    if (!indexPromise) {
+      searchResults.setAttribute("aria-busy", "true");
+      searchResults.innerHTML =
+        '<div class="search-skeleton"></div><div class="search-skeleton"></div><div class="search-skeleton"></div>';
+    }
     loadSearchIndex().then(entries => {
+      searchResults.removeAttribute("aria-busy");
       if (searchOverlay.hidden) return;
       renderSearch(entries, query);
     });
